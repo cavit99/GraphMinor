@@ -373,7 +373,7 @@ def symm (τ : Tube S) : Tube S where
 /-- The sub-tube $(\Gamma \cap \Sigma(F_1', F_2'), F_1', F_2')$ cut out by $\Gamma$-normal laminar
 hoops $F_1', F_2' \subseteq \Sigma(F_1, F_2)$.
 Graph Minors VIII, Section 15 (pages 280–281). -/
-def subTube (τ : Tube S) {F₁' F₂' : Set S} (hlam : AreLaminarHoops F₁' F₂')
+noncomputable def subTube (τ : Tube S) {F₁' F₂' : Set S} (hlam : AreLaminarHoops F₁' F₂')
     (hN₁ : τ.Γ.IsNormal F₁') (hN₂ : τ.Γ.IsNormal F₂') : Tube S :=
   letI : T2Space S := τ.t2Space
   have hcl : IsClosed (cylinderBetween F₁' F₂') := isClosed_cylinderBetween hlam

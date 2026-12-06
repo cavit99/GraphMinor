@@ -302,7 +302,7 @@ theorem exists_half_union (hS : IsClosedSurface T) {B R F : Set T} {y₁ y₂ v 
   obtain ⟨q, hqR, hqB⟩ : ∃ q ∈ discInt R, q ∈ discInt B := by
     obtain ⟨q, h2, h3⟩ := mem_closure_iff.mp (hB.subset_closure_discInt (GM11.discBd_subset B hvB)) _ hint hvR
     exact ⟨q, h2, h3⟩
-  have hqIn : q ∈ interior B := interior_maximal (fun x hx => hx.1) hintB hqB
+  have hqIn : q ∈ interior B := interior_maximal (sdiff_subset : discInt B ⊆ B) hintB hqB
   have hside : ∀ {E : Set T}, IsPreconnected (E \ F) → E ⊆ R → E \ F ⊆ interior B ∨ E \ F ⊆ Bᶜ := fun {E} h1 h2 => by
     refine inside_or_outside h1 hBc (disjoint_left.mpr fun x hx hxf => ?_)
     rw [hfr] at hxf

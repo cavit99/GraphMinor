@@ -258,7 +258,7 @@ theorem theorem_4_4_proof (hS : IsSurface S) (L : Drawing S) (φ : S' → S) (hJ
       intro q h1 h2
       obtain ⟨y, hy, h3⟩ := mem_iUnion₂.mp h2
       exact disjoint_left.mp (hOd hzY hy.1.1 (Ne.symm hy.2)) (hNb z hzY h1).1 (hNb y hy.1.1 h3).1
-    have hmain := hconn.subset_left_of_subset_union (hNo z hzY) (isOpen_biUnion fun y hy => hNo y hy.1.1) hd' hsub ⟨z, ⟨z, hcmpM z hzU, hGb z hz.1.2⟩, hyN z hzY⟩
+    have hmain := hconn.subset_left_of_subset_union (hNo z hzY) (isOpen_biUnion fun y (hy : y ∈ (Y₁ ∩ cmp z) \ {z}) => hNo y hy.1.1) hd' hsub ⟨z, ⟨z, hcmpM z hzU, hGb z hz.1.2⟩, hyN z hzY⟩
     exact fun q hq => hmain (mem_image_of_mem G hq)
   have hNF : ∀ z ∈ Z, N z ⊆ F z := fun z hz q hq => by
     rw [hNZ z hz] at hq

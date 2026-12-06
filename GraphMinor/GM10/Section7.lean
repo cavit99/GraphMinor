@@ -908,7 +908,7 @@ private theorem theorem_7_2_step_core {m : ℕ} (hm : 2 ≤ m)
   rcases hrow_or with h1 | h2 | h3
   · exact col_contra hS₁ hQ₁ h1
   · exact col_contra hS₂ hQ₂ h2
-  · obtain ⟨j', hj'⟩ := (theorem_7_1_proof hm (fun _ h ↦ h.1) hB'₃).1 h3
+  · obtain ⟨j', hj'⟩ := (theorem_7_1_proof hm (X := X'₃) (fun _ h ↦ h.1) hB'₃).1 h3
     have hmeet_rows : ∀ i : Fin (m + 1),
         ((gridRowPath (m + 1) i).vertexSet ∩ edgeBoundary (gridHypergraph (m + 1)) X₃).Nonempty := by
       intro i

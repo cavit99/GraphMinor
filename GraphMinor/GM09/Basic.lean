@@ -943,7 +943,7 @@ theorem IsGraphPathWithEnds.exists_isFromToPathWithEnds {G P : Graph α β} {u v
         Q ≤ P ∧ IsFromToPathWithEnds G Q X Y x y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a b P₁ hP₁ hP₁P hcard ha hb
       have hfin : V(P₁).Finite := hP₁.vertexSet_finite
       by_cases hhitX : ∃ z ∈ V(P₁), z ∈ X ∧ z ≠ a

@@ -294,7 +294,7 @@ lemma lemma_2_5_step_2 {G : (⊤ : SimpleGraph α).Subgraph} {A₁ A₂ : Set α
     False := by
   classical
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hinj : Function.Injective pIdx
     · exact lemma_2_5_step_1 hP_unique hr u v pIdx hinj huv_prec hcross
     · simp only [Function.Injective, not_forall, exists_prop] at hinj

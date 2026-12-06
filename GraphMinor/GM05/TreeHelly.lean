@@ -54,7 +54,7 @@ theorem tree_helly [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree)
       (∀ i j, (A i ∩ A j).Nonempty) → ∃ t, ∀ i, t ∈ A i := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro κ _ hcard T hT A hconv hpair
       by_cases hs : Subsingleton κ
       · obtain ⟨t⟩ := hT.connected.nonempty

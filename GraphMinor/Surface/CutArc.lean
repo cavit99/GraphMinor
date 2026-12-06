@@ -464,7 +464,9 @@ theorem exists_cut_loop (hS : IsSurface S₁) [ConnectedSpace S₁] {F : Set S�
     rw [← hgr1, ← hgr2]
     exact (union_eq_right.mpr hno2).symm
   have hgall : gr (insert y (insert x V₂)) E₄ = bd S₁ ∪ F := by
-    rw [hgr4, hgr3, hgr2, hgr1, insert_eq_of_mem (a := y) (.inr (.inr hy)), insert_eq_of_mem (a := x) (.inr hx)]
+    rw [hgr4, hgr3, hgr2, hgr1,
+      insert_eq_of_mem (a := y) (mem_insert_of_mem x (mem_union_right (bd S₁) hy)),
+      insert_eq_of_mem (a := x) (mem_union_right (bd S₁) hx)]
   have hE₄ : ⋃₀ E₄ = bd S₁ ∪ F := by
     apply subset_antisymm
     · rw [← hgall]

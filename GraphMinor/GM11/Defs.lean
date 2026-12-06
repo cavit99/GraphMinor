@@ -462,7 +462,7 @@ def E : PaintingOrDrawing S → Set (Set S)
   | drawing Γ => Γ.E
 
 /-- `R(Γ)`, the components of `Σ − U(Γ)`. -/
-def R : PaintingOrDrawing S → Set (Set S)
+noncomputable def R : PaintingOrDrawing S → Set (Set S)
   | painting Γ => Γ.R
   | drawing Γ => Γ.R
 

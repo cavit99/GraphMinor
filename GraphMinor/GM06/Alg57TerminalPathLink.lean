@@ -49,7 +49,7 @@ variable {k : ℕ} {G : Drawing ClosedCylinder}
 
 /-- The target set `Tᵢ` of the terminal trace: the vertices of `Pᵢ` other than `sᵢ`, and those of
 `Pᵢ₊₁`. -/
-def terminalTargets (L : CylinderLinkage k G) (i : Fin k) : Set ClosedCylinder :=
+noncomputable def terminalTargets (L : CylinderLinkage k G) (i : Fin k) : Set ClosedCylinder :=
   ((L.pathDrawing i).V \ {cylinderM1Point k i}) ∪ (L.pathDrawing (finSuccCycle i)).V
 
 /-- **Lemma 15, the drawing part** (`k ≥ 2`). Suppose no reduction applies and `sᵢ` does not have

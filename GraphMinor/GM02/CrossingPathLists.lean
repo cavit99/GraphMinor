@@ -21,7 +21,7 @@ open Graph Set Classical
 universe u v
 
 /-- The graph formed by the two terminations in condition (iv). -/
-abbrev CrossingScheme.pairGraph {α : Type u} {β : Type v}
+noncomputable abbrev CrossingScheme.pairGraph {α : Type u} {β : Type v}
     {G H H' : Graph α β} {A₀ : Termination V(G)} (C : CrossingScheme G H H' A₀) : SimpleGraph α :=
   SimpleGraph.fromEdgeSet (C.left.pairs ∪ C.right.pairs : Finset (Sym2 α))
 

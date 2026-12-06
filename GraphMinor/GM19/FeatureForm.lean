@@ -134,7 +134,7 @@ theorem exists_form [Finite J] (hS : IsSurface Y) (e : Y ≃ₜ SurfaceModel a b
       let U : Set Y := (⋃ i ∈ {i | i < c ∧ i ≠ n}, C i)ᶜ
       have hU : IsOpen U := by
         refine isOpen_compl_iff.mpr ?_
-        exact (Set.Finite.subset (Set.finite_lt_nat c) fun i hi ↦ hi.1).isClosed_biUnion fun i hi ↦ hclosed i hi.1
+        exact ((Set.finite_lt_nat c).sep (· ≠ n)).isClosed_biUnion fun i hi ↦ hclosed i hi.1
       have hCU : C n ⊆ U := by
         intro x hx hx'
         obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx'

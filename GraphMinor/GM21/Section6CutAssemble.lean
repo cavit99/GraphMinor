@@ -78,7 +78,7 @@ def cutEdges (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hy
   (supportGraph G Γ μ A).edgeSet ∪ ιE '' {e ∈ Γ.E | p ∈ closure (ψ ⁻¹' e)}
 
 /-- The copies of `V(μ(b))` split in the second step, on the first side `cb`. -/
-def splitB (μ : BoundaryUnit S → Hypergraph α β) (a b : S) (cb : Bool) : Set (α ⊕ α ⊕ α) :=
+noncomputable def splitB (μ : BoundaryUnit S → Hypergraph α β) (a b : S) (cb : Bool) : Set (α ⊕ α ⊕ α) :=
   splitName (μ (.vertex a)).vertexSet cb '' (μ (.vertex b)).vertexSet
 
 open Classical in

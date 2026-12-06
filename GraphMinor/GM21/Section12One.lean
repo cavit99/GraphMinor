@@ -557,7 +557,7 @@ theorem step_two (hG : G.IsGraph) (hs : G.IsSeparation A B) (hs' : G.IsSeparatio
   have hkpos : 1 ≤ k := by
     rw [← hk]; exact Nat.one_le_iff_ne_zero.2 (ncard_ne_zero_of_mem hvY hYf)
   have hY₁k : Y₁.ncard = k := by
-    rw [hY₁, ncard_insert_of_notMem (fun h ↦ hv₁Y h.1) (hYf.subset sdiff_subset),
+    rw [hY₁, ncard_insert_of_notMem (fun (h : v₁ ∈ Y \ {v}) ↦ hv₁Y h.1) (hYf.subset sdiff_subset),
       ncard_sdiff_singleton_of_mem hvY, hk]
     omega
   have hY₁f : Y₁.Finite := (hYf.subset sdiff_subset).insert v₁

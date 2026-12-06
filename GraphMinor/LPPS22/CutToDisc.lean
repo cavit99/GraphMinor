@@ -1749,7 +1749,7 @@ theorem exists_disc_cutting_matching :
         IsPreconnected (((⋃ j ∈ I₀, G j) ∪ ⋃ k : Fin r₁, N₁ k)ᶜ : Set S) := by
   intro M
   induction M using Nat.strong_induction_on with
-  | h M ih =>
+  | ind M ih =>
     intro S _ _ hS a b c n eS hc hM K hKcl hKcuff G hG hGdisj hGK
     classical
     have ht2S : T2Space S := hS.2.1

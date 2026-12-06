@@ -101,7 +101,7 @@ theorem isFree_slash {Ω : Type*} {P : Patchwork Ω α β} (hfree : IsFree P) (W
   exact ⟨hδ, hV, hfree e he _ (isGrouping_sup_emptySubgraph hδ) (by
     ext x
     simp only [SimpleGraph.Subgraph.verts_sup, emptySubgraph_verts, hV]
-    change x ∈ _ \ _ ∨ x ∈ _ ∩ _ ↔ _
+    change x ∈ (_ : Set α) \ _ ∨ x ∈ (_ : Set α) ∩ _ ↔ _
     by_cases hx : x ∈ W <;> simp [hx])⟩
 
 

@@ -172,7 +172,7 @@ theorem theorem_5_1_claim_1 [Fintype ι] {G : Hypergraph α β}
         ∀ e ∈ G.edgeSet, ∃ t ∈ leafSet T', τ' t = edgeHypergraph G e := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro ι₀ _ T₀ τ₀ h₀ hcard
       let B : Set β := {e ∈ G.edgeSet | ¬ ∃ t ∈ leafSet T₀, τ₀ t = edgeHypergraph G e}
       have hB_fin : B.Finite := G.edgeSet_finite.subset fun _ he ↦ he.1
@@ -304,7 +304,7 @@ theorem theorem_5_1_claim_2 [Fintype ι] {G : Hypergraph α β}
         (∀ t ∈ leafSet T', (τ' t).edgeSet.Nonempty) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro ι₀ _ T₀ τ₀ h₀ hc1 hcard
       by_cases hbad : ∃ t₀ ∈ leafSet T₀, (τ₀ t₀).edgeSet = ∅
       · obtain ⟨t₀, ht₀_leaf, ht₀_empty⟩ := hbad
@@ -815,7 +815,7 @@ theorem theorem_5_1_claim_3 [Fintype ι] {G : Hypergraph α β}
         (∀ t : ι', T'.degree t ≤ 3) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro ι₀ _ T₀ τ₀ h₀ h1 h2 hnl hsum
       by_cases hex : ∃ t₀ : ι₀, 4 ≤ T₀.degree t₀
       · obtain ⟨t₀, ht₀_deg⟩ := hex

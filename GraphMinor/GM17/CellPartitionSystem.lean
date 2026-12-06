@@ -149,7 +149,7 @@ theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT 
   let W : Set S := ⋃₀ (cellsOf K ∪ (fun r => closure r) '' regOf True)
   let W' : Set S := ⋃₀ (cellsOf Kᶜ ∪ (fun r => closure r) '' regOf False)
   have hcl : ∀ (T : Set (CellT Γ)) (p : Prop), IsClosed (⋃₀ (cellsOf T ∪ (fun r => closure r) '' regOf p)) := fun T p => by
-    refine Set.Finite.isClosed_sUnion ((Set.toFinite _).union ((hfr.subset fun _ h => h.1).image _)) ?_
+    refine Set.Finite.isClosed_sUnion ((Set.toFinite _).union ((hfr.sep _).image _)) ?_
     rintro _ (⟨d, -, rfl⟩ | ⟨r, -, rfl⟩) <;> exact isClosed_closure
   have hcover : ∀ y, y ∈ W ∨ y ∈ W' := fun y => by
     by_cases hyU : y ∈ Γ.U

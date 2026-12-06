@@ -74,7 +74,7 @@ noncomputable def cellRooted (c : Set π.S) : RootedHypergraph α β where
     simpa using (List.mem_filter.mp h).2
 
 /-- The rooted location `ℒ = {A_c : c ∈ C(Γ)}`. -/
-def cellLocation : Set (RootedHypergraph α β) := π.cellRooted '' π.Γ.C
+noncomputable def cellLocation : Set (RootedHypergraph α β) := π.cellRooted '' π.Γ.C
 
 variable {π}
 

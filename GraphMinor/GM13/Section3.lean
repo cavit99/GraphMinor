@@ -42,7 +42,7 @@ lemma exists_vertex_bag_contains_ends {H : Hypergraph α β} (hne : H.vertexSet.
     this (Fintype.card ι) ι T hT χ hU hE hinter rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ι₀ _ T₀ hT₀ χ₀ hU₀ hE₀ hinter₀ hcard
     by_cases hle1 : Fintype.card ι₀ ≤ 1
     · have : Subsingleton ι₀ := Fintype.card_le_one_iff_subsingleton.mp hle1
@@ -273,7 +273,7 @@ lemma algorithm_3_3_step_5_nonempty {R A B : Graph α β} (hVR : V(R).Finite)
       exact (ncard_le_ncard inter_subset_right hVA_fin).trans hVA_le
     have hZ_split : (Z \ V(A)).ncard + (Z ∩ (V(A) ∩ V(B))).ncard = Z.ncard := by
       rw [hVA_inter, ← ncard_union_eq
-        (disjoint_left.mpr fun _ hx1 hx2 => hx1.2 hx2.2)
+        (disjoint_sdiff_left.mono_right inter_subset_right)
         (hZ_fin.subset sdiff_subset) (hZ_fin.subset inter_subset_left),
         sdiff_union_inter]
     omega
@@ -301,7 +301,7 @@ lemma algorithm_3_3_step_5_nonempty {R A B : Graph α β} (hVR : V(R).Finite)
       exact (ncard_le_ncard inter_subset_right hVB_fin).trans hVB_le
     have hZ_split : (Z \ V(B)).ncard + (Z ∩ (V(A) ∩ V(B))).ncard = Z.ncard := by
       rw [hVB_inter, ← ncard_union_eq
-        (disjoint_left.mpr fun _ hx1 hx2 => hx1.2 hx2.2)
+        (disjoint_sdiff_left.mono_right inter_subset_right)
         (hZ_fin.subset sdiff_subset) (hZ_fin.subset inter_subset_left),
         sdiff_union_inter]
     omega

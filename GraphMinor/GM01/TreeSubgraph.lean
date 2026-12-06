@@ -271,7 +271,7 @@ private lemma exists_tree_with_leaves_of_ge {T : (⊤ : SimpleGraph α).Subgraph
     ∃ Q ≤ T, IsTreeSubgraph Q ∧ {v | IsLeafOf Q v}.ncard = θ := by
   classical
   revert hT_fin hT hL
-  refine Nat.strong_induction_on (p := fun n ↦ ∀ T : (⊤ : SimpleGraph α).Subgraph,
+  refine Nat.strong_induction_on (motive := fun n ↦ ∀ T : (⊤ : SimpleGraph α).Subgraph,
       T.verts.ncard = n → T.verts.Finite → IsTreeSubgraph T → θ ≤ {v | IsLeafOf T v}.ncard →
       ∃ Q ≤ T, IsTreeSubgraph Q ∧ {v | IsLeafOf Q v}.ncard = θ)
     T.verts.ncard (fun n ih T hn hT_fin hT hL ↦ ?_) T rfl

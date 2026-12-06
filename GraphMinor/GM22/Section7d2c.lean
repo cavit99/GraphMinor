@@ -207,10 +207,10 @@ theorem edgeSet_eq_deleteVerts_singleton_of_vertexValency_eq_zero {G : Graph α 
   by_cases hwv : w = v
   · subst w
     have hpos : 0 < {e' ∈ E(G) | G.IsLink e' v v}.ncard :=
-      (Set.ncard_pos (hfin.subset fun _ h => h.1)).mpr ⟨e, he, hvw⟩
+      (Set.ncard_pos (hfin.sep _)).mpr ⟨e, he, hvw⟩
     omega
   · have hpos : 0 < {e' ∈ E(G) | ∃ w ≠ v, G.IsLink e' v w}.ncard :=
-      (Set.ncard_pos (hfin.subset fun _ h => h.1)).mpr ⟨e, he, w, hwv, hvw⟩
+      (Set.ncard_pos (hfin.sep _)).mpr ⟨e, he, w, hwv, hvw⟩
     omega
 
 omit [TopologicalSpace S] [T2Space S] in

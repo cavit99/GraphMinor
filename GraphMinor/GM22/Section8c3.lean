@@ -2059,7 +2059,7 @@ theorem exists_augmented_system_8_3
       exact hsep_NK'.2.2.2.1 ▸ hgG
     rcases hg_NK with hgN | hgK
     · rw [hN_eq_N₀, edgeSet_graphUnion, edgeSet_graphUnion, Graph.edgeSet_noEdge, union_empty,
-        edgeSet_subgraphSUnion (fun A hA => hA_le_G A hA.1)] at hgN
+        edgeSet_subgraphSUnion (fun A (hA : A ∈ 𝒜') => hA_le_G A hA.1)] at hgN
       rcases hgN with ⟨e, heE, rfl⟩ | hg𝒜'
       · by_cases he_rem : e ∈ E_rem
         · right
@@ -2122,7 +2122,7 @@ theorem exists_augmented_system_8_3
         exact ⟨⟨e, he⟩, mem_univ _, rfl⟩
       have : Finite E_rem := hE_rem_fin.to_subtype
       exact (Set.toFinite _).subset hsub
-    have h𝒜''_fin : 𝒜''.Finite := (hZdiv.1.subset fun _ h => h.1).union hB_set_fin
+    have h𝒜''_fin : 𝒜''.Finite := (hZdiv.1.subset fun _ (h : _ ∈ 𝒜') => h.1).union hB_set_fin
     refine
       { finite_V := h83.finite_V
         finite_E := h83.finite_E

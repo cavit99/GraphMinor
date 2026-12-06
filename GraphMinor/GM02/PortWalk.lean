@@ -50,7 +50,7 @@ theorem exists_portWalk {α : Type u} {β : Type v} {k : ℕ} (G H : Graph α β
         W.edges = w.support.filterMap portEdgeLabel := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a x w hn hnd hs hax
       cases w with
       | nil =>

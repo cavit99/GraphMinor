@@ -907,10 +907,10 @@ private theorem Phase2State.connectStep [DecidableEq α] {h p : ℕ} (hh : 1 ≤
         · exact Or.inl (Or.inr ⟨f, hf₁, hzf⟩)
         · exact Or.inr (Or.inr ⟨f, ⟨hf, hf₁⟩, hzf⟩)
   have hA₁_cl : IsClosed A₁ := by
-    refine IsClosed.union ((st.H i).finite_V.subset fun _ h => h.1).isClosed ?_
-    exact ((st.H i).finite_edges.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+    refine IsClosed.union ((st.H i).finite_V.sep _).isClosed ?_
+    exact ((st.H i).finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hA₂_cl : IsClosed A₂ := by
-    refine IsClosed.union ((st.H i).finite_V.subset fun _ h => h.1).isClosed ?_
+    refine IsClosed.union ((st.H i).finite_V.sep _).isClosed ?_
     exact ((st.H i).finite_edges.subset sdiff_subset).isClosed_biUnion fun _ _ => isClosed_closure
   obtain ⟨g, hg, hrange_g, hg0, hg1⟩ := hL_e'.exists_arc
   have hu'_A₁ : u' ∈ A₁ := Or.inl ⟨st.VC_sub i hl_C.left_mem, hu'_P⟩

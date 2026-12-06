@@ -965,8 +965,14 @@ private theorem cutCocycle_isCrossingCocycle {Y : Type u} [TopologicalSpace Y] [
     have hO₂_pc : IsPreconnected (O₂ \ X') :=
       hO₂pc.subset_closure (fun w hw => ⟨hw.1, fun hwX' => hw.2 (hψ.2.2.2.2 (hright hwX'))⟩)
         (fun w hw => hO₂cl hw.1)
-    have hO₁_ne : (O₁ \ X).Nonempty := hO₁ne.mono fun w hw => ⟨hw.1, fun hwX => hw.2 (hψ.2.2.2.2 (hleft hwX))⟩
-    have hO₂_ne : (O₂ \ X').Nonempty := hO₂ne.mono fun w hw => ⟨hw.1, fun hwX' => hw.2 (hψ.2.2.2.2 (hright hwX'))⟩
+    have hO₁_ne : (O₁ \ X).Nonempty := by
+      refine hO₁ne.mono ?_
+      intro w hw
+      exact ⟨hw.1, fun hwX => hw.2 (hψ.2.2.2.2 (hleft hwX))⟩
+    have hO₂_ne : (O₂ \ X').Nonempty := by
+      refine hO₂ne.mono ?_
+      intro w hw
+      exact ⟨hw.1, fun hwX' => hw.2 (hψ.2.2.2.2 (hright hwX'))⟩
     let U : Set S := cutNbhd ψ O₁ O₂ ∩ V
     have hUo : IsOpen U := (isOpen_cutNbhd hψ hO₁o hO₂o).inter hVo
     have hzU : a u ∈ U := by

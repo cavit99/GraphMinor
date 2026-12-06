@@ -114,8 +114,8 @@ theorem walkPts_subset_compPts {w y : S} (W : GraphWalk Γ.toGraph w y) : walkPt
 omit [ConnectedSpace S] in
 /-- `compPts Γ w` is closed. -/
 theorem isClosed_compPts (w : S) : IsClosed (compPts Γ w) := by
-  refine ((Γ.finite_V.subset fun x hx => hx.1).isClosed).union ?_
-  exact (Γ.finite_edges.subset fun e he => he.1).isClosed_biUnion fun e _ => isClosed_closure
+  refine ((Γ.finite_V.sep _).isClosed).union ?_
+  exact (Γ.finite_edges.sep _).isClosed_biUnion fun e _ => isClosed_closure
 
 omit [T2Space S] [ConnectedSpace S] in
 /-- Two components that meet are equal. -/

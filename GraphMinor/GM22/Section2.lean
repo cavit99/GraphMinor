@@ -194,7 +194,7 @@ theorem lemma_2_5_claim_3 {G L : Graph α β} {Z : Set α} {A : ι → Graph α 
       AreConnectedIn L (α_map x) (α_map y) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x y hx hy hx_tot W₁ hW₁_simp hlen
       by_cases hpos : 0 < W₁.length
       · by_cases hint : ∃ z ∈ W₁.support, z ∈ Z' ∧ z ≠ x ∧ z ≠ y
@@ -402,7 +402,7 @@ theorem lemma_2_5_claim_6 {G L : Graph α β} {Z : Set α} {A : ι → Graph α 
       AreConnectedIn (subgraphSUnion G' (range L')) x y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x y hx hy W₁ hW₁_simp hlen
       by_cases hint : ∃ z ∈ W₁.support, z ∈ Z ∧ z ≠ α_map x ∧ z ≠ α_map y
       · obtain ⟨z, hz_supp, hzZ, hzx, hzy⟩ := hint

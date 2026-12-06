@@ -35,7 +35,7 @@ theorem exists_finite_discarded_region_enclosures
       H.U \ {s} ⊆ ⋃ D ∈ F, discInt D := by
   classical
   let J := {r : Set S // r ∈ T.R ∧ (H.U ∩ r).Nonempty}
-  have hJ : Finite J := ((finite_R hS T).subset (fun _ hr => hr.1)).to_subtype
+  have hJ : Finite J := ((finite_R hS T).sep (fun r => (H.U ∩ r).Nonempty)).to_subtype
   have hex (j : J) := exists_disc_enclosing_discarded_region_piece
     hS hsph hT hH hp hsT hTp hscl hover hcover j.2.1
   choose D hD using hex

@@ -44,17 +44,17 @@ abbrev EuclideanPlane : Type := EuclideanSpace ℝ (Fin 2)
 
 /-- The closed unit disc $\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 \le 1\}$.
 Graph Minors XI, Section 3 (page 74); Graph Minors XIV, Section 2 (page 25). -/
-def ClosedUnitDisc : Set EuclideanPlane :=
+noncomputable def ClosedUnitDisc : Set EuclideanPlane :=
   Metric.closedBall 0 1
 
 /-- The open unit disc $\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 < 1\}$.
 Graph Minors XI, Section 3 (page 74); Graph Minors XIV, Section 2 (page 25). -/
-def OpenUnitDisc : Set EuclideanPlane :=
+noncomputable def OpenUnitDisc : Set EuclideanPlane :=
   Metric.ball 0 1
 
 /-- The unit circle $\{(x, y) \in \mathbb{R}^2 : x^2 + y^2 = 1\}$ in $\mathbb{R}^2$.
 Graph Minors XI, Section 3 (page 76). -/
-def UnitCircle : Set EuclideanPlane :=
+noncomputable def UnitCircle : Set EuclideanPlane :=
   Metric.sphere 0 1
 
 /-- The standard closed cylinder $[1, 2] \times S^1$.
@@ -73,7 +73,7 @@ abbrev MobiusBand : Type :=
   Quotient mobiusSetoid
 
 /-- The set of connected components of a subset $F \subseteq S$. -/
-def componentsIn {S : Type u} [TopologicalSpace S] (F : Set S) : Set (Set S) :=
+noncomputable def componentsIn {S : Type u} [TopologicalSpace S] (F : Set S) : Set (Set S) :=
   (connectedComponentIn F) '' F
 
 /-- The set of arc-wise (path) connected components of a subset $F \subseteq S$.
@@ -127,7 +127,7 @@ def IsCuff {S : Type u} [TopologicalSpace S] (C : Set S) : Prop :=
   C ∈ componentsIn (bd S)
 
 /-- The set of all cuffs of $\Sigma$. -/
-def cuffs (S : Type u) [TopologicalSpace S] : Set (Set S) :=
+noncomputable def cuffs (S : Type u) [TopologicalSpace S] : Set (Set S) :=
   componentsIn (bd S)
 
 /-- For a subset $\Delta \subseteq \Sigma$, its topological boundary in $\Sigma$ is
@@ -369,14 +369,14 @@ def E (Γ : Drawing S) : Set (Set S) :=
 /-- The set of *regions* $R(\Gamma)$ of a drawing $\Gamma$, defined as the connected components of
 $\Sigma \setminus U(\Gamma)$.
 Graph Minors VI, Section 1 (page 116); Graph Minors XI, Section 3 (page 74). -/
-def R (Γ : Drawing S) : Set (Set S) :=
+noncomputable def R (Γ : Drawing S) : Set (Set S) :=
   componentsIn (Set.univ \ Γ.U)
 
 /-- The set of *atoms* $A(\Gamma)$ of a drawing $\Gamma$: the singleton vertex sets $\{v\}$
 ($v \in V(\Gamma)$), the edges $e \in E(\Gamma)$, and the regions $r \in R(\Gamma)$.
 Graph Minors XI, Section 9 (page 104); Graph Minors XII, Section 1 (page 240);
 Graph Minors XIV, Section 2 (page 26). -/
-def A (Γ : Drawing S) : Set (Set S) :=
+noncomputable def A (Γ : Drawing S) : Set (Set S) :=
   (fun v : S => ({v} : Set S)) '' Γ.V ∪ Γ.E ∪ Γ.R
 
 /-- A vertex $v \in V(\Gamma)$ is *incident with* an edge or region $x$ if $v \in \bar{x}$.
@@ -543,7 +543,7 @@ def E (Γ : Painting S) : Set (Set S) :=
 
 /-- The set of *regions* $R(\Gamma)$ of a painting $\Gamma$.
 Graph Minors XI, Section 3 (page 75). -/
-def R (Γ : Painting S) : Set (Set S) :=
+noncomputable def R (Γ : Painting S) : Set (Set S) :=
   componentsIn (Set.univ \ Γ.U)
 
 /-- A subset $Z \subseteq \Sigma$ is *$\Gamma$-normal* for a painting $\Gamma$ if

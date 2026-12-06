@@ -238,7 +238,7 @@ theorem exists_shortest_subpath_between_sets {G : Graph α β} {X Y : Set α}
         IsGraphPathWithEnds G Q x y ∧ V(Q) ⊆ V(P) ∧ V(Q) ∩ (X ∪ Y) = {x, y} := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a' b' P hP hcard ha' hb'
       by_cases hhit : ∃ z ∈ V(P) \ {a', b'}, z ∈ X ∪ Y
       · obtain ⟨z, ⟨hzP, hz_not_ab⟩, hzXY⟩ := hhit
@@ -323,7 +323,7 @@ theorem exists_core_path_of_society_path {S : Society α β} {C : Graph α β'}
       ∃ W_C : GraphWalk C a' b', ∀ z ∈ W_C.support, z ∈ V(P') ∩ V(C) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a' b' P' hP' hcard ha' hb'
       by_cases hab' : a' = b'
       · subst hab'
@@ -926,7 +926,7 @@ theorem algorithm_8_3_correct (S : Society α β) :
       ∃ C_final : Graph α (Sym2 α), IsFourLinkedCore S C_final := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro C hC hcard
       by_cases hall : ∀ v ∈ V(C), IsFourLinkedVertexIn S C v
       · exact ⟨C, hC, hall⟩

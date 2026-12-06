@@ -82,7 +82,7 @@ structure IsGM19Drawing (G : Drawing S) : Prop where
 
 /-- The regions of `G` in `Σ` are the connected components of `Σ \ U(G)` (Graph Minors XIX,
 Section 2, page 327: "The components of $\Sigma \setminus U(G)$ are called the *regions* of $G$ in $\Sigma$"). -/
-def regions (G : Drawing S) : Set (Set S) := componentsIn G.Uᶜ
+noncomputable def regions (G : Drawing S) : Set (Set S) := componentsIn G.Uᶜ
 
 /-- The size of a drawing `G` is `|V(G)| + |E(G)|` (Graph Minors XIX, Section 5, page 335:
 "The *size* of a drawing $G$ is $|V(G)| + |E(G)|$"). -/
@@ -122,7 +122,7 @@ namespace Painting
 
 /-- The regions of a painting `Γ` in `Σ` are the connected components of `Σ \ U(Γ)` (Graph Minors
 XIX, Section 2, page 327: "the connected components of $\Sigma \setminus U$ are the *regions* of $\Gamma$"). -/
-def regions (Γ : Painting S) : Set (Set S) := componentsIn Γ.Uᶜ
+noncomputable def regions (Γ : Painting S) : Set (Set S) := componentsIn Γ.Uᶜ
 
 /-- An edge `e` is internal if `e ∩ bd(Σ) = ∅` (Graph Minors XIX, Section 2, page 327: "an edge $e$ is a *border edge* if $e \cap bd(\Sigma) \ne \emptyset$, and otherwise is
 *internal"). -/
@@ -639,7 +639,7 @@ def Painting.hatV {Shat : Type u} [TopologicalSpace Shat] (cap : IsCappedSurface
 
 /-- The regions of `Γ` in `Σ̂`: the components of `Σ̂ \ U(Γ)` (Graph Minors XIX, Section 5,
 page 337). -/
-def Painting.hatRegions {Shat : Type u} [TopologicalSpace Shat] (cap : IsCappedSurface S Shat)
+noncomputable def Painting.hatRegions {Shat : Type u} [TopologicalSpace Shat] (cap : IsCappedSurface S Shat)
     (Γ : Painting S) : Set (Set Shat) :=
   componentsIn (Γ.hatU cap)ᶜ
 
@@ -698,7 +698,7 @@ page 337). -/
 def Rstar (rad : RadialDrawing cap Γ) : Set Shat := rad.G.V \ Γ.hatV cap
 
 /-- The region of `Γ` in `Σ̂` that contains the point `x`, so that `regionOf r*` is `r`. -/
-def regionOf (_ : RadialDrawing cap Γ) (x : Shat) : Set Shat :=
+noncomputable def regionOf (_ : RadialDrawing cap Γ) (x : Shat) : Set Shat :=
   connectedComponentIn (Γ.hatU cap)ᶜ x
 
 /-- The poles (Graph Minors XIX, Section 5, page 337): "if $r \nsubseteq \Sigma$ (and hence $r$ is
@@ -709,7 +709,7 @@ def poles (rad : RadialDrawing cap Γ) : Set Shat :=
 /-- The atom of `Γ` belonging to a vertex `x` of `Γ*`: `{x}` for `x ∈ V(Γ)`, and the region `r` for
 `x = r*`. Graph Minors XIX, Section 7, page 344, writes `d(r₁*, r₂*)` for the distance between
 the atoms `r₁, r₂`, since `r*` lies in `r` and atoms are disjoint. -/
-def atomOf (rad : RadialDrawing cap Γ) (x : Shat) : Set Shat :=
+noncomputable def atomOf (rad : RadialDrawing cap Γ) (x : Shat) : Set Shat :=
   open Classical in if x ∈ Γ.hatV cap then {x} else rad.regionOf x
 
 /-- `Γ*` is a radial drawing of each painting or drawing of Graph Minors XI with the same sets. -/
@@ -836,7 +836,7 @@ def IsOutOf {Shat : Type u} [TopologicalSpace Shat] [T2Space Shat]
 /-- The atoms `A(Γ)` of a 2-cell painting `Γ` (Graph Minors XIX, Section 7, page 344:
 "The *atoms* of $\Gamma$ are the sets $\{v\} (v\in V(\Gamma))$, the edges of $\Gamma$, and the
 regions of $\Gamma$ in $\hat{\Sigma}$; and the set of atoms is denoted by $A(\Gamma)$"). -/
-def Painting.atoms {Shat : Type u} [TopologicalSpace Shat]
+noncomputable def Painting.atoms {Shat : Type u} [TopologicalSpace Shat]
     (cap : IsCappedSurface S Shat) (Γ : Painting S) : Set (Set Shat) :=
   ((fun v ↦ {cap.emb v}) '' Γ.V) ∪ ((fun e ↦ cap.emb '' e) '' Γ.E) ∪
     componentsIn (cap.emb '' Γ.U)ᶜ

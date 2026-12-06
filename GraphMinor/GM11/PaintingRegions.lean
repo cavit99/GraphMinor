@@ -238,7 +238,7 @@ theorem eq_empty_of_split (hS : IsClosedSurface S) [ConnectedSpace S] {D : Drawi
         · exact Or.inr (mem_iUnion₂.mpr ⟨r, hr, hxr⟩)
         · exact Or.inl (hr.2 ⟨hx, by rwa [(region_isOpen hr.1).interior_eq]⟩)
     rw [heq]
-    exact hC.union ((hfin.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+    exact hC.union ((hfin.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
   have hcover : Reg C₁ ∪ Reg C₂ = univ := by
     refine eq_univ_of_forall fun x => ?_
     by_cases hx : x ∈ D.U
@@ -386,7 +386,7 @@ theorem free_cell (hS : IsClosedSurface S) [ConnectedSpace S] {Γ : Painting S}
   choose! w hw using hbdne
   let V₀ : Set S := Γ.V ∪ w '' {f ∈ Γ.E | closure f ∩ Γ.V = ∅}
   have hfe : Γ.E.Finite := Γ.finite_edges
-  have hfin : V₀.Finite := Γ.finite_V.union ((hfe.subset fun _ h => h.1).image w)
+  have hfin : V₀.Finite := Γ.finite_V.union ((hfe.sep _).image w)
   have hV₀U : V₀ ⊆ Γ.U := by
     refine union_subset Γ.V_subset_U ?_
     rintro _ ⟨f, hf, rfl⟩

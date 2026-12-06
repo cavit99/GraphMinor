@@ -43,7 +43,7 @@ theorem inducedPoint_mem (g : GM06CuffGapRep h c R) (vs : List (Fin x.n))
     h.vertexImage_subset vs, hz.2⟩
 
 /-- The new cuff segment at a selected old following gap point. -/
-def inducedSegment (g : GM06CuffGapRep h c R) (vs : List (Fin x.n))
+noncomputable def inducedSegment (g : GM06CuffGapRep h c R) (vs : List (Fin x.n))
     (i : Fin (x.relabelVertexList vs x.cuffs[c]).length) : Set S :=
   connectedComponentIn ((h.cuff c).val \
     ((induceDrawing G (h.vertexImage vs)).V ∩ (h.cuff c).val)) (g.inducedPoint vs i)

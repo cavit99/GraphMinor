@@ -461,7 +461,7 @@ theorem branchWidth_le_one_iff_components_le_one_deg_ge_two
   have hG_graph : G_hyp.IsGraph := ofGraph_isGraph G hV hE
   constructor
   · intro hbw C hC
-    rw [Set.ncard_le_one_iff (C.vertexSet_finite.subset fun _ h ↦ h.1)]
+    rw [Set.ncard_le_one_iff (C.vertexSet_finite.sep _)]
     rintro u v ⟨huC, hu_deg⟩ ⟨hvC, hv_deg⟩
     by_contra hne
     obtain ⟨w_walk⟩ := hC.1.2.2 u huC v hvC

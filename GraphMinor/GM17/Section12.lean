@@ -268,7 +268,7 @@ theorem theorem_12_1_proof
     hind K.ncard K rfl hK hK_sub
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro K hcard hK hK_sub
     have hK_fin : K.Finite := G.vertexSet_finite.subset hK.1
     by_cases hn1 : n ≤ 1
@@ -1415,7 +1415,7 @@ theorem addEdgePortrayal_cellWarp {α : Type u} {β : Type v} {G : Hypergraph α
     change (π.borderPlus n₁).ncard = _ at hcard₁
     omega
   have hge : q₀ ≤ (addEdgePortrayal π hc he hends).cellWarp c :=
-    Nat.sInf_le (hle_iff ((addEdgePortrayal π hc he hends).cellWarp c) (Nat.sInf_mem hex_le))
+    Nat.sInf_le (hle_iff ((addEdgePortrayal π hc he hends).cellWarp c) (Nat.sInf_mem (s := {r | (addEdgePortrayal π hc he hends).CellWarpLE c r}) hex_le))
   suffices hle_q₀ : (addEdgePortrayal π hc he hends).CellWarpLE c q₀ from
     le_antisymm (Nat.sInf_le hle_q₀) hge
   refine (hform _).2 ?_

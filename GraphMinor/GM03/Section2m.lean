@@ -634,12 +634,12 @@ theorem runsAlongOn_support_times {S : Type*} [TopologicalSpace S]
 
 /-- Induced partial-shell vertex set at outward step `k` (`0 ≤ k < d`): inner vertices plus the
 innermost `k + 1` shell circuits `C_{d-1}, …, C_{d-1-k}`. -/
-def shellVerts {S : Type} [TopologicalSpace S] [T2Space S]
+noncomputable def shellVerts {S : Type} [TopologicalSpace S] [T2Space S]
     (D : Drawing S) (d : ℕ) (C : Fin d → Drawing S) (k : ℕ) : Set S :=
   (innerDraw D d C).V ∪ ⋃ (j : Fin d) (_ : d - 1 - k ≤ j.1), (C j).V
 
 /-- Induced partial-shell graph at outward step `k`. -/
-def shellGraph {S : Type} [TopologicalSpace S] [T2Space S]
+noncomputable def shellGraph {S : Type} [TopologicalSpace S] [T2Space S]
     (D : Drawing S) (d : ℕ) (C : Fin d → Drawing S) (k : ℕ) : Graph S (Set S) :=
   D.toGraph.induce (shellVerts D d C k)
 

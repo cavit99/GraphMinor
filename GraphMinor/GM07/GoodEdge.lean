@@ -338,7 +338,7 @@ theorem exists_frontier_edge (hr : 9 * (r + 1) ≤ 2 * alpha G) (hcuff : ∀ C �
     obtain ⟨y, hy, hyb⟩ := mem_closure_iff.mp (mem_closure_compl_bd (hS.2.2 x)) ρ (region_isOpen hρ) hx
     refine ⟨y, ⟨hyb, fun hV => ?_⟩, subset_closure hy⟩
     obtain ⟨w, -, hw⟩ := hρ
-    exact (connectedComponentIn_subset _ _ (hw ▸ hy)).2 (G.V_subset_U hV)
+    exact (connectedComponentIn_subset (univ \ G.U) w (hw ▸ hy)).2 (G.V_subset_U hV)
   obtain ⟨ρ₁, hρ₁⟩ := hIne
   obtain ⟨ρ₂, hρ₂⟩ := hOne
   obtain ⟨x, hxW, hxA, hxB⟩ := isPreconnected_closed_iff.mp hW A B hAc hBc (fun x _ => hcover (mem_univ x))
@@ -473,7 +473,7 @@ theorem frontier_edge_good (hr : 9 * (r + 1) ≤ 2 * alpha G) (hr1 : 1 ≤ r) (h
     set C' := connectedComponentIn (bd S) u with hC'def
     have hoffU : ∀ {ρ₀ : Set S}, ρ₀ ∈ G.R → ∀ q ∈ ρ₀, q ∉ G.U := fun {ρ₀} hρ₀ q hq hU => by
       obtain ⟨w, -, hw⟩ := hρ₀
-      exact (connectedComponentIn_subset _ _ (hw ▸ hq)).2 hU
+      exact (connectedComponentIn_subset (univ \ G.U) w (hw ▸ hq)).2 hU
     by_cases hCC : C' = C
     · -- At an end on `C`, a line from `C` gives a member of `𝒜_r(C)` that meets `ρ'`.
       rw [hCC] at huC'

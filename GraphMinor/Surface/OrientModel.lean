@@ -1906,7 +1906,7 @@ theorem cutChartPos_iff_of_int [CompactSpace Y] [T2Space S] {ψ : Y → S} {F : 
       · rintro ⟨⟨hzO, hzre⟩, hzk⟩
         exact ⟨cY.k z, hzk, cY.hr ⟨hzO, (show 0 < z.re from hzre).le⟩⟩
     rw [h1]
-    exact (cY.hk.mono (fun z hz => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
+    exact (cY.hk.mono (fun z (hz : z ∈ cY.O ∩ {z : ℂ | 0 < z.re}) => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
       (cY.hO.inter (isOpen_lt continuous_const Complex.continuous_re))
       (hW.inter (isClosed_bd Y).isOpen_compl)
   have hfc : ContinuousOn (cS.j ∘ ψ ∘ cY.k) (cY.j '' (W ∩ (bd Y)ᶜ)) := by
@@ -1996,7 +1996,7 @@ theorem cutChartSign_change [CompactSpace Y] [T2Space S] {ψ : Y → S} {F : Set
         show c.k (c.j w) ∈ V ∩ (bd Y)ᶜ; rw [c.hl (hVsub hwV)]; exact ⟨hwV, hwI⟩
       · rintro ⟨⟨hzO, hzre⟩, hzk⟩; exact ⟨c.k z, hzk, c.hr ⟨hzO, (show 0 < z.re from hzre).le⟩⟩
     rw [h_eq]
-    exact (c.hk.mono (fun z hz => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
+    exact (c.hk.mono (fun z (hz : z ∈ c.O ∩ {z : ℂ | 0 < z.re}) => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
       (c.hO.inter (isOpen_lt continuous_const Complex.continuous_re)) (hVo.inter (isClosed_bd Y).isOpen_compl)
   have hU2_open : IsOpen U2 := hopen_img cY₂ _ hWint_o (fun w hw => (hW₂sub hw.1.1).1.2)
   have hU1_open : IsOpen U1 := hopen_img cY₁ _ (hW₁o.inter (hWSo.preimage hψ.1)) (fun w hw => (hW₁sub hw.1).1.1)
@@ -2008,7 +2008,7 @@ theorem cutChartSign_change [CompactSpace Y] [T2Space S] {ψ : Y → S} {F : Set
         show cS₁.k (cS₁.j w) ∈ WS ∩ (bd S)ᶜ; rw [cS₁.hl (hWSsub hwW).1]; exact ⟨hwW, hwI⟩
       · rintro ⟨⟨hzO, hzre⟩, hzk⟩; exact ⟨cS₁.k z, hzk, cS₁.hr ⟨hzO, (show 0 < z.re from hzre).le⟩⟩
     rw [h_eq]
-    exact (cS₁.hk.mono (fun z hz => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
+    exact (cS₁.hk.mono (fun z (hz : z ∈ cS₁.O ∩ {z : ℂ | 0 < z.re}) => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
       (cS₁.hO.inter (isOpen_lt continuous_const Complex.continuous_re)) (hWSo.inter (isClosed_bd S).isOpen_compl)
   have hfc21 : ContinuousOn (cY₁.j ∘ cY₂.k) U2 :=
     cY₁.hj.comp (cY₂.hk.mono (by rintro _ ⟨w, ⟨hw, _⟩, rfl⟩; exact cY₂.hm (hW₂sub hw.1.1).1.2))
@@ -2134,6 +2134,7 @@ theorem cohRel_w1_cut_explicit (hY : IsSurface Y) (hS : IsSurface S) {ψ : Y →
         (fun w hw => ⟨hWYsub (hWsub hw).1, hWSsub (hWsub hw).2⟩) hWconn
       have h2 := cutChartPos_iff_of_int hψ hF hWo hy₂.1.1 hy₀W hy₀I
         (fun w hw => ⟨hWYsub (hWsub hw).1, hWSsub (hWsub hw).2⟩) hWconn
+      dsimp only [cS] at h1 h2
       dsimp only [cutChartSign, cS]
       by_cases hp : IsPosLocal ((AS.chart (AS.idx (ψ y))).j ∘ ψ ∘ cY.k) (cY.j y₀) <;>
         simp only [h1, h2, hp, ↓reduceIte]

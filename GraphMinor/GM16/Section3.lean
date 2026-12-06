@@ -159,7 +159,7 @@ theorem exists_isGraphPathWithEnds_of_skeleton_isPath {G : Graph α β}
   · change {x | x ∈ W.support} = {x | x ∈ W_P.support}
     rw [hsupp_P]
   · ext e
-    simp only [P, edgeSet_restrict, mem_inter_iff, edgeSet_induce, Set.mem_ofPred_eq, hedges_P]
+    simp only [P, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce, Set.mem_ofPred_eq, hedges_P]
     exact ⟨fun h => h.2, fun he => ⟨exists_isLink_of_mem_graphWalk_edges W he, he⟩⟩
   · change {x | x ∈ W.support} = {x | x ∈ w.support}
     rw [hsupp]
@@ -875,7 +875,7 @@ theorem exists_isLinearDecomposition_of_isRhoVortex {S : Society α β} {ρ n : 
     refine (Compatible.of_le_le hU_le le_rfl).ext ?_ ?_
     · simpa [subgraphSUnion] using hV_eq
     · ext e
-      simp only [subgraphSUnion, edgeSet_restrict, mem_inter_iff, edgeSet_induce, hV_eq, hE_eq]
+      simp only [subgraphSUnion, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce, hV_eq, hE_eq]
       refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
       obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet he
       exact ⟨x, y, hlink, hlink.left_mem, hlink.right_mem⟩
@@ -1002,7 +1002,7 @@ private lemma isGraphSeparation_vortexRightSubgraph {S : Society α β} {n : ℕ
       · exact Or.inr (Or.inl ⟨hvG, hvA⟩)
   have hE_Bi : E(B_i) = E(S.G) \ E(A i) := by
     ext e
-    simp only [B_i, vortexRightSubgraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+    simp only [B_i, vortexRightSubgraph, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
     refine ⟨fun h => h.2, fun ⟨heG, he_not_Ai⟩ => ⟨?_, heG, he_not_Ai⟩⟩
     have he_union : e ∈ E(subgraphSUnion S.G (range A)) := hLD.union_eq.symm ▸ heG
     simp only [subgraphSUnion, edgeSet_restrict, mem_inter_iff, mem_iUnion, mem_range,
@@ -1179,7 +1179,7 @@ theorem theorem_3_2_with_edge_cover :
       · exact (lemma_3_2_claim_1 hLD hij).vertexSet_mono hvAi
   have hcore_E : E(graphLocationCore S.G ℒ) = ∅ := by
     ext e
-    simp only [graphLocationCore, ℒ, edgeSet_restrict, mem_inter_iff, edgeSet_induce,
+    simp only [graphLocationCore, ℒ, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce,
       Set.mem_ofPred_eq, mem_range, forall_exists_index, forall_apply_eq_imp_iff,
       mem_empty_iff_false, iff_false]
     rintro ⟨_, heG, hall⟩

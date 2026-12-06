@@ -219,7 +219,7 @@ theorem perimeterWalkLength_union_inter (hS : IsClosedSurface S)
   have hn := r₁.isGammaNice.inter r₂.isGammaNice
   have hIU : X ∩ Y ≠ univ := fun h => r₁.ne_univ (eq_univ_of_univ_subset (h ▸ inter_subset_left))
   rw [perimeterWalkLength_eq hS (r₁.isClosed.union r₂.isClosed)
-      (r₁.isGammaNice.union r₂.isGammaNice) hunion (hne.mono fun _ h => Or.inl h.1) hu,
+      (r₁.isGammaNice.union r₂.isGammaNice) hunion (hne.mono (inter_subset_left.trans subset_union_left)) hu,
     perimeterWalkLength_eq hS hc hn hinter hne hIU,
     perimeterWalkLength_eq hS r₁.isClosed r₁.isGammaNice r₁.isSimplyConnected r₁.nonempty r₁.ne_univ,
     perimeterWalkLength_eq hS r₂.isClosed r₂.isGammaNice r₂.isSimplyConnected r₂.nonempty r₂.ne_univ]

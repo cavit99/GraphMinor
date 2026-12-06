@@ -246,9 +246,9 @@ theorem exists_lenses {D : Set S} (hD : IsClosedDisc D) {a b c : S} (ha : a ∈ 
   have hbdQ₁ : ∀ {x}, x ∈ discBd D → x ∈ Q₂ → x ∈ discBd Q₂ := fun hx hxQ ↦
     hsub₂ ⟨hsub₁ ⟨hx, hQ₂₁ hxQ⟩, hxQ⟩
   have hbQ₁₂ : discBd Q₁ ⊆ L₁ ∪ discBd D := fun x hx ↦
-    (hbQ₁ hx).imp_right fun h ↦ (connectedComponentIn_subset _ _ h).1
+    (hbQ₁ hx).imp_right fun h ↦ sdiff_subset (connectedComponentIn_subset _ _ h)
   have hbQ₂₂ : discBd Q₂ ⊆ L₂ ∪ discBd Q₁ := fun x hx ↦
-    (hbQ₂ hx).imp_right fun h ↦ (connectedComponentIn_subset _ _ h).1
+    (hbQ₂ hx).imp_right fun h ↦ sdiff_subset (connectedComponentIn_subset _ _ h)
   have hL₂c : L₂ ∩ discBd D = {b, c} := by
     ext x
     constructor

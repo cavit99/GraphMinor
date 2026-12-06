@@ -179,7 +179,7 @@ theorem two_nodes [ConnectedSpace S] (hS : IsSurface S) (hΓ : Γ.Tame) {c : Set
       · exact hZE (hin ▸ ⟨discBd_subset _ hx, .inr (mem_iUnion₂.mpr ⟨d, ⟨hd, hdc⟩, hxd⟩)⟩)
   have hnorm : Γ.IsNormal (discBd Δ) := fun x hx => Γ.tilde_subset_N hc (hUZ hx.2 hx.1)
   have hc1 : (discBd Δ ∩ Γ.N).ncard ≤ 1 := by
-    refine (Set.ncard_le_ncard (fun x hx => hUZ (Γ.N_subset hx.2) hx.1) (Γ.finite_tilde_cell hc)).trans hsmall
+    refine (Set.ncard_le_ncard (fun x (hx : x ∈ discBd Δ ∩ Γ.N) => hUZ (Γ.N_subset hx.2) hx.1) (Γ.finite_tilde_cell hc)).trans hsmall
   obtain ⟨Δ', hΔ', hb', hU'⟩ := hΓ.curve _ hΔ.isOArc_discBd hnorm hc1
   obtain ⟨x, hx⟩ := (arcComponentsIn_nonempty hc)
   rcases two_discs hS hΔ hΔ' hb'.symm with he | ⟨hcov, -⟩

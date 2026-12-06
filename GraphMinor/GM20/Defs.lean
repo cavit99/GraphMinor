@@ -173,7 +173,7 @@ noncomputable def _root_.GraphMinor.GM04.Patchwork.slash {Ω : Type*} (P : GM04.
     exact ⟨hδ, hV, P.Δ_free e he hnd _ (isGrouping_sup_emptySubgraph hδ) (by
       ext x
       simp only [SimpleGraph.Subgraph.verts_sup, GM04.emptySubgraph_verts, hV]
-      change x ∈ _ \ _ ∨ x ∈ _ ∩ _ ↔ _
+      change x ∈ (_ : Set α) \ _ ∨ x ∈ (_ : Set α) ∩ _ ↔ _
       by_cases hx : x ∈ W <;> simp [hx])⟩
 
 /-- `P₁` is a condensation of `P₂` (Graph Minors XX, Section 4, page 334): "$V(G_1) = V(G_2)$, $\pi(G_1) = \pi(G_2)$, $dom(\mu_1) = E(G_1)$, $dom(\mu_2) = E(G_2)$, for

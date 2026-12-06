@@ -324,7 +324,7 @@ def thinU (Γ : Painting S) (Δ : Set S → Set S) : Set S :=
 
 theorem finite_pieces : (pieces Γ Δ).Finite := by
   obtain ⟨D, hU, hV⟩ := Γ.exists_skDrawing
-  refine Finite.union ?_ ((Γ.finite_edges.subset fun _ h ↦ h.1).image _)
+  refine Finite.union ?_ ((Γ.finite_edges.sep _).image _)
   have := D.finite_edges
   rwa [hU, hV] at this
 
@@ -409,7 +409,7 @@ noncomputable def thinP (hΔ : IsCore Γ Δ) (g : Set S → List S)
   γ := thinγ Γ Δ g
   isClosed_U := by
     refine Γ.isClosed_skU.union ?_
-    refine (Γ.finite_edges.subset fun _ h ↦ h.1).isClosed_biUnion fun c hc ↦ ?_
+    refine (Γ.finite_edges.sep _).isClosed_biUnion fun c hc ↦ ?_
     exact (hΔ c hc.1 hc.2).1.isClosed
   V_subset := fun x hx ↦ Or.inl (Or.inl (Or.inl hx))
   finite_V := Γ.finite_V

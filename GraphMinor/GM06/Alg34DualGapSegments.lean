@@ -26,7 +26,7 @@ variable {S : Type u} [TopologicalSpace S]
   {R : List (Fin x.regions.length)}
 
 /-- The dual gap containing the next supplied primal cuff vertex. -/
-def dualFollowingSegment (g : GM06CuffGapRep h c R) (D : Drawing S)
+noncomputable def dualFollowingSegment (g : GM06CuffGapRep h c R) (D : Drawing S)
     (i : Fin x.cuffs[c].length) : Set S :=
   connectedComponentIn (bd S \ (D.V ∩ bd S)) (g.dualFollowingPoint i)
 

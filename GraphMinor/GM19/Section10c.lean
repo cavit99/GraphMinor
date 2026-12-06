@@ -108,7 +108,7 @@ theorem wellBehaved_of_fragment {χ : ColourScheme S β} {K : Drawing S} (ψ : S
           (fragPainting (a₀ := a₀) (hD _ (h 0)) hF flip (seq j).P (hD _ (h j)) (h j).anchored) σv σe) :
     IsWellBehavedPlaces {X | IsCutPlace χ K ψ l m X ∧ Q X} := by
   classical
-  refine theorem_9_3_proof (fun _ ↦ l) (fun X hX A hA v hv ↦ hX.1.arms_π A hA v hv) (m := m) (n := l.length) (fun X hX ↦ hX.1.arms_card)
+  refine theorem_9_3_proof (fun _ ↦ l) (fun X (hX : X ∈ {X | IsCutPlace χ K ψ l m X ∧ Q X}) A hA v hv ↦ hX.1.arms_π A hA v hv) (m := m) (n := l.length) (fun X (hX : X ∈ {X | IsCutPlace χ K ψ l m X ∧ Q X}) ↦ hX.1.arms_card)
     (fun _ _ ↦ le_rfl) fun seq hs ↦ ?_
   have h : ∀ i, IsCutPlace χ K ψ l m (seq i) := fun i ↦ (hs i).1
   obtain ⟨flip, hflip⟩ := (hD _ (h 0)).exists_flip

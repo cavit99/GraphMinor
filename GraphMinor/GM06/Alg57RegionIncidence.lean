@@ -37,7 +37,7 @@ theorem infty_notMem_cylinderSphereDrawing_U (F : Drawing ClosedCylinder) :
   exact OnePoint.coe_ne_infty _ hp
 
 /-- The reverse dart `c̄ᵢ` of the `i`th inner gap. -/
-def reverseInnerGapDart (k : ℕ) (i : Fin k) (F : Drawing ClosedCylinder)
+noncomputable def reverseInnerGapDart (k : ℕ) (i : Fin k) (F : Drawing ClosedCylinder)
     (he : cylinderToSphere '' (initialCuffGapCurve k i '' Ioo 0 1) ∈ (cylinderSphereDrawing F).E) :
     DrawingDart (cylinderSphereDrawing F) :=
   ⟨(cylinderToSphere '' (initialCuffGapCurve k i '' Ioo 0 1), true), he⟩

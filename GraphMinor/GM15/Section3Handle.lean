@@ -1090,6 +1090,8 @@ theorem exists_pinched_handleSplit {S : Type w} [TopologicalSpace S] [T2Space S]
     refine isClosed_le ?_ (continuous_fst.comp continuous_subtype_val)
     fun_prop
   have hA_mid_cl : IsClosed A_mid := by
+    rw [show A_mid = {q : ClosedCylinder | 1 + δ₁ q.1.2 ≤ q.1.1} ∩
+      {q : ClosedCylinder | q.1.1 ≤ 2 - δ₂ q.1.2} from rfl]
     refine IsClosed.inter ?_ ?_
     · refine isClosed_le ?_ (continuous_fst.comp continuous_subtype_val)
       fun_prop

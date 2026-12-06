@@ -341,8 +341,8 @@ theorem graph_conn (h : IsTriang V E 𝓕) [ConnectedSpace X] {S : Set X} (hS : 
       obtain ⟨u, v, -, hl, hi⟩ := h.dis.graph.edge e he
       have hu : u ∈ e ∩ V := hi ▸ .inl rfl
       exact hΦ'.2 ⟨hΦ'.1, u, ⟨h2 hu.1, hu.2⟩, hsame Φ hΦ.1 a ha u ⟨h1 hu.1, hu.2⟩ has⟩
-  have hA : IsClosed (⋃₀ 𝓐) := (h.dis.fin.subset fun Φ hΦ => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
-  have hB : IsClosed (⋃₀ 𝓑) := (h.dis.fin.subset fun Φ hΦ => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
+  have hA : IsClosed (⋃₀ 𝓐) := (h.dis.fin.subset fun Φ (hΦ : Φ ∈ 𝓐) => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
+  have hB : IsClosed (⋃₀ 𝓑) := (h.dis.fin.subset fun Φ (hΦ : Φ ∈ 𝓑) => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
   have hU : ⋃₀ 𝓐 ∪ ⋃₀ 𝓑 = univ := by
     rw [eq_univ_iff_forall]
     intro y
@@ -410,9 +410,9 @@ theorem link_conn (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) {w : X} (hw :
   let C : Set X := ⋃₀ {Ψ ∈ 𝓕 | w ∉ Ψ} ∪ (V \ {w}) ∪ ⋃₀ {e ∈ E | w ∉ e}
   have hC : IsClosed C := by
     refine (IsClosed.union ?_ ?_).union ?_
-    · exact (h.dis.fin.subset fun Ψ hΨ => hΨ.1).isClosed_sUnion fun Ψ hΨ => (h.dis.disc Ψ hΨ.1).isClosed
+    · exact (h.dis.fin.subset fun Ψ (hΨ : Ψ ∈ {Ψ ∈ 𝓕 | w ∉ Ψ}) => hΨ.1).isClosed_sUnion fun Ψ hΨ => (h.dis.disc Ψ hΨ.1).isClosed
     · exact (h.dis.graph.fin.subset sdiff_subset).isClosed
-    · refine (h.dis.graph.fine.subset fun e he => he.1).isClosed_sUnion fun e he => ?_
+    · refine (h.dis.graph.fine.subset fun e (he : e ∈ {e ∈ E | w ∉ e}) => he.1).isClosed_sUnion fun e he => ?_
       obtain ⟨u, v, -, hl, -⟩ := h.dis.graph.edge e he.1
       exact hl.isCompact.isClosed
   have hwC : w ∉ C := by
@@ -427,7 +427,7 @@ theorem link_conn (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) {w : X} (hw :
   let 𝓑 : Set (Set X) := {Ψ ∈ 𝓕 | w ∈ Ψ} \ 𝓐
   have hA : IsClosed (⋃₀ 𝓐) := (h.dis.fin.subset hs).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ (hs hΦ)).isClosed
   have hB : IsClosed (⋃₀ 𝓑) :=
-    (h.dis.fin.subset fun Ψ hΨ => hΨ.1.1).isClosed_sUnion fun Ψ hΨ => (h.dis.disc Ψ hΨ.1.1).isClosed
+    (h.dis.fin.subset fun Ψ (hΨ : Ψ ∈ 𝓑) => hΨ.1.1).isClosed_sUnion fun Ψ hΨ => (h.dis.disc Ψ hΨ.1.1).isClosed
   have hmeet : ∀ Ψ ∈ 𝓕, w ∈ Ψ → ∃ y ∈ B \ {w}, y ∈ Ψ := fun Ψ hΨ hwΨ => by
     have h1 : w ∈ closure (discInt Ψ) := (h.dis.disc Ψ hΨ).subset_closure_discInt hwΨ
     obtain ⟨y, hy, hyi⟩ := mem_closure_iff.mp h1 B c.isOpen hwB

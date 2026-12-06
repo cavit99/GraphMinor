@@ -715,7 +715,7 @@ $H$ with $|U(G) \cap U(H')| \le w(\Sigma, k, n)$.*" -/
 theorem theorem_3_6_proof
     (hS : IsSurface S') (k n : ℕ) :
     IsW36Bound S' k n (wSurface S' k n) :=
-  Nat.sInf_mem (exists_isW36Bound hS k n)
+  Nat.sInf_mem (s := {w | IsW36Bound S' k n w}) (exists_isW36Bound hS k n)
 
 end Section3Main
 

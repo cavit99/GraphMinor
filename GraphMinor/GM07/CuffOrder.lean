@@ -157,7 +157,7 @@ theorem exists_top_split (hN : IsOArc N.U) (hR : ∀ i, (R i).IsSubdrawing N) (h
     exact hm0 (le_antisymm h5 hm.1)
   have hcomp : ∀ i, IsCompact {m | m ∈ Icc (0 : ℝ) 1 ∧ τ m ∈ (R i).U} := fun i => by
     have h1 := hτ.cont.preimage_isClosed_of_isClosed isClosed_Icc (R i).isClosed_U
-    exact (isCompact_Icc.of_isClosed_subset h1 inter_subset_left)
+    exact (isCompact_Icc.of_isClosed_subset h1 (sep_subset _ _))
   obtain ⟨a, ha, hamax⟩ := (hcomp l).exists_isMaxOn ⟨0, hmem01.1, by rw [hτ.zero]; exact htU l⟩ continuous_id.continuousOn
   obtain ⟨b, hb, hbmin⟩ := (hcomp r).exists_isMinOn ⟨1, hmem01.2, by rw [hτ.one]; exact htU r⟩ continuous_id.continuousOn
   have hab : a < b := by

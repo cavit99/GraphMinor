@@ -106,7 +106,7 @@ theorem exists_radial_star_collapse
       rcases hsub hxe with hxr | rfl
       · exact region_subset hr hxr (hdelete.U_subset hxU)
       · exact hvnot hxU
-  exact exists_star_collapse hS (K.finite_edges.subset fun _ he => he.1)
+  exact exists_star_collapse hS (K.finite_edges.sep fun e => v ∈ closure e)
     closure v hlines hmeet (deleteVertices Γ {v}).isClosed_U havoid
 
 /-- The radial star lies in the region containing the deleted
@@ -162,7 +162,7 @@ theorem exists_radial_star_collapse_in_region
   have hsub := radial_star_subset_deleted_region hS hK hv hr' hvr'
   have havoid : Disjoint ({v} ∪ ⋃ e ∈ {e ∈ K.E | v ∈ closure e}, closure e) r'ᶜ :=
     disjoint_left.mpr fun _ hx hxn => hxn (hsub hx)
-  exact exists_star_collapse hS (K.finite_edges.subset fun _ he => he.1)
+  exact exists_star_collapse hS (K.finite_edges.sep fun e => v ∈ closure e)
     closure v hlines hmeet (region_isOpen hr').isClosed_compl havoid
 
 end GraphMinor.GM12

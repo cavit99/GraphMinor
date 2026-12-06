@@ -137,7 +137,7 @@ theorem arcs_at_mark {O A : Set X} {x y a : X} (hO : IsOArc O) (hA : A.Finite) (
     by_contra hno
     push Not at hno
     let T := ⋃₀ {L' | IsArcOf O A L' ∧ a ∉ L'}
-    have hTc : IsClosed T := (hfin.subset fun _ h => h.1).isClosed_sUnion fun L' h => h.1.isClosed
+    have hTc : IsClosed T := (hfin.sep _).isClosed_sUnion fun L' h => h.1.isClosed
     have hMT : M ⊆ T := hM.subset_closure_diff.trans (closure_minimal (fun w hw => ?_) hTc)
     · exact (hMT hM.left_mem).elim fun L' h => h.1.2 h.2
     · have hwO : w ∈ ⋃₀ {L | IsArcOf O A L} := by rw [hcov]; exact hu ▸ .inr hw.1
@@ -175,8 +175,8 @@ theorem arcs_agree {𝓑 : Set (Set X)} {p : Set X → Prop} (hf : 𝓑.Finite) 
     {L L' : Set X} (hL : L ∈ 𝓑) (hL' : L' ∈ 𝓑) (hn : L.Nonempty) (hn' : L'.Nonempty) : p L ↔ p L' := by
   by_contra hne
   have key : ∀ {M M' : Set X}, M ∈ 𝓑 → M' ∈ 𝓑 → M.Nonempty → M'.Nonempty → p M → ¬ p M' → False := fun {M M'} hM hM' hnM hnM' h1 h2 => by
-    have hcT : IsClosed (⋃₀ {K | K ∈ 𝓑 ∧ p K}) := (hf.subset fun _ h => h.1).isClosed_sUnion fun K h => hcl K h.1
-    have hcT' : IsClosed (⋃₀ {K | K ∈ 𝓑 ∧ ¬ p K}) := (hf.subset fun _ h => h.1).isClosed_sUnion fun K h => hcl K h.1
+    have hcT : IsClosed (⋃₀ {K | K ∈ 𝓑 ∧ p K}) := (hf.sep _).isClosed_sUnion fun K h => hcl K h.1
+    have hcT' : IsClosed (⋃₀ {K | K ∈ 𝓑 ∧ ¬ p K}) := (hf.sep _).isClosed_sUnion fun K h => hcl K h.1
     have hsub : ⋃₀ 𝓑 ⊆ ⋃₀ {K | K ∈ 𝓑 ∧ p K} ∪ ⋃₀ {K | K ∈ 𝓑 ∧ ¬ p K} := fun x ⟨K, hK, hx⟩ => by
       by_cases hp : p K
       · exact .inl ⟨K, ⟨hK, hp⟩, hx⟩
@@ -214,7 +214,7 @@ theorem arcs_cover_line {O A C₁ C₂ : Set X} {u v : X} (hO : IsOArc O) (hA : 
     (hun : C₁ ∪ C₂ = O) (hin : C₁ ∩ C₂ = {u, v}) : ⋃₀ {L | IsArcOf O A L ∧ L ⊆ C₁} = C₁ := by
   obtain ⟨hfin, hcov⟩ := arcOf_family hO hA hAO hu hv huv
   refine Subset.antisymm (sUnion_subset fun L h => h.2) ?_
-  have hcl : IsClosed (⋃₀ {L | IsArcOf O A L ∧ L ⊆ C₁}) := (hfin.subset fun _ h => h.1).isClosed_sUnion fun L h => h.1.isClosed
+  have hcl : IsClosed (⋃₀ {L | IsArcOf O A L ∧ L ⊆ C₁}) := (hfin.sep _).isClosed_sUnion fun L h => h.1.isClosed
   refine hC₁.subset_closure_diff.trans (closure_minimal (fun x hx => ?_) hcl)
   have hxO : x ∈ ⋃₀ {L | IsArcOf O A L} := by
     rw [hcov]

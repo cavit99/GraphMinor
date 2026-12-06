@@ -142,7 +142,7 @@ theorem sec4Component_proved : Sec4ComponentStatement := by
     intro a ha haD
     have hreach_va : ReachIn (apex K D) (apexVerts S \ X) (some v) (some a) :=
       reachIn_apex_of_reachIn (T := apexVerts S \ X)
-        (fun y hy => ⟨Or.inr ⟨y, hy.1, rfl⟩, hy.2⟩) ha
+        (fun y (hy : y ∈ S \ X₀) => ⟨Or.inr ⟨y, hy.1, rfl⟩, hy.2⟩) ha
     have ha_apex : some a ∈ apexVerts S \ X :=
       ⟨Or.inr ⟨a, (hA_sub_SX₀ ha).1, rfl⟩, (hA_sub_SX₀ ha).2⟩
     have hnone_apex : (none : Option V) ∈ apexVerts S \ X :=

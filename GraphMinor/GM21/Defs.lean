@@ -176,7 +176,7 @@ inductive ObtainedBySplittingLe {α : Type u} {β : Type v} : ℕ → Hypergraph
 cuff $C$, we call the connected components of $bd(\Sigma) \setminus V(\Gamma)$ the *spaces* of
 $\Gamma$ in $\Sigma$. For every space $s$ there are two vertices $u, v$ such that
 $s \cup \{u, v\}$ is a line; we call $u, v$ the *ends* of $s$." -/
-def drawingSpaces {S : Type w} [TopologicalSpace S] (Γ : Drawing S) : Set (Set S) :=
+noncomputable def drawingSpaces {S : Type w} [TopologicalSpace S] (Γ : Drawing S) : Set (Set S) :=
   componentsIn (bd S \ Γ.V)
 
 /-- `s` is a space of `Γ` in `S`. -/
@@ -431,7 +431,7 @@ cuff $C$, we define $\Gamma^+$ to be the drawing in $\hat{\Sigma}$ with
 $U(\Gamma^+) = U(\Gamma) \cup bd(\Sigma)$ and $V(\Gamma^+) = V(\Gamma)$."
 Viewed as an abstract hypergraph (graph), `Γ^+` has vertex set `Γ.V` and edge set
 `Γ.E ∪ drawingSpaces Γ`. -/
-def drawingPlusHypergraph {S : Type w} [TopologicalSpace S] (Γ : Drawing S)
+noncomputable def drawingPlusHypergraph {S : Type w} [TopologicalSpace S] (Γ : Drawing S)
     (h_spaces_fin : (drawingSpaces Γ).Finite) : Hypergraph S (Set S) where
   vertexSet := Γ.V
   edgeSet := Γ.E ∪ drawingSpaces Γ

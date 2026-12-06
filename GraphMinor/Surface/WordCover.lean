@@ -74,7 +74,10 @@ theorem isClosed_covRel [TopologicalSpace A] [DiscreteTopology A] [Finite A] (hW
   let R3 : Set ((Dsk W × A) × (Dsk W × A)) :=
     {p | p.1.1.1 ∈ crn W ∧ p.2.1.1 ∈ crn W ∧ covRel W g p.1 p.2}
   have hR2 : IsClosed R2 := by
-    refine hIx.isClosed_biUnion fun d _ => IsClosed.inter ?_ ?_
+    refine hIx.isClosed_biUnion fun d _ => ?_
+    rw [show {p : (Dsk W × A) × (Dsk W × A) | (p.1.1.1, p.2.1.1) ∈ E d ∧ p.2.2 - p.1.2 = c d} =
+        {p | (p.1.1.1, p.2.1.1) ∈ E d} ∩ {p | p.2.2 - p.1.2 = c d} by ext; simp]
+    refine IsClosed.inter ?_ ?_
     · have h1 : Continuous fun p : (Dsk W × A) × (Dsk W × A) => (p.1.1.1, p.2.1.1) := by fun_prop
       exact (hE d).preimage h1
     · have h1 : Continuous fun p : (Dsk W × A) × (Dsk W × A) => (p.1.2, p.2.2) := by fun_prop

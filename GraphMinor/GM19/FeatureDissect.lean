@@ -198,7 +198,7 @@ theorem exists_leaf_loop [T2Space S] {V : Set S} {E : Set (Set S)} (hg : IsGraph
     · exact hsub1 hps'
     · exact hsub1 (hVE hx)
   have hE1 : gr (insert (ℓ s) V) E₁ = ⋃₀ E := by
-    rw [hgr1, insert_eq_of_mem (.inr hps'), hgr]
+    rw [hgr1, insert_eq_of_mem (Or.inr hps'), hgr]
   have hE1' : ⋃₀ E₁ = ⋃₀ E := by rw [← hE1]; exact (union_eq_right.mpr hV1).symm
   have hA : range A' ∩ gr (insert (ℓ s) V) E₁ = {v, ℓ s} := by rw [hE1, ← hgr, hmeet]
   obtain ⟨hg2, -⟩ := hg1.add_arc hvp hlA (.inr hv) (.inl rfl) hA

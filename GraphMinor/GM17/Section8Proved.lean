@@ -534,10 +534,10 @@ theorem gm17_theorem_8_5
   refine ⟨Δ, hΔ, hbd, ⟨π.areaGraph Δ, B, hAB, ?_, ?_⟩, hdisj_cases⟩
   · change (⋃ c ∈ {c ∈ π.Γ.C | c ⊆ Δ} ∩ π.Γ.C, (π.cellGraph c).vertexSet) =
       ⋃ c ∈ {c ∈ π.Γ.C | c ⊆ Δ}, (π.cellGraph c).vertexSet
-    rw [inter_eq_left.mpr fun _ h => h.1]
+    rw [inter_eq_left.mpr (sep_subset _ _)]
   · change (⋃ c ∈ {c ∈ π.Γ.C | c ⊆ Δ} ∩ π.Γ.C, (π.cellGraph c).edgeSet) =
       ⋃ c ∈ {c ∈ π.Γ.C | c ⊆ Δ}, (π.cellGraph c).edgeSet
-    rw [inter_eq_left.mpr fun _ h => h.1]
+    rw [inter_eq_left.mpr (sep_subset _ _)]
 
 /-! ## 6. Internal Cells Meeting the Boundary: (8.6) (Page 182) -/
 
@@ -1127,7 +1127,7 @@ theorem theorem_8_7_proof
   obtain ⟨-, -, -, -, -, -, hIntNode⟩ :=
     region_boundary_props h𝒯 π htrue hred hwarp hθ
   have hstar_fin : {c ∈ π.Γ.CStar | n ∈ tilde c}.Finite :=
-    (π.Γ.finite_cells.subset fun _ h => h.1).subset fun _ h => h.1
+    (π.Γ.finite_cells.subset (t := π.Γ.CStar) fun _ h => h.1).sep _
   by_cases hn_bd : n ∈ bd π.S
   · -- Case 1: `n` is a border node on some cuff `Θ`.
     let Θ := connectedComponentIn (bd π.S) n

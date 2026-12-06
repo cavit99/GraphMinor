@@ -743,7 +743,7 @@ theorem theorem_2_2_univ (U : Set Circle) (Δ : Set (Set Circle))
   constructor
   · rintro ⟨v, hv, rfl⟩
     obtain ⟨δ, hδ, hvδ⟩ := hv
-    convert hδ
+    convert hδ using 1
     ext v'
     simp only [mem_ofPred_eq]
     constructor

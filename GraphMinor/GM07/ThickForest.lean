@@ -618,7 +618,7 @@ theorem exists_forest_thick (hS : IsSurface S) {H : Drawing S} (hH : IsSurfaceFo
     (if v ∈ bd S then j '' (bd S \ f v '' Ioo (-ε v) (ε v)) else K)
   have hBc : ∀ v ∈ H.V, IsClosed (BB v) := fun v hv => by
     refine (((H.finite_V.subset sdiff_subset).image j).isClosed.union ?_).union ?_
-    · exact (H.finite_edges.subset fun e he => he.1).isClosed_biUnion fun e he => hclc e he.1
+    · exact (H.finite_edges.sep _).isClosed_biUnion fun e he => hclc e he.1
     · by_cases h : v ∈ bd S
       · simp only [h, ite_true]
         exact hj.isClosedMap _ (hm v ⟨hv, h⟩).isClosed_rest

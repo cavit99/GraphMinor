@@ -464,7 +464,7 @@ theorem edges_same (hS : IsSurface S) (h3 : Γ.IsInternallyThreeConnected)
     obtain ⟨x, hx⟩ := hnon a ha
     obtain ⟨y, hy⟩ := hnon b hb
     have hne : C₁.Nonempty := ⟨_, x, mem_iUnion₂.mpr ⟨a, ⟨ha, hta⟩, hx⟩, rfl⟩
-    have hempty := GM11.eq_empty_of_split hT hD2.2 (hcl _ fun _ h ↦ h.1) (hcl _ fun _ h ↦ h.1) hdis
+    have hempty := GM11.eq_empty_of_split hT hD2.2 (hcl _ (sep_subset _ _)) (hcl _ (sep_subset _ _)) hdis
       hU hne
     have hmem : cap.emb y ∈ C₂ := ⟨y, mem_iUnion₂.mpr ⟨b, ⟨hb, htb⟩, hy⟩, rfl⟩
     have hC₂ : C₂ = ∅ := hempty

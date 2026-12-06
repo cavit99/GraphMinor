@@ -644,7 +644,7 @@ theorem claim_5_2_5 {α : Type u} {β : Type v}
   have hLB_term : (terminals (L ∩ B)).ncard ≤ p + θ₄ := by
     have hsub := (GM21.theorem_2_2_proof hL.1.1 hsep).2
     have hfin₁ : (terminals L \ A.vertexSet).Finite :=
-      (L.vertexSet_finite.subset fun _ h => h.1).subset sdiff_subset
+      (L.vertexSet_finite.sep _).subset sdiff_subset
     have hfin₂ : (A ∩ B).vertexSet.Finite := (A ∩ B).vertexSet_finite
     calc
       (terminals (L ∩ B)).ncard

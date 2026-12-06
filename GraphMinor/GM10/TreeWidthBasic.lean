@@ -623,7 +623,7 @@ theorem exists_inc_deleteVertices_isoSet {G : Hypergraph α β} {v : α}
   · exact (hnot hvG).elim
   · push Not at hinc
     obtain ⟨e, he⟩ := hinc
-    exact ⟨e, (deleteVertices_inc_of_isolated (fun _ h ↦ h.2) e v).2 he⟩
+    exact ⟨e, (deleteVertices_inc_of_isolated (X := isoSet G) (fun _ h ↦ h.2) e v).2 he⟩
 
 /-- Restricting a tree-decomposition `(T, τ)` of `G` by deleting a set `X` of isolated vertices
 gives a tree-decomposition of `G.deleteVertices X`. -/

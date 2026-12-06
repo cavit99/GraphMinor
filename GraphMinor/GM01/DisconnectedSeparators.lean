@@ -548,7 +548,7 @@ theorem theorem_2_8_simple {θ d r m n : ℕ} (hθ : 6 ≤ θ) (heven : Even θ)
     exact hind _ hfin hG hA₁ hA₂ hX hX_card P hP_fam hP_avoids B hB_le hB_comp hB_disj hB_sep rfl
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro m G hfin hG A₁ A₂ X hA₁ hA₂ hX hX_card P hP_fam hP_avoids B hB_le hB_comp hB_disj hB_sep hN
     by_contra hnot
     rcases not_or.1 hnot with ⟨hm_ge, hn_ge⟩

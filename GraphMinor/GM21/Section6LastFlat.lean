@@ -218,7 +218,7 @@ theorem isFlat (hR : IsClosedDisc R) : IsFlat (jumpUnion R M U) := by
   -- Continuity on each piece, and so on the union.
   have hGc : ∀ j ∈ M, ContinuousOn (G j) (U j ×ˢ univ) := fun j hj =>
     (hHc j hj).comp_continuousOn
-      (((hℓ'c j hj).comp continuousOn_fst fun p hp => hp.1).prodMk continuousOn_snd)
+      (((hℓ'c j hj).comp continuousOn_fst (s := U j ×ˢ univ) fun p hp => hp.1).prodMk continuousOn_snd)
   have hDc : ContinuousOn D (jumpUnion R M U ×ˢ univ) := by
     have hpiece : ∀ s : Finset ι, s ⊆ M →
         ContinuousOn D ((R ∪ ⋃ j ∈ s, U j) ×ˢ (univ : Set I)) := by

@@ -158,7 +158,7 @@ theorem curve_disc (hΓ : Γ.Tame) {r F : Set S} {a : S} (hr : r ∈ Γ.regions)
   obtain ⟨Δ, hΔ, hb, hsub⟩ := hΓ.curve F hF (fun x hx => by
     rw [hU hx.1 hx.2]
     exact haN) (by
-    refine (Set.ncard_le_ncard (t := {a}) (fun x hx => hU hx.1 (Γ.N_subset hx.2)) (finite_singleton a)).trans (by simp))
+    refine (Set.ncard_le_ncard (t := {a}) (fun x (hx : x ∈ F ∩ Γ.N) => hU hx.1 (Γ.N_subset hx.2)) (finite_singleton a)).trans (by simp))
   exact ⟨Δ, hΔ, hb, fun x hxU hne hxΔ => hne (hU (hsub ⟨hxΔ, hxU⟩) hxU)⟩
 
 /-- Two lines at a node along the far sides of two strips, closed up inside the region. -/

@@ -37,7 +37,8 @@ theorem glue_prim {𝓒 : Set (Set X)} (hf : 𝓒.Finite) (hc : ∀ P ∈ 𝓒, 
     exact this
   have hnear : ∀ p : X, ∃ W ∈ 𝓝 p, W ×ˢ W ⊆ N₁ ∩ N₂ ∧ ∀ x ∈ W, ψ p x = k p + k x ∧ ψ x p = k x + k p := fun p => by
     obtain ⟨A, hA, B, hB, hAB⟩ := mem_nhds_prod_iff.mp (Filter.inter_mem (hN₁ p) (hN₂ p))
-    have hC : IsClosed (⋃₀ {P ∈ 𝓒 | p ∉ P}) := (hf.subset fun P hP => hP.1).isClosed_sUnion fun P hP => hc P hP.1
+    have hC : IsClosed (⋃₀ {P ∈ 𝓒 | p ∉ P}) :=
+      (hf.subset fun P (hP : P ∈ {P ∈ 𝓒 | p ∉ P}) => hP.1).isClosed_sUnion fun P hP => hc P hP.1
     have hW₁ : (⋃₀ {P ∈ 𝓒 | p ∉ P})ᶜ ∈ 𝓝 p := hC.isOpen_compl.mem_nhds (by
       rintro ⟨P, hP, h1⟩
       exact hP.2 h1)

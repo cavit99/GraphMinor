@@ -67,7 +67,7 @@ theorem gm02RecursivePrefix_exec (q root w : ℕ)
         s'.regs (gm02RecursiveControlBase q + 10) = pref.length := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro n phase hmeasure hnroot x hx pref cap hcap htotal s hsrc hphase hindex hstate hstack hpos
     let p := gm02RecursiveParentArr q
     let b := gm02RecursiveControlBase q

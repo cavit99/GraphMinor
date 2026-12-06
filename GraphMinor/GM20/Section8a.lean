@@ -324,7 +324,7 @@ theorem W_diff (hL : IsChordData Γ L) (hc : c ∈ Γ.C) : W L c \ Γ.N = τ L c
     exact subset_closure hx
 
 /-- The new set `U`. -/
-def U' (Γ : Painting S) (L : Set S → Set S) : Set S := Γ.N ∪ ⋃ c ∈ Γ.C, W L c
+noncomputable def U' (Γ : Painting S) (L : Set S → Set S) : Set S := Γ.N ∪ ⋃ c ∈ Γ.C, W L c
 
 theorem isClosed_W (hL : IsChordData Γ L) (hc : c ∈ Γ.C) : IsClosed (W L c) := by
   rw [← closure_τ hL hc]

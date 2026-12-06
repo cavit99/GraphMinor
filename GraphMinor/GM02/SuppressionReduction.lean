@@ -32,7 +32,7 @@ theorem exists_suppression_minimal {α : Type u} {β : Type v}
   classical
   generalize hn : V(G).ncard = n
   induction n using Nat.strong_induction_on generalizing G with
-  | h n ih =>
+  | ind n ih =>
     by_cases hstep : ∃ d : SuppressionData G, P d.result
     · obtain ⟨d, hd⟩ := hstep
       have hfinite := d.result_finite hV hE

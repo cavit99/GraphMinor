@@ -240,10 +240,10 @@ theorem lemma_2_3_claim_1 {L : Graph α β} (hV : V(L).Finite) (hE : E(L).Finite
     intro e u w hl
     have hu_pos : 1 ≤ vertexValency L u := by
       rw [vertexValency_eq_ncard_inc_of_isGraphForest hF u]
-      exact (ncard_pos (hE.subset fun _ h => h.1)).mpr ⟨e, hl.edge_mem, w, hl⟩
+      exact (ncard_pos (hE.sep _)).mpr ⟨e, hl.edge_mem, w, hl⟩
     have hw_pos : 1 ≤ vertexValency L w := by
       rw [vertexValency_eq_ncard_inc_of_isGraphForest hF w]
-      exact (ncard_pos (hE.subset fun _ h => h.1)).mpr ⟨e, hl.edge_mem, u, hl.symm⟩
+      exact (ncard_pos (hE.sep _)).mpr ⟨e, hl.edge_mem, u, hl.symm⟩
     exact ⟨fun ⟨_, h0⟩ => by omega, fun ⟨_, h0⟩ => by omega⟩
   have hEL'_eq : E(L') = E(L) := by
     ext e

@@ -495,10 +495,10 @@ theorem vertexDegree_contract_eq (v : α) :
   vertexDegree_eq_ncard_incidentEdges (fun _ hf ↦ contract_ends_ncard hN heN hex hey hxy hf) v
 
 theorem one_le_ncard_incidentEdges_x : 1 ≤ (incidentEdges N x).ncard :=
-  (ncard_pos (N.edgeSet_finite.subset fun _ h ↦ h.1)).2 ⟨e, heN, hex⟩
+  (ncard_pos (N.edgeSet_finite.sep _)).2 ⟨e, heN, hex⟩
 
 theorem one_le_ncard_incidentEdges_y : 1 ≤ (incidentEdges N y).ncard :=
-  (ncard_pos (N.edgeSet_finite.subset fun _ h ↦ h.1)).2 ⟨e, heN, hey⟩
+  (ncard_pos (N.edgeSet_finite.sep _)).2 ⟨e, heN, hey⟩
 
 /-- The terminals of `N / e` are the images of the terminals of `N`. -/
 theorem terminals_contract : terminals (contract x y e N) = mergeVertex x y '' terminals N := by

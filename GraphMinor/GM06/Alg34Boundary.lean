@@ -62,7 +62,7 @@ theorem alg34_exists_region_boundary (hS : IsClosedDiscSpace S)
   let es := (Finset.univ.filter (fun j => (e j).val ⊆ closure r)).toList
   refine ⟨⟨vs, es⟩, ?_⟩
   rw [alg34_region_boundary_eq hS hG hr]
-  apply congrArg₂ (· ∪ ·)
+  congr 1
   · ext p
     constructor
     · rintro ⟨hpV, hpr⟩

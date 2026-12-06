@@ -35,7 +35,7 @@ namespace TangleDatum
 variable (D : TangleDatum cap χ) (H : Drawing Shat) (k : ℕ) (Y : Set Shat)
 
 /-- The zone: the vertices of `Γ` that are `(k + 1)`-near `H`, and the regions of `Γ` with a `(k + 2)`-near centre. -/
-def nearZone : Set Shat :=
+noncomputable def nearZone : Set Shat :=
   {x | x ∈ D.P.Γ.hatV cap ∧ D.IsNear H (k + 1) x} ∪
     ⋃ w ∈ {w | w ∈ D.rad.Rstar ∧ D.IsNear H (k + 2) w}, D.rad.regionOf w
 
@@ -328,8 +328,8 @@ theorem IsZoneSet.ring_region_subset (hY : IsZoneSet D H k Y) (hH : H.IsSubdrawi
   let ℬ : Set (Set Shat) := {q | q ∈ G.R ∧ ¬ IsGood D H k Y q}
   let A : Set Shat := ⋃ q ∈ 𝒜, closure q
   let B : Set Shat := ⋃ q ∈ ℬ, closure q
-  have hAc : IsClosed A := (hRfin.subset fun _ h ↦ h.1).isClosed_biUnion fun _ _ ↦ isClosed_closure
-  have hBc : IsClosed B := (hRfin.subset fun _ h ↦ h.1).isClosed_biUnion fun _ _ ↦ isClosed_closure
+  have hAc : IsClosed A := (hRfin.sep _).isClosed_biUnion fun _ _ ↦ isClosed_closure
+  have hBc : IsClosed B := (hRfin.sep _).isClosed_biUnion fun _ _ ↦ isClosed_closure
   have hcover : ∀ x, x ∈ A ∪ B := fun x ↦ by
     obtain ⟨q, hq, hx, -⟩ := exists_region_near hTs G isOpen_univ (x := x) (by simp)
     by_cases hg : IsGood D H k Y q

@@ -351,7 +351,7 @@ theorem parentTree_reachable_root {p : ι → ι} {r : ι} {μ : ι → ℕ}
     this (μ x) x rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro y hy
     by_cases hyr : y = r
     · subst hyr; exact Reachable.refl y
@@ -425,7 +425,7 @@ theorem onTreePath_mem_of_local_root {p : ι → ι} {r : ι} {μ : ι → ℕ}
       ∃ w : T.Walk x x₀, ∀ z ∈ w.support, z ∈ S := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x hxS hxn
       by_cases hxx₀ : x = x₀
       · subst hxx₀
@@ -574,7 +574,7 @@ theorem heapSpan_pow_formula (h : ℕ) :
         heapSpan (2 ^ h) k = (r * 2 ^ (h - l), (r + 1) * 2 ^ (h - l)) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro hk1 hkh
     rcases eq_or_lt_of_le hk1 with rfl | hk2
     · have hh_pos : 0 < h := by
@@ -965,7 +965,7 @@ theorem spokeNatSet_local_root (lam : ℕ) {x : ℕ} {s : TreeYInternal lam}
     x ∈ spokeNatSet lam none ∨
       ∃ b₀ m₀, x ∈ spokeNatSet lam (some (b₀, m₀)) ∧ x = branchMidSpoke lam b₀ m₀ := by
   induction hmeas : treeYMeasure s using Nat.strong_induction_on generalizing s with
-  | h k ih =>
+  | ind k ih =>
     rcases s with _ | ⟨b, m⟩
     · exact Or.inl hs
     · by_cases hmid : x = branchMidSpoke lam b m

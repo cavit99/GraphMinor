@@ -597,7 +597,7 @@ theorem theorem_11_7_proof
     exact h_ind (arcComponentsIn Z).ncard Z hZ_solid hZ_flat rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro W hW_solid hW_flat hn
     by_cases hle : n ≤ 1
     · refine ⟨W, Subset.rfl, hW_solid, hW_flat, ?_⟩

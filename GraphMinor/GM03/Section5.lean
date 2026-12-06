@@ -293,7 +293,7 @@ theorem theorem_5_2_proof {G : Graph α β} (r : ℕ) (hr : 1 ≤ r)
     hind (V(G).ncard + E(G).ncard) G rfl hPlanar hNoCyl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G₀ hn hPG₀ hNoCyl₀
     by_cases hSleeve : IsExpressibleAsPlanarSleeveUnion G₀
     · obtain ⟨G₁, G₂, hP₁, hP₂, hSU⟩ := hSleeve

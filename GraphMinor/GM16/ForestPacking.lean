@@ -140,7 +140,7 @@ private theorem forest_packing_cover_aux (n : ℕ) :
           ∀ i, ∃ x ∈ X, x ∈ A i := by
   classical
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V _ hn ι G A hG hA
     by_cases hnon : Nonempty V
     · let := hnon

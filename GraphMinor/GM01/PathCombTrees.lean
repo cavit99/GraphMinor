@@ -70,7 +70,7 @@ theorem pathComb_reachable_root {γ δ : ℕ} (hδ : 0 < δ) {v : PathCombVertex
     (hv : v ∈ (pathComb γ δ).verts) :
     Relation.ReflTransGen (toGraph (pathComb γ δ)).Adj (Sum.inl ⟨0, hδ⟩) v := by
   induction hd : pathCombDepth v using Nat.strong_induction_on generalizing v with
-  | h n ih =>
+  | ind n ih =>
     by_cases hroot : v = Sum.inl ⟨0, hδ⟩
     · subst v
       exact .refl

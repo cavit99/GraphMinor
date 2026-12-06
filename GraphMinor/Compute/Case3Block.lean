@@ -312,7 +312,7 @@ theorem edgeSet_subgraphOfLists_eq_of_valid {n : ℕ} {G : MultiDigraph n} {X' :
   rw [edgeSet_restrict, Set.inter_eq_right]
   intro e he_mem
   rcases he e he_mem with ⟨heG, he1, he2⟩
-  rw [edgeSet_induce]
+  rw [Graph.edgeSet_induce]
   refine ⟨e.1, e.2.1, ?_, ⟨he1, hv e.1 he1⟩, ⟨he2, hv e.2.1 he2⟩⟩
   rw [delGraph_eq] at heG ⊢
   exact ⟨heG, Or.inr ⟨rfl, rfl⟩⟩
@@ -331,7 +331,7 @@ theorem subgraphOfLists_eq_of_vertexSet_edgeSet {G₀ A : Graph ℕ (ℕ × ℕ 
     rw [edgeSet_restrict, hV, hE, Set.inter_eq_left.mpr hA.vertexSet_mono, Set.inter_eq_right]
     intro e he
     rcases A.exists_isLink_of_mem_edgeSet he with ⟨x, y, hxy⟩
-    rw [edgeSet_induce]
+    rw [Graph.edgeSet_induce]
     exact ⟨x, y, hxy.mono hA, hxy.left_mem, hxy.right_mem⟩
 
 /-! ### Section 3: Pure Reading Parser for Section 1 (Wall), Section 2 (Society), Section 3 (𝒜) -/

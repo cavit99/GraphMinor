@@ -33,7 +33,7 @@ theorem exists_separated_star_discs {S : Type} [TopologicalSpace S]
   have hP : ∀ v ∈ D.V, IsClosed (P v) := by
     intro v _
     apply (D.finite_V.subset sdiff_subset).isClosed.union
-    exact (D.finite_edges.subset (fun _ he ↦ he.1)).isClosed_biUnion fun _ _ ↦ isClosed_closure
+    exact (D.finite_edges.subset (fun _ (he : _ ∈ {e ∈ D.E | v ∉ closure e}) ↦ he.1)).isClosed_biUnion fun _ _ ↦ isClosed_closure
   have hvP : ∀ v ∈ D.V, v ∉ P v := by
     intro v _ hv
     rcases hv with hv | hv
@@ -45,6 +45,6 @@ theorem exists_separated_star_discs {S : Type} [TopologicalSpace S]
   · intro v hv w hw hwv hwR
     exact disjoint_left.mp (hR v hv).2 hwR (.inl ⟨hw,hwv⟩)
   · intro v hv e he hve
-    exact (hR v hv).2.mono_right (fun x hx ↦ .inr (mem_iUnion₂.mpr ⟨e,⟨he,hve⟩,hx⟩))
+    exact (hR v hv).2.mono_right (fun x hx ↦ mem_union_right _ (mem_iUnion₂.mpr ⟨e, ⟨he, hve⟩, hx⟩))
 
 end GraphMinor.GM05

@@ -96,7 +96,7 @@ theorem edges_lt_of_curve (hT : IsClosedSurface S) [ConnectedSpace S] (D : Drawi
     rintro _ ⟨_, ⟨e, he, rfl⟩, rfl⟩ _ ⟨_, ⟨f, hf, rfl⟩, rfl⟩ hef
     have h5 : ∀ {g}, g ∈ D.E → ι '' closure g ∩ ι '' D.V = ι '' tilde g := fun {g} hg' => by
       rw [tilde_eq_inter_V D hg', hinj.image_inter (D.closure_subset_U hg') D.V_subset_U]
-    have h6 := hs e he f hf ((hinj.image_eq_image_iff (fun x hx => hx.1 |> fun h7 => D.closure_subset_U he h7) (fun x hx => hx.1 |> fun h7 => D.closure_subset_U hf h7)).mp
+    have h6 := hs e he f hf ((hinj.image_eq_image_iff (fun x (hx : x ∈ tilde e) => D.closure_subset_U he hx.1) (fun x (hx : x ∈ tilde f) => D.closure_subset_U hf hx.1)).mp
       ((h5 he).symm.trans (hef.trans (h5 hf))))
     rw [h6]) (by rw [hE₁]; exact h3E)
   obtain ⟨κ₁, h1, h2⟩ := htr.euler_ncard hT₁

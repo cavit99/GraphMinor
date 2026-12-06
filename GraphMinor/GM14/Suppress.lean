@@ -531,7 +531,7 @@ theorem lift_walk (h : Susp G w x y e f) {Q' Q : Graph α β} (hle : Q' ≤ susp
       · simp only [GraphWalk.edges, List.mem_cons, h₃ g']
         have : ¬ e = g := fun hh => hg hh.symm
         simp only [this, false_or]
-        tauto
+        exact or_assoc.symm
       · have hrs : rest.IsSimple := (List.nodup_cons.mp hs).2
         have hun : u ∉ rest.support := (List.nodup_cons.mp hs).1
         exact List.nodup_cons.mpr ⟨fun hh => hun ((h₁ u huw).mp hh), h₄ hrs⟩

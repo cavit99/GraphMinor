@@ -45,7 +45,7 @@ private theorem normal_line_vertex_distance
     d {a} {b} + 4 ≤ 4 * (L ∩ H.V).ncard := by
   have hf : (L ∩ H.V).Finite := H.finite_V.subset inter_subset_right
   induction hcard : (L ∩ H.V).ncard using Nat.strong_induction_on generalizing L a b with
-  | h n ih =>
+  | ind n ih =>
     have haL := Surface.IsLineWithEnds.left_mem hl
     have hbL := Surface.IsLineWithEnds.right_mem hl
     have hab := ends_ne hl

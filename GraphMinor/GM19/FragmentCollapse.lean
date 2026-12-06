@@ -277,7 +277,7 @@ theorem exists_collapse [Nonempty T] (hT : IsClosedSurface T) {𝓐 : Set (Set T
     have hdis : Disjoint D (⋃₀ 𝓐) := by
       refine disjoint_sUnion_right.2 fun E hE ↦ ?_
       exact hp (mem_insert _ _) (mem_insert_of_mem _ hE) (fun h ↦ hD (h ▸ hE))
-    have hcD : InjOn c D := hc.injOn.mono fun x hx hn ↦ disjoint_left.1 hdis hx hn
+    have hcD : InjOn c D := hc.injOn.mono (subset_compl_iff_disjoint_right.2 hdis)
     obtain ⟨hdc, -⟩ := isClosedDisc_image_injOn (hd D (mem_insert _ _)) c.continuous.continuousOn hcD
     obtain ⟨c₁, p, h₁⟩ := exists_collapse_disc hT hdc
     have hpre : ⋃₀ 𝓐 ∪ c ⁻¹' (c '' D) = ⋃₀ insert D 𝓐 := by
@@ -305,7 +305,7 @@ theorem exists_collapse [Nonempty T] (hT : IsClosedSurface T) {𝓐 : Set (Set T
       · have hne : E ≠ D := fun h ↦ hD (h ▸ hE)
         simp only [ContinuousMap.comp_apply, ite_eq_right hne, hq E hE x hx]
     · rw [image_insert_eq, union_comm, image_image]
-      simp only [ite_true]
+      simp only [ite_true, singleton_union]
       congr 1
       · exact image_congr fun E hE ↦ (ite_eq_right fun h : E = D ↦ hD (h ▸ hE)).symm
     · rintro E (rfl | hE) F (rfl | hF) he

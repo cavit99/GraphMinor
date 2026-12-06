@@ -700,7 +700,7 @@ theorem isFeasible_of_isCrossFree_of_chainRedundancy_nonneg {S : Type u} [Topolo
   classical
   have : T2Space S := t2Space_of_isClosedDiscSpace hS
   induction hn : G.V.ncard + G.R.ncard using Nat.strong_induction_on generalizing G Δ U with
-  | h n ih =>
+  | ind n ih =>
     -- Case 1: Δ = ∅
     by_cases hΔ_emp : Δ = ∅
     · subst hΔ_emp

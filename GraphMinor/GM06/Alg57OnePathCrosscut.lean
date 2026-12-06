@@ -156,13 +156,13 @@ theorem liftedLinkageCurve_zero_eq (L : CylinderLinkage k G) (hk : 0 < k) (m : �
   Prod.ext (liftedLinkageCurve_props_raw hk L m).2.1 rfl
 
 /-- The part of the strip boundary through the inner cuff, from `L(α)` to `U(β)`. -/
-def innerBoundaryPart (hk : 0 < k) (L : CylinderLinkage k G) (m : ℤ) (α β : 𝕀) : Set (ℝ × ℝ) :=
+noncomputable def innerBoundaryPart (hk : 0 < k) (L : CylinderLinkage k G) (m : ℤ) (α β : 𝕀) : Set (ℝ × ℝ) :=
   liftedLinkageCurve hk L m '' Icc 0 α ∪
     ({1} ×ˢ Icc (liftedLinkageCurve hk L m 0).2 (liftedLinkageCurve hk L (m + 1) 0).2) ∪
     liftedLinkageCurve hk L (m + 1) '' Icc 0 β
 
 /-- The part of the strip boundary through the outer cuff, from `L(α)` to `U(β)`. -/
-def outerBoundaryPart (hk : 0 < k) (L : CylinderLinkage k G) (m : ℤ) (α β : 𝕀) : Set (ℝ × ℝ) :=
+noncomputable def outerBoundaryPart (hk : 0 < k) (L : CylinderLinkage k G) (m : ℤ) (α β : 𝕀) : Set (ℝ × ℝ) :=
   liftedLinkageCurve hk L m '' Icc α 1 ∪
     ({2} ×ˢ Icc (liftedLinkageCurve hk L m 1).2 (liftedLinkageCurve hk L (m + 1) 1).2) ∪
     liftedLinkageCurve hk L (m + 1) '' Icc β 1

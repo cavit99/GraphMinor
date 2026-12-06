@@ -209,7 +209,7 @@ theorem Net.deficient_test_arc [T1Space S] (hS : IsSurface S) [ConnectedSpace S]
   obtain ⟨e, u, hu, hud⟩ := mem_iUnion.mp (hKU (hclaim lam₀ hlam₀ d₀ hd₀))
   have hXfin : (X ∩ G.V).Finite := G.finite_V.subset inter_subset_right
   have hXc' : (X ∩ G.V).ncard ≤ muModel a b c k :=
-    (Set.ncard_le_ncard (t := discBd Z ∩ G.V) (fun x hx => ⟨hXA hx.1, hx.2⟩)
+    (Set.ncard_le_ncard (inter_subset_inter_left G.V hXA)
       (G.finite_V.subset inter_subset_right)).trans hZc
   have hbuf : ∀ T : Set unitInterval,
       (γ e.1 '' T ∩ G.V).ncard = muModel a b c k + 1 → ∃ r ∈ T, γ e.1 r ∉ X := by

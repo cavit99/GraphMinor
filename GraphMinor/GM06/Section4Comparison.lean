@@ -35,7 +35,7 @@ those ends is homotopic to the edge. -/
           ParametrizesSet g P.U a b ∧ CurvesHomotopic f g}
 
 /-- G′ in the final argument of Graph Minors VI (4.2), page 126. -/
-def componentComparisonDrawing
+noncomputable def componentComparisonDrawing
     {S : Type u} [TopologicalSpace S] [T2Space S]
     (G H : Drawing S) (K : Graph S (Set S)) : Drawing S :=
   G.span (Graph.vertexSet K ∩ bd S) (componentHomotopicEdges G H K)

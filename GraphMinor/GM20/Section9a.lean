@@ -477,7 +477,8 @@ theorem exists_cuffCycle (Γ : Painting S) {Θ : Set S} (hΘ : Θ ∈ cuffs S) (
       exact ⟨t, h₄, rfl⟩
     · exact ⟨hAsub m hy, by obtain ⟨t, -, rfl⟩ := hy; exact cuffPoint_mem f t⟩
   · obtain ⟨y, hy, hyΘ⟩ := hcΘ
-    have hyN : y ∉ Γ.N := (pathComponentIn_subset (eq_pathComponentIn hc hy ▸ hy)).2
+    have hyU : y ∈ Γ.U \ Γ.N := pathComponentIn_subset (eq_pathComponentIn hc hy ▸ hy)
+    have hyN : y ∉ Γ.N := hyU.2
     obtain ⟨t, ht, rfl⟩ := exists_cuffPoint_eq f (T 0) hyΘ
     have ht₂ : t < T (0 + k) := by
       rw [hadd]

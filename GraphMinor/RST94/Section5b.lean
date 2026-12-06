@@ -393,7 +393,7 @@ theorem exists_stage [Fintype ι] (hG : G.IsGraph) {T : Set (Hypergraph α β ×
       exact Or.inr ⟨G₂, T₂, K, z₂, _, W, W₂, H, _, a + 1, b, hS₂, le_rfl, hC, hC₂.extend hT hS.le hR.le hy hf₂ hl hR.avoid, by omega⟩
     · obtain ⟨W, H, hC⟩ := hC₂.column hT hS.le hR.le hy hy₂ hf₂ hl hR.avoid hs hYG hQo (hr₁ hf₂)
       exact Or.inr ⟨G₂, T₂, K, z₂, _, W₁, W, _, H, a, b + 1, hS₂, le_rfl, hC₁.extend hT hS.le hR.le hy hf₁ hl hR.avoid, hC, by omega⟩
-    · refine Or.inl ⟨G₂, T₂, K, z₂, _, q, b', _, hS₂.residual (Nat.succ_ne_zero r), by omega, hS₂.link, h₁, h₂, h₃, h₄, h₅, ?_, hQo⟩
+    · refine Or.inl ⟨G₂, T₂, K, z₂, _, q, b', {t | t ∈ Q.support}, hS₂.residual (Nat.succ_ne_zero r), by omega, hS₂.link, h₁, h₂, h₃, h₄, h₅, ?_, fun t ht => hQo t ht⟩
       obtain ⟨x, t, y, q', h₁', h₂', h₃', h₄', h₅', h₆'⟩ := h₆
       refine ⟨x, t, y, q'.mapLe (skeleton_mono hS.le), skeleton_mono hS.le h₁', ?_, ?_, fun v hv hvx l hl' => ?_, fun v hv => h₅' v (by simpa using hv), h₆'⟩
       · simp [SimpleGraph.Walk.mem_support_append_iff]

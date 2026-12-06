@@ -556,11 +556,11 @@ theorem spider_support_of_large_boundary {G : (⊤ : SimpleGraph V).Subgraph}
       (Finset.mem_image.mpr ⟨x, Finset.mem_univ _, hj.symm⟩))
   refine ⟨embI, embJ, C, hC_le, hC_conn, hC_leaf, ?_⟩
   refine sup_le (iSup_le fun r => le_sup_of_le_right
-    ((hPI r).1.trans (le_biSup (fun j => (B j).toSubgraph) (hunusedI r)))) ?_
+    ((hPI r).1.trans (le_iSup₂ (f := fun j (_ : j ∉ Set.range embJ) => (B j).toSubgraph) (jI r) (hunusedI r)))) ?_
   refine sup_le (iSup₂_le fun x _ => le_sup_of_le_left
     (le_iSup (fun i => (A i).toSubgraph) x)) ?_
   exact iSup_le fun x => le_sup_of_le_right
-    ((hQX x).1.trans (le_biSup (fun j => (B j).toSubgraph) (hunusedX x)))
+    ((hQX x).1.trans (le_iSup₂ (f := fun j (_ : j ∉ Set.range embJ) => (B j).toSubgraph) (jX x) (hunusedX x)))
 
 /-- Case 2 of V (4.4), page 99: for a web, the selected support is
 edge-disjoint from the retained `B` paths and is therefore a spider. -/

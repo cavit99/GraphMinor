@@ -442,7 +442,7 @@ theorem exists_binWord_tour_model {α : Type u} {β : Type v} [DecidableEq β]
     hind E(T).ncard T hSimple hVT hET rfl hNoCirc hv₀ hConn W hCount
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro T₀ hS₀ hVT₀ hET₀ hm hNoCirc₀ x hr₀ hConn₀ W₀ hCount₀
     cases W₀ with
     | nil _ =>

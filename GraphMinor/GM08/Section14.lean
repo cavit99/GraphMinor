@@ -1234,7 +1234,7 @@ theorem GraftPathDecomposition.middle_paths_le_intervalGraph {α : Type u} {β :
     let g0 : Fin D.r := ⟨0, D.hr⟩
     let S₀ : Set α := ⋃ (l : Fin D.r) (_ : l ≤ g0), V(D.G l)
     have hs1_S₀ : wp.verts[s + 1]'(by omega) ∈ S₀ :=
-      mem_biUnion (show g0 ≤ g0 from le_refl g0) hl0.right_mem
+      mem_iUnion₂.mpr ⟨g0, le_refl g0, hl0.right_mem⟩
     by_cases hlast_S₀ : wp.verts[wp.edges.length]'(by omega) ∈ S₀
     · simp only [S₀, mem_iUnion, exists_prop] at hlast_S₀
       obtain ⟨l, hl_le, hvl⟩ := hlast_S₀
@@ -1280,8 +1280,7 @@ theorem GraftPathDecomposition.middle_paths_le_intervalGraph {α : Type u} {β :
     have h0_S₁ : wp.verts[0]'(by omega) ∈ S₁ := by
       rw [wp.head_eq]
       have hu_G1 : u ∈ V(D.G ⟨1, by omega⟩) := D.Y_subset ⟨1, by omega⟩ (Or.inl hu)
-      exact mem_biUnion (show (⟨1, by omega⟩ : Fin D.r) ≤ g_pen by change 1 ≤ D.r - 2; omega)
-        hu_G1
+      exact mem_iUnion₂.mpr ⟨⟨1, by omega⟩, by change 1 ≤ D.r - 2; omega, hu_G1⟩
     by_cases hs_S₁ : wp.verts[s]'(by omega) ∈ S₁
     · simp only [S₁, mem_iUnion, exists_prop] at hs_S₁
       obtain ⟨l, hl_le, hxl⟩ := hs_S₁

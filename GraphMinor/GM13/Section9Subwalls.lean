@@ -302,7 +302,7 @@ lemma Wall.branchVertex_mem_perimeter' {W : Wall α β} {p : ℕ × ℕ}
   obtain ⟨q, hq, hadj⟩ := exists_adj_elementaryWallPerimeterVerts' W.two_le_height W.even_height hp
   let e₀ : Sym2 (ℕ × ℕ) := s(p, q)
   have he₀_perim : e₀ ∈ E(elementaryWallPerimeter W.height) := by
-    rw [elementaryWallPerimeter, edgeSet_induce, mem_ofPred_eq]
+    rw [elementaryWallPerimeter, Graph.edgeSet_induce, mem_ofPred_eq]
     exact ⟨p, q, ⟨⟨hadj, rfl⟩, hp, hq⟩⟩
   have he₀' : e₀ ∈ E(elementaryWall W.height) := ⟨p, q, hadj, rfl⟩
   let e_sub := (W.baseIso.edgeEquiv ⟨e₀, he₀'⟩).1
@@ -432,7 +432,7 @@ lemma Wall.IsSubwallOf.mem_baseGraph_and_perimeter_of_mem_outside_edge
         rw [hV_base]
         exact ⟨⟨q₀, hadj₀.2.1⟩, ⟨q', hq', hq₀_eq⟩, rfl⟩
       have he₁_in_W' : e₁ ∈ E(W'.baseGraph) := by
-        rw [hbase, edgeSet_induce, mem_ofPred_eq, ← hV_base]
+        rw [hbase, Graph.edgeSet_induce, mem_ofPred_eq, ← hV_base]
         have hp₀_mem' : W.branchVertex p₀ hadj₀.1 ∈ V(W'.baseGraph) := by
           rw [← hv_eq]
           exact hv_base'
@@ -450,7 +450,7 @@ lemma Wall.IsSubwallOf.mem_baseGraph_and_perimeter_of_mem_outside_edge
         rw [hV_base]
         exact ⟨⟨p₀, hadj₀.1⟩, ⟨q', hq', hp₀_eq⟩, rfl⟩
       have he₁_in_W' : e₁ ∈ E(W'.baseGraph) := by
-        rw [hbase, edgeSet_induce, mem_ofPred_eq, ← hV_base]
+        rw [hbase, Graph.edgeSet_induce, mem_ofPred_eq, ← hV_base]
         have hq₀_mem' : W.branchVertex q₀ hadj₀.2.1 ∈ V(W'.baseGraph) := by
           rw [← hv_eq]
           exact hv_base'
@@ -512,7 +512,7 @@ theorem Wall.IsSubwallOf.toIsProperSubwallOf {W' W : Wall α β} (h : W'.IsSubwa
                   ∃ q ∈ elementaryWallVerts W'.height, p.1 = wallShift i j q} := by
             have := congrArg Graph.vertexSet hbase
             simpa using this
-          rw [hbase, edgeSet_induce, mem_ofPred_eq, ← hS_eq]
+          rw [hbase, Graph.edgeSet_induce, mem_ofPred_eq, ← hS_eq]
           exact ⟨u₂, w₂, hlink_uw₂, huw_mem'.1, huw_mem'.2⟩
         exact he₁_W' he₁_in_W'
     · intro hlinkW'
@@ -614,7 +614,7 @@ noncomputable def Wall.subwallAt (W : Wall α β) (i j h' : ℕ)
       rw [heq]; rfl
     let e₁ := W.baseIso.edgeEquiv ⟨eShift e₀.1, he₀W⟩
     ⟨e₁.1, by
-      rw [edgeSet_induce, mem_ofPred_eq]
+      rw [Graph.edgeSet_induce, mem_ofPred_eq]
       rcases e₀.2 with ⟨p, q, hadj, heq⟩
       have hadjW : elementaryWallAdj W.height (wallShift i j p) (wallShift i j q) :=
         (elementaryWallAdj_wallShift_iff h2 hle hi_even hj_even hi_le hj_le hadj.1 hadj.2.1).mp hadj
@@ -638,7 +638,7 @@ noncomputable def Wall.subwallAt (W : Wall α β) (i j h' : ℕ)
       have hmap_eq : Sym2.map (wallShift i j) e₁.1 = Sym2.map (wallShift i j) e₂.1 :=
         congrArg (fun z : E(elementaryWall W.height) => z.1) hsub
       exact Subtype.ext (Sym2.map.injective (wallShift_inj' i j) hmap_eq)
-    · rw [edgeSet_induce, mem_ofPred_eq] at he
+    · rw [Graph.edgeSet_induce, mem_ofPred_eq] at he
       rcases he with ⟨u, v, hlink, ⟨p₁, ⟨q₁, hq₁, hpq₁⟩, rfl⟩, ⟨p₂, ⟨q₂, hq₂, hpq₂⟩, rfl⟩⟩
       have heW : e ∈ E(W.baseGraph) := hlink.edge_mem
       let e₀ := W.baseIso.edgeEquiv.symm ⟨e, heW⟩
@@ -721,7 +721,7 @@ noncomputable def Wall.subwallAt (W : Wall α β) (i j h' : ℕ)
     path_of_edge := fun e he => by
       have heW : e ∈ E(W.baseGraph) := hbase₀_le.edgeSet_mono he
       rcases W.path_of_edge e heW with ⟨u, v, hlinkW, hpathW, hne, hinterW⟩
-      rw [edgeSet_induce, mem_ofPred_eq] at he
+      rw [Graph.edgeSet_induce, mem_ofPred_eq] at he
       rcases he with ⟨u₀, v₀, hlink₀, hu₀, hv₀⟩
       have huv_mem : u ∈ V(baseGraph₀) ∧ v ∈ V(baseGraph₀) := by
         rcases W.baseGraph.eq_or_eq_of_isLink_of_isLink hlinkW hlink₀ with rfl | rfl
@@ -751,7 +751,7 @@ noncomputable def Wall.subwallAt (W : Wall α β) (i j h' : ℕ)
       refine ⟨hdisjE, fun z ⟨hz₁, hz₂⟩ => ?_⟩
       have hzB : z ∈ V(W.baseGraph) := hinterV ⟨hz₁, hz₂⟩
       rcases W.path_of_edge e₁ he₁W with ⟨u₁, v₁, hlinkW₁, _, _, hinterW₁⟩
-      rw [edgeSet_induce, mem_ofPred_eq] at he₁
+      rw [Graph.edgeSet_induce, mem_ofPred_eq] at he₁
       rcases he₁ with ⟨u₀, v₀, hlink₀, hu₀, hv₀⟩
       have huv_mem : u₁ ∈ V(baseGraph₀) ∧ v₁ ∈ V(baseGraph₀) := by
         rcases W.baseGraph.eq_or_eq_of_isLink_of_isLink hlinkW₁ hlink₀ with rfl | rfl
@@ -2770,7 +2770,7 @@ lemma Wall.exists_adj_not_perimeter_of_mem_insideVerts {W : Wall α β} {u : α}
       unfold Wall.perimeter
       rw [vertexSet_subgraphSUnion, mem_iUnion₂]
       have hs_perim : s(p₀, q₀) ∈ E(elementaryWallPerimeter W.height) := by
-        rw [elementaryWallPerimeter, edgeSet_induce, mem_ofPred_eq]
+        rw [elementaryWallPerimeter, Graph.edgeSet_induce, mem_ofPred_eq]
         exact ⟨p₀, q₀, ⟨⟨hadj₀, rfl⟩, hp₀_perim, hq₀_perim⟩⟩
       exact ⟨W.subdivisionPaths (W.baseEdge hadj₀), ⟨s(p₀, q₀), hs_perim, rfl⟩, huP⟩
     by_cases hp₀_perim : p₀ ∈ elementaryWallPerimeterVerts W.height

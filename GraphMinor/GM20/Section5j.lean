@@ -146,7 +146,7 @@ theorem theorem_5_5_proof [Infinite β] {𝓕 : Set (UnlabeledPatchwork α β)} 
           Isolates P.G.toHypergraph lam (θ ^ 2) 𝒯 (rootedLocationToLocation P.G ℒ') ∧
           ∃ Q ∈ 𝓕', HasPatchworkHeart P ℒ' Q := by
   refine ⟨locationReplaced {P ∈ 𝓕 | IsActive P} θ θ,
-    wellBehaved_locationReplaced (h𝓕.mono fun _ h ↦ h.1) (fun _ h ↦ h.2) θ θ, ?_⟩
+    wellBehaved_locationReplaced (h𝓕.mono (Set.sep_subset _ _)) (fun _ (h : _ ∈ {P ∈ 𝓕 | IsActive P}) ↦ h.2) θ θ, ?_⟩
   intro P Λ _ lam 𝒯 θ₀ W ℒ hTB h𝒯 _ hWG hWθ hr hS hheart hside
   obtain ⟨Q, hQ, e, hQe⟩ := hheart
   have hD := sideData_of_tangle hTB h𝒯 hWG hr hS hside

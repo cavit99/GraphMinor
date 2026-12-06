@@ -369,7 +369,7 @@ theorem theorem_11_2_proof
   · -- Case `π.Γ.tildeOfCells J = π.Γ.N`: then `Y = π.Γ.N` and `X = tilde c₀`, giving (i).
     have hYN : Y = π.Γ.N := Subset.antisymm (fun _ h => h.1) (htJ_ne_N ▸ htJ_sub_Y)
     have hXY_eq_X : X ∩ Y = X := by
-      rw [hYN, inter_eq_self_of_subset_left (fun _ h => h.1)]
+      rw [hYN, inter_eq_self_of_subset_left (fun _ (h : _ ∈ X) => h.1)]
     have hX_eq_c₀ : X = tilde c₀ := by
       apply (eq_of_subset_of_ncard_le hc₀_sub_X ?_ hX_fin).symm
       rw [← hXY_eq_X]
@@ -3284,7 +3284,7 @@ theorem theorem_11_7_proof
       · exact hnB.2 hB
     have hTAB_le : TA.ncard + TB.ncard ≤ 3 := by
       rw [← ncard_union_eq hdisj_TAB hTA_fin hTB_fin]
-      exact (ncard_le_ncard (union_subset (fun _ h => h.1) (fun _ h => h.1)) htd_fin).trans
+      exact (ncard_le_ncard (union_subset (fun _ (h : _ ∈ TA) => h.1) (fun _ (h : _ ∈ TB) => h.1)) htd_fin).trans
         (π.Γ.ncard_tilde_cell_le hdC)
     have hTA_pos : 1 ≤ TA.ncard := hTA_ne.ncard_pos hTA_fin
     have hTB_pos : 1 ≤ TB.ncard := hTB_ne.ncard_pos hTB_fin
@@ -3461,7 +3461,7 @@ theorem theorem_11_7_proof
       simp only [mem_image, mem_ofPred_eq, mem_inter_iff, Portrayal.gammaImage]
       exact ⟨fun ⟨n, ⟨hnN, hvAB⟩, hEq⟩ => ⟨hEq ▸ hvAB, n, ⟨hnN, hdom ▸ hnN⟩, hEq⟩,
         fun ⟨hvAB, n, ⟨hnN, _⟩, hEq⟩ => ⟨n, ⟨hnN, hEq.symm ▸ hvAB⟩, hEq⟩⟩
-    rw [← himg, (π.nodeVertex_injOn.mono fun _ h => hdom ▸ h.1).ncard_image]
+    rw [← himg, (π.nodeVertex_injOn.mono fun _ (h : _ ∈ {n ∈ π.Γ.N | π.nodeVertex n ∈ (A ∩ B).vertexSet}) => hdom ▸ h.1).ncard_image]
   have hsplit_AB_diff_S :
       ((A ∩ B).vertexSet ∩ π.gammaImage π.Γ.N).ncard +
         ((A ∩ B).vertexSet \ (sys.S ∪ π.gammaImage π.Γ.N)).ncard =

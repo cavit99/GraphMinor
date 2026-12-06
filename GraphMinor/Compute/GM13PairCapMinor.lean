@@ -253,7 +253,7 @@ theorem rank_lt_ncard_cls {e : ℕ × ℕ × ℕ} (he : e ∈ used G I) :
 /-- A strictly smaller key gives a strictly smaller rank, among edges with the same ends. -/
 theorem rank_lt_rank {e e' : ℕ × ℕ × ℕ} (he : e ∈ used G I) (hlo : lo e = lo e')
     (hhi : hi e = hi e') (hk : key e < key e') : rank G I e < rank G I e' := by
-  apply Set.ncard_lt_ncard _ ((used_finite G I hIE).subset fun _ hf => hf.1)
+  refine Set.ncard_lt_ncard ?_ ((used_finite G I hIE).subset (by intro _ hf; exact hf.1))
   refine ⟨fun f hf => ⟨hf.1, hf.2.1.trans hlo, hf.2.2.1.trans hhi, hf.2.2.2.trans hk⟩,
     fun hsub => ?_⟩
   have := (hsub ⟨he, hlo, hhi, hk⟩).2.2.2

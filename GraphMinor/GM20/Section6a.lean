@@ -239,8 +239,9 @@ theorem eq_of_triple_eq (hv : IsIndependentWeight G v) (h₁ : G.IsSeparation A 
       (image_subset_iff.mpr fun x hx ↦ Or.inl ⟨x, hX hx, rfl⟩)
       (image_subset_iff.mpr fun x hx ↦ Or.inl ⟨x, hY hx, rfl⟩) hw
     exact (Sum.inl_injective.image_injective) this
-  have hV := hsub (fun _ h' ↦ h₁.left_le.vertexSet_subset h'.1)
-    (fun _ h' ↦ h₂.left_le.vertexSet_subset h'.1) h₄
+  have hV : (A ∩ B).vertexSet = (A ∩ D).vertexSet :=
+    hsub (fun _ h' ↦ h₁.left_le.vertexSet_subset h'.1)
+      (fun _ h' ↦ h₂.left_le.vertexSet_subset h'.1) h₄
   refine ⟨rfl, eq_of_le_of_vertexSet_eq_of_edgeSet_eq h₁.right_le h₂.right_le ?_ ?_⟩
   · ext x
     constructor

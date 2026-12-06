@@ -436,7 +436,7 @@ def QVerts {α : Type u} {β : Type v}
 
 /-- Edge set of $Q$: union of $E(K_n(v))$ over $n : \operatorname{Fin} D_1.r$ and
 $v \in V(D_1.G\ n)$. -/
-def QEdges {α : Type u} {β : Type v}
+noncomputable def QEdges {α : Type u} {β : Type v}
     {𝒜 : Set (Graft α β)} {X₁ X₂ : Graft α β}
     (D₁ : GraftPathDecomposition 𝒜 X₁) (D₂ : GraftPathDecomposition 𝒜 X₂)
     {k : ℕ} {P₁ P₂ : Fin k → Graph α β}
@@ -525,7 +525,7 @@ theorem REdges_endpoints_in_RVerts {α : Type u} {β : Type v}
     mem_iUnion.mpr ⟨p, mem_iUnion.mpr ⟨j, mem_iUnion.mpr ⟨hj, hlPJ.right_mem⟩⟩⟩⟩
 
 /-- The subgraph $G = Q \cup R \le X_2.G$ in the proof of (14.2) (page 277). -/
-def unionGraphG {α : Type u} {β : Type v}
+noncomputable def unionGraphG {α : Type u} {β : Type v}
     {𝒜 : Set (Graft α β)} {X₁ X₂ : Graft α β}
     (D₁ : GraftPathDecomposition 𝒜 X₁) (D₂ : GraftPathDecomposition 𝒜 X₂)
     {k : ℕ} {P₁ P₂ : Fin k → Graph α β}

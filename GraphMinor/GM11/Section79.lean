@@ -98,14 +98,14 @@ theorem disc_unique (hS : IsClosedSurface S) {F Δ₁ Δ₂ : Set S} (hF : IsOAr
         · exact Or.inl (hF₁ hxF)
         · rcases hside hc₁ hi₁ (hlcl h₁ hb₁ hyF) with ⟨s₁, n₁⟩ | ⟨s₁, n₁⟩ <;>
             rcases hside hc₂ hi₂ (hlcl h₂ hb₂ hyF) with ⟨s₂, n₂⟩ | ⟨s₂, n₂⟩
-          · exact (hmeet (n₁.mono fun w hw => ⟨s₁ hw.1, s₂ hw.1⟩)).elim
+          · obtain ⟨w, hw1, _⟩ := n₁; exact (hmeet ⟨w, s₁ hw1, s₂ hw1⟩).elim
           · rcases hcov ⟨hx, hxF⟩ with h' | h'
             · exact Or.inl (s₁ h').1
             · exact Or.inr (s₂ h').1
           · rcases hcov ⟨hx, hxF⟩ with h' | h'
             · exact Or.inr (s₂ h').1
             · exact Or.inl (s₁ h').1
-          · exact (hmeet (n₁.mono fun w hw => ⟨s₁ hw.1, s₂ hw.1⟩)).elim
+          · obtain ⟨w, hw1, _⟩ := n₁; exact (hmeet ⟨w, s₁ hw1, s₂ hw1⟩).elim
       exact Filter.mem_of_superset (hWo.mem_nhds hyW) hsub
     · rcases hy with hy | hy
       · exact Filter.mem_of_superset (hi₁.mem_nhds ⟨hy, hyF⟩) fun x hx => Or.inl hx.1

@@ -161,11 +161,11 @@ theorem norm_sub_cz (ζ : ℂ) (i : ℕ) : ‖ζ - cz i‖ = dist (pl (cp ζ)) (
   exact ((sq_eq_sq₀ dist_nonneg (norm_nonneg _)).1 h).symm
 
 /-- The closed disc that fills the last circle. -/
-def fillDisc (a b c : ℕ) : Set (SurfaceModel a b c) :=
+noncomputable def fillDisc (a b c : ℕ) : Set (SurfaceModel a b c) :=
   (fun ζ ↦ qq a b c (cp ζ)) '' closedBall (cz (lastHole a b c)) 1
 
 /-- The last circle in `Σ(a, b, c + 1)`. -/
-def lastCuff (a b c : ℕ) : Set (SurfaceModel a b (c + 1)) :=
+noncomputable def lastCuff (a b c : ℕ) : Set (SurfaceModel a b (c + 1)) :=
   (fun ζ ↦ qq a b (c + 1) (cp ζ)) '' sphere (cz (lastHole a b c)) 1
 
 theorem image_lastCuff : plug a b c '' lastCuff a b c =

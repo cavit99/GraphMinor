@@ -70,7 +70,7 @@ theorem quarter_recurrence_polynomial (f : ℕ → ℕ) (w A B d C₀ : ℕ) (hw
   intro n
   change f n ≤ C * (n + 1) ^ e
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hbase : n ≤ 4 * w
     · have hpow : 1 ≤ (n + 1) ^ e := Nat.one_le_pow _ _ (Nat.succ_le_succ (Nat.zero_le n))
       calc

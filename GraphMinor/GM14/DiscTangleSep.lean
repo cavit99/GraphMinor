@@ -373,7 +373,7 @@ theorem disc_sep_mem_tangle [ConnectedSpace S]
       IsNullHomotopicOArc F := by
     intro F hFA hF
     have hFΔ : F ⊆ Δ := GM11.oArc_subset_of_edges hF hΔ.isClosed A₀.vertexSet_finite
-      (fun e he => he.2) hFA
+      (fun e (he : e ∈ A₀.edgeSet) => he.2) hFA
     exact isNullHomotopicOArcIn_of_subset_disc hF (subset_univ _) hΔ hFΔ
   obtain ⟨F₀, hF₀, hF₀_sub, hF₀_not_null⟩ :=
     GM11.exists_oArc_of_null hS hns hE hK (by omega) hd hsep₀ (by omega) hA₀_null
@@ -538,10 +538,10 @@ private theorem exists_shared_region_of_partition (hS : IsClosedSurface S) {H K 
   let K₂ : Set S := X₂ ∪ ⋃ r ∈ R₂, closure r
   have hK₁_cl : IsClosed K₁ :=
     (hfin.subset hX₁_sub).isClosed.union
-      ((hR_fin.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((hR_fin.subset fun _ (h : _ ∈ R₁) => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
   have hK₂_cl : IsClosed K₂ :=
     (hfin.subset sdiff_subset).isClosed.union
-      ((hR_fin.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((hR_fin.subset fun _ (h : _ ∈ R₂) => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
   have hcov : range φ ⊆ K₁ ∪ K₂ := by
     intro z hz
     by_cases hzU : z ∈ H.U

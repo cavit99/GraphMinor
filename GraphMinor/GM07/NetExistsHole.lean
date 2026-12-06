@@ -179,7 +179,7 @@ theorem exists_holes [DecidableEq ι] (hS : IsSurface Z) (hfam : IsArcFamily ℓ
     obtain ⟨φ, hφ⟩ : ∃ φ : Circle ≃ₜ C, ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee u)).1 = ρ e u := exists_circle_param hc hi hl
     set U : Set Z := (⋃ j ∈ {j | j < c ∧ j ≠ e}, ρ j '' Icc 0 1)ᶜ with hU
     have hUo : IsOpen U := by
-      refine (Set.Finite.isClosed_biUnion ((Set.finite_lt_nat c).subset fun j hj => hj.1) fun j hj => hcl j hj.1).isOpen_compl
+      refine (Set.Finite.isClosed_biUnion ((Set.finite_lt_nat c).sep (· ≠ e)) fun j hj => hcl j hj.1).isOpen_compl
     have hCU : C ⊆ U := by
       intro x hx hmem
       obtain ⟨j, ⟨hj, hj'⟩, hxj⟩ := mem_iUnion₂.mp hmem

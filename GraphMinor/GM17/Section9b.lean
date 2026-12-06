@@ -820,7 +820,7 @@ theorem not_indentedPortrayal
           rcases hn_td with hn_eq | hn_eq
           · rw [hn_eq]; dsimp [borderS']
             simp only [hn₁_ne_star', ↓reduceIte]
-            exact (subset_union_left.trans hbp₁)
+            exact fun _ hv => hbp₁ (Or.inl hv)
           · rw [mem_singleton_iff.mp hn_eq]; dsimp [borderS']
             simp only [↓reduceIte]
             exact sdiff_subset.trans inter_subset_left
@@ -830,7 +830,7 @@ theorem not_indentedPortrayal
             rcases hn_td with hn_eq | hn_eq
             · rw [hn_eq]; dsimp [borderS']
               simp only [hn₂_ne_star', ↓reduceIte]
-              exact (subset_union_left.trans hbp₂)
+              exact fun _ hv => hbp₂ (Or.inl hv)
             · rw [mem_singleton_iff.mp hn_eq]; dsimp [borderS']
               simp only [↓reduceIte]
               exact sdiff_subset.trans inter_subset_right

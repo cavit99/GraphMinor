@@ -81,7 +81,7 @@ theorem componentsIn_eq {C : ℕ → Set Y} {c : ℕ} (hcl : ∀ i < c, IsClosed
 variable {a b c : ℕ} {f : ℕ × ℂ → Y}
 
 /-- The image of the free side of the hole `i`. -/
-def holeC (a b c : ℕ) (f : ℕ × ℂ → Y) (i : ℕ) : Set Y :=
+noncomputable def holeC (a b c : ℕ) (f : ℕ × ℂ → Y) (i : ℕ) : Set Y :=
   (fun u : ℝ => pmap f (per (4 * a + 2 * b + 3 * c + 2) ((4 * a + 2 * b + 3 * i + 1 : ℕ) + u))) '' Icc (0 : ℝ) 1
 
 theorem continuousOn_hole (hf : Presents (sW (ew a b c)) f) (i : ℕ) :

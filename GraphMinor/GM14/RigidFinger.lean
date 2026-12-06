@@ -118,7 +118,7 @@ theorem hl_end {L : Set T} {u v : T} (h : IsLineWithEnds L u v) : v ∈ L := by
 def Rect : Set ℂ := Icc (-1 : ℝ) 1 ×ℂ Icc (0 : ℝ) 1
 
 /-- Its base. -/
-def Base : Set ℂ := segment ℝ (-1 : ℂ) 1
+noncomputable def Base : Set ℂ := segment ℝ (-1 : ℂ) 1
 
 theorem mem_Rect {z : ℂ} : z ∈ Rect ↔ z.re ∈ Icc (-1 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1 := Iff.rfl
 

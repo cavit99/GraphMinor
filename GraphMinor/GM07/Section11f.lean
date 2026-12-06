@@ -79,7 +79,7 @@ theorem isClosed_bd_diff_cuff (hS : IsSurface S) {C : Set S} (hC : IsCuff C) :
       have h2 := connectedComponentIn_eq hxC
       exact h1.trans h2.symm
   rw [hcov]
-  refine (hfin.subset fun C' hC' => hC'.1).isClosed_biUnion fun C' hC' => ?_
+  refine (hfin.sep _).isClosed_biUnion fun C' hC' => ?_
   have : T2Space S := hS.2.1
   exact ((cuff_statement.{u} S hS).2.2 C' hC'.1).isCompact.isClosed
 

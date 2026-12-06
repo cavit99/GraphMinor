@@ -62,7 +62,7 @@ theorem discComplement_model_fill_all
     Nonempty (S ≃ₜ SurfaceModel a b 0) := by
   classical
   induction hn : Nat.card ι using Nat.strong_induction_on generalizing ι c with
-  | h n ih =>
+  | ind n ih =>
     cases isEmpty_or_nonempty ι with
     | inl hempty =>
       let := hempty

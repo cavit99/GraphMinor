@@ -142,7 +142,7 @@ theorem nonempty_cylinder_of_x2_disc [ConnectedSpace S] (hS : IsSurface S)
     exact hb (this ▸ ha)
   have hside : ∀ Q : Set T, IsClopen Q → ConnectedSpace Q → θ '' Q ⊆ Y₂ ∨ θ '' Q ⊆ O₂ :=
     fun Q hQ _ => image_subset_or_of_clopen hT hθc hY₂c hO₂c hcov
-      (fun x hx => Or.inr (hint hx)) hQ (fun z _ hz => hθ.2.2.2.2 hz)
+      (fun x hx => show x ∈ A₁ ∪ A₂ from Or.inr (hint hx)) hQ (fun z _ hz => hθ.2.2.2.2 hz)
   -- `A₁ \ {u}` is off `Y₂`
   have hA₁Y₂ : ∀ a ∈ A₁, a ≠ u → a ∉ Y₂ := by
     have hB : IsPreconnected (A₁ \ {u}) := isPreconnected_oArc_sdiff_singleton hA₁ u

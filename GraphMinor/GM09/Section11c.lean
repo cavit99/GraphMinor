@@ -170,14 +170,16 @@ theorem lemma_11_11_claim_1 {S : Society α β} {D_set : Set (Graph α β × Gra
   have hV_core_eq : V(consolidationCore S D_set') = V(consolidationCore S D_set) := by
     ext v; simp only [vertexSet_consolidationCore, mem_inter_iff, mem_iInter, and_congr_right_iff]
     intro _
-    refine ⟨fun h ⟨X, Y⟩ hXY => ?_, fun h ⟨X, Y⟩ hXY' => ?_⟩
-    · by_cases h_pair : (X, Y) ∈ ({(A, B), (A', B')} : Set (Graph α β × Graph α β))
+    constructor
+    · intro h ⟨X, Y⟩ hXY
+      by_cases h_pair : (X, Y) ∈ ({(A, B), (A', B')} : Set (Graph α β × Graph α β))
       · have hv_star : v ∈ V(B) ∩ V(B') := h (A_star, B_star) (Or.inl rfl)
         rcases h_pair with h_eq | h_eq <;> obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_eq
         · exact hv_star.1
         · exact hv_star.2
       · exact h (X, Y) (Or.inr ⟨hXY, h_pair⟩)
-    · rcases hXY' with h_eq | ⟨hXY, _⟩
+    · intro h ⟨X, Y⟩ hXY'
+      rcases hXY' with h_eq | ⟨hXY, _⟩
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_eq; exact ⟨h (A, B) hAB, h (A', B') hA'B'⟩
       · exact h (X, Y) hXY
   have hle_card : D_set.ncard ≤ D_set'.ncard := hmin_card D_set' hD' (by rw [hV_core_eq])

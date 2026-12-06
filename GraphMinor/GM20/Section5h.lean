@@ -58,7 +58,7 @@ def mainSet (G : RootedHypergraph α β) (ℒ : Set (RootedHypergraph α β))
   {C ∈ ℒ | ¬ ∃ p ∈ ℳ, C.toHypergraph ≤ p.1 ∧ p.2 ≤ complementHypergraph G C}
 
 /-- The set `ℒ' = ℒ₁ ∪ {f(A, B) : (A, B) ∈ ℳ}`. -/
-def sideSet (G : RootedHypergraph α β) (ℒ : Set (RootedHypergraph α β))
+noncomputable def sideSet (G : RootedHypergraph α β) (ℒ : Set (RootedHypergraph α β))
     (ℳ : Set (Hypergraph α β × Hypergraph α β)) : Set (RootedHypergraph α β) :=
   mainSet G ℒ ℳ ∪ (fun p ↦ sepRooted p.1 p.2) '' ℳ
 

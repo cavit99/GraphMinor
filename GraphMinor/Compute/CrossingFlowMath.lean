@@ -467,10 +467,11 @@ private theorem splitCap_out_none_pos {N : ℕ} {G : SimpleGraph (Fin N)} {S : F
   · omega
 
 /-- The subset of split-network nodes reached by the forward residual BFS `items`. -/
-def fwdReachedSet {N : ℕ} (z : Fin N) (items : List ℕ) : Set (Option (Fin N) × Bool)
-  | (some u, false) => u = z ∨ u.val ∈ items
-  | (some u, true) => u = z ∨ u.val + N ∈ items
-  | (none, _) => False
+def fwdReachedSet {N : ℕ} (z : Fin N) (items : List ℕ) : Set (Option (Fin N) × Bool) :=
+  {p | match p with
+    | (some u, false) => u = z ∨ u.val ∈ items
+    | (some u, true) => u = z ∨ u.val + N ∈ items
+    | (none, _) => False}
 
 theorem not_resReach_of_resPopClosed {N : ℕ} {G : SimpleGraph (Fin N)} {S : Finset (Fin N)}
     {D : List (Fin N)} {z : Fin N} {k ow : ℕ} {used pred succ : Fin N → ℕ}
@@ -711,10 +712,11 @@ theorem resReach_in_of_out_succ {N : ℕ} {G : SimpleGraph (Fin N)} {S : Finset 
   simp [pathSystemFlow, hwz, hused, hsucc]
 
 /-- Set of split-network nodes represented by `rev_items` together with `(none, _)`. -/
-def revReachedSet {N : ℕ} (rev_items : List ℕ) : Set (Option (Fin N) × Bool)
-  | (none, _) => True
-  | (some v, false) => v.val ∈ rev_items
-  | (some w, true) => w.val + N ∈ rev_items
+def revReachedSet {N : ℕ} (rev_items : List ℕ) : Set (Option (Fin N) × Bool) :=
+  {p | match p with
+    | (none, _) => True
+    | (some v, false) => v.val ∈ rev_items
+    | (some w, true) => w.val + N ∈ rev_items}
 
 theorem resReach_some_iff_mem_revReachedSet {N : ℕ} {G : SimpleGraph (Fin N)} {S : Finset (Fin N)}
     {D : List (Fin N)} {z : Fin N} {k ow : ℕ} {used pred succ : Fin N → ℕ}

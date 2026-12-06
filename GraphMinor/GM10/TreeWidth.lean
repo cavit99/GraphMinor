@@ -70,7 +70,7 @@ theorem exists_walk_suppressVertex {T : SimpleGraph ι} {t₀ w₁ w₂ : ι}
     this p.length p rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro u v p hlen hu hv
     cases p with
     | nil =>
@@ -354,7 +354,7 @@ theorem exists_ternary_treeDecomposition [Fintype ι] {G : Hypergraph α β}
         (∀ t ∈ leafSet T', ∃ e ∈ G.edgeSet, τ' t = edgeHypergraph G e) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro ι₀ _ T₀ τ₀ h₀ h1 h2 hd3 hcard
       by_cases hex2 : ∃ t₀ : ι₀, T₀.degree t₀ = 2
       · obtain ⟨t₀, ht₀_deg⟩ := hex2

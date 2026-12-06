@@ -125,7 +125,7 @@ theorem treeWidthLE_one_of_isAcyclic {G : (⊤ : SimpleGraph V).Subgraph}
       G.verts.ncard = n → G.verts.Finite → G.coe.IsAcyclic → TreeWidthLE G 1 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro G hcard hfin hG
       by_cases hemp : G.verts = ∅
       · have htd : IsTreeDecomposition G (⊥ : SimpleGraph Unit) (fun _ ↦ ∅) := by

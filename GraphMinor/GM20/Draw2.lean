@@ -22,7 +22,7 @@ open Set Topology GraphMinor.Surface unitInterval
 variable {a b c : ℕ}
 
 /-- The part of the model between the vertical lines at `x₁` and `x₂`. -/
-def Zone (a b c : ℕ) (x₁ x₂ : ℝ) : Set (SurfaceModel a b c) :=
+noncomputable def Zone (a b c : ℕ) (x₁ x₂ : ℝ) : Set (SurfaceModel a b c) :=
   qq a b c '' {z | Ok a b c z ∧ x₁ ≤ z.1 ∧ z.1 ≤ x₂}
 
 /-- A family of `n` disjoint lines across the strip from `x₁` to `x₂`, from `(x₁, p)` to `(x₂, s p)`,

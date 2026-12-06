@@ -151,8 +151,8 @@ theorem conn_of_regions (hT : IsClosedSurface T) [ConnectedSpace T] (D : Drawing
   let 𝓑 : Set (Set T) := {r | r ∈ D.R ∧ ¬ (Y ∩ closure r).Nonempty}
   let Z₁ : Set T := ⋃ r ∈ 𝓐, closure r
   let Z₂ : Set T := ⋃ r ∈ 𝓑, closure r
-  have hZ₁ : IsClosed Z₁ := (hRfin.subset fun _ h ↦ h.1).isClosed_biUnion fun _ _ ↦ isClosed_closure
-  have hZ₂ : IsClosed Z₂ := (hRfin.subset fun _ h ↦ h.1).isClosed_biUnion fun _ _ ↦ isClosed_closure
+  have hZ₁ : IsClosed Z₁ := (hRfin.sep _).isClosed_biUnion fun _ _ ↦ isClosed_closure
+  have hZ₂ : IsClosed Z₂ := (hRfin.sep _).isClosed_biUnion fun _ _ ↦ isClosed_closure
   have hcov : Xᶜ ⊆ Z₁ ∪ Z₂ := fun x _ ↦ by
     obtain ⟨r, hr, hxr⟩ := exists_region_closure hT D x
     by_cases h : (Y ∩ closure r).Nonempty

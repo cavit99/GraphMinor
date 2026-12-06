@@ -39,7 +39,7 @@ theorem isInternallyThreeConnected  (hS : IsSurface S) {Γ : Painting S}
   change F ∩ U' Γ L ⊆ Γ.N at hFU
   change (F ∩ Γ.N).ncard + _ ≤ 2 at hcard
   let ι : Set (Set S) := {c | c ∈ Γ.C ∧ (tilde c).ncard = 2}
-  haveI : Finite ι := (Γ.finite_cells.subset fun _ h ↦ h.1).to_subtype
+  haveI : Finite ι := (Γ.finite_cells.sep _).to_subtype
   let T : Set (Set S) := {c | c ∈ Γ.C ∧ (tilde c).ncard ≠ 2}
   have hT : T.Finite := Γ.finite_cells.subset fun _ h ↦ h.1
   let Z : Set S := Γ.N ∪ ⋃ c ∈ T, closure c

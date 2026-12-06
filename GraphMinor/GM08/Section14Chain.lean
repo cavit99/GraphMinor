@@ -164,7 +164,7 @@ theorem GraftPathDecomposition.path_meets_middle {α : Type u} {β : Type v}
   let S : Set α := ⋃ (l : Fin D.r) (_ : l ≤ i), V(D.G l)
   have huS : wq.verts[0]'(by omega) ∈ S := by
     rw [wq.head_eq]
-    exact mem_biUnion hhi hu
+    exact mem_iUnion₂.mpr ⟨h, hhi, hu⟩
   by_cases hvS : wq.verts[wq.edges.length]'(by omega) ∈ S
   · rw [wq.last_eq] at hvS
     simp only [S, mem_iUnion, exists_prop] at hvS
@@ -182,7 +182,7 @@ theorem GraftPathDecomposition.path_meets_middle {α : Type u} {β : Type v}
       ((D.le_G m).isLink_iff hem).mpr hlG
     have him : i < m := by
       by_contra hle
-      exact hs1S (mem_biUnion (not_lt.mp hle) hlGm.right_mem)
+      exact hs1S (mem_iUnion₂.mpr ⟨m, not_lt.mp hle, hlGm.right_mem⟩)
     simp only [S, mem_iUnion, exists_prop] at hsS
     obtain ⟨l, hli, hxl⟩ := hsS
     exact ⟨wq.verts[s]'(by omega), wq.getElem_verts_mem s (by omega),
@@ -216,7 +216,7 @@ theorem GraftPathDecomposition.path_meets_Y {α : Type u} {β : Type v}
         D.Y_subset ⟨0, D.hr⟩ (Or.inl hu)
       have huS : wq.verts[0]'(by omega) ∈ S := by
         rw [wq.head_eq]
-        exact mem_biUnion h0 hu_G0
+        exact mem_iUnion₂.mpr ⟨⟨0, D.hr⟩, h0, hu_G0⟩
       by_cases hvS : wq.verts[wq.edges.length]'(by omega) ∈ S
       · rw [wq.last_eq] at hvS
         simp only [S, mem_iUnion, exists_prop] at hvS
@@ -506,7 +506,7 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
     by_contra hnot
     have h0S : wp.verts[0]'(by omega) ∈ S := by
       rw [wp.head_eq]
-      exact mem_biUnion (Nat.zero_le j) (D.Y_subset ⟨0, D.hr⟩ (Or.inl hu))
+      exact mem_iUnion₂.mpr ⟨⟨0, D.hr⟩, Nat.zero_le j, D.Y_subset ⟨0, D.hr⟩ (Or.inl hu)⟩
     obtain ⟨t, ht, _, hts, htS, ht1S⟩ :=
       wp.exists_step_exit S (Nat.zero_le s) hs h0S hnot
     have hlG : X.G.IsLink (wp.edges[t]'ht) (wp.verts[t]'(by omega))
@@ -526,7 +526,7 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
       have hmem_Y : wp.verts[c j.succ]'hs ∈ D.Y j.succ :=
         (hc_iff j.succ (c j.succ) hs).mpr rfl
       rw [← D.adj_vertex_inter j hj] at hmem_Y
-      exact mem_biUnion (Nat.lt_succ_self j.1) hmem_Y.2
+      exact mem_iUnion₂.mpr ⟨⟨j.1 + 1, hj⟩, Nat.lt_succ_self j.1, hmem_Y.2⟩
     · have hnotS : wp.verts[s]'hs ∉ S := by
         intro hsS
         have hlast_notS : wp.verts[wp.edges.length]'(by omega) ∉ S := by
@@ -559,8 +559,8 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
       obtain ⟨m, hxm⟩ := hx_G
       have hjm : j < m := by
         by_contra hle
-        exact hnotS (mem_biUnion (not_lt.mp hle) hxm)
-      exact mem_biUnion hjm hxm
+        exact hnotS (mem_iUnion₂.mpr ⟨m, not_lt.mp hle, hxm⟩)
+      exact mem_iUnion₂.mpr ⟨m, hjm, hxm⟩
   -- From hsep_left and hsep_right, characterize V(G i) and E(G i) along wp:
   have hnot_gt_of_lt : ∀ (j : Fin D.r) (hj : j.1 + 1 < D.r) (s : ℕ) (hs : s < wp.verts.length),
       s < c j.succ → wp.verts[s]'hs ∉ ⋃ (l : Fin D.r) (_ : j < l), V(D.G l) := by
@@ -604,7 +604,7 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
         have hmem_Gi : wp.verts[c i.castSucc]'(hc_lt i.castSucc) ∈ V(D.G i) :=
           D.Y_subset i (Or.inl hmem_Y)
         have hnot := hnot_le_of_gt i hi_lt (c i.castSucc) (hc_lt i.castSucc) hgt
-        exact hnot (mem_biUnion (le_refl i) hmem_Gi)
+        exact hnot (mem_iUnion₂.mpr ⟨i, le_refl i, hmem_Gi⟩)
   have hc_mono : Monotone c := by
     intro a b hab
     obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hab
@@ -641,13 +641,13 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
           have hji : j < i := by change i.1 - 1 < i.1; omega
           rw [← hj_succ]
           by_contra! hslt
-          exact hnot_gt_of_lt j hj_lt s hs hslt (mem_biUnion hji hmem)
+          exact hnot_gt_of_lt j hj_lt s hs hslt (mem_iUnion₂.mpr ⟨i, hji, hmem⟩)
       · rcases eq_or_lt_of_le (Nat.succ_le_of_lt i.2) with hi_r | hi_lt
         · have hi_eq : i.succ = Fin.last D.r := Fin.ext hi_r
           rw [hi_eq, hcr]
           omega
         · by_contra! hsgt
-          exact hnot_le_of_gt i hi_lt s hs hsgt (mem_biUnion (le_refl i) hmem)
+          exact hnot_le_of_gt i hi_lt s hs hsgt (mem_iUnion₂.mpr ⟨i, le_refl i, hmem⟩)
     · rintro ⟨hs_ge, hs_le⟩
       have hle_right : wp.verts[s]'hs ∈ ⋃ (l : Fin D.r) (_ : l ≤ i), V(D.G l) := by
         rcases eq_or_lt_of_le (Nat.succ_le_of_lt i.2) with hi_r | hi_lt
@@ -659,7 +659,7 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
             change l.1 ≤ i.1
             have := l.2
             omega
-          exact mem_biUnion hli hxl
+          exact mem_iUnion₂.mpr ⟨l, hli, hxl⟩
         · exact hsep_left i hi_lt s hs hs_le
       have hge_left : wp.verts[s]'hs ∈ ⋃ (l : Fin D.r) (_ : i ≤ l), V(D.G l) := by
         rcases eq_or_ne i.1 0 with hi0 | hi_pos
@@ -670,7 +670,7 @@ theorem GraftPathDecomposition.exists_cut_indices_of_kChain {α : Type u} {β : 
           have hil : i ≤ l := by
             change i.1 ≤ l.1
             omega
-          exact mem_biUnion hil hxl
+          exact mem_iUnion₂.mpr ⟨l, hil, hxl⟩
         · let j : Fin D.r := ⟨i.1 - 1, by omega⟩
           have hj_lt : j.1 + 1 < D.r := by dsimp [j]; omega
           have hj_succ : j.succ = i.castSucc := Fin.ext (by dsimp [j]; omega)

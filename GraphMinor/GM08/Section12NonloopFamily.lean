@@ -44,8 +44,8 @@ theorem exists_nonloop_disc_family {S : Type u} [TopologicalSpace S]
   have : T2Space S := (isSurface_of_closedDisc_univ hS).2.1
   let L := {e : Set S // e ∈ ringEdges D F ∧ D.IsLoop e}
   let Q := {e : Set S // e ∈ ringEdges D F ∧ ¬ D.IsLoop e}
-  have : Finite L := (D.finite_edges.subset (fun _ he => he.1.1)).to_subtype
-  have : Finite Q := (D.finite_edges.subset (fun _ he => he.1.1)).to_subtype
+  have : Finite L := (D.finite_edges.subset (t := {e | e ∈ ringEdges D F ∧ D.IsLoop e}) (fun _ he => he.1.1)).to_subtype
+  have : Finite Q := (D.finite_edges.subset (t := {e | e ∈ ringEdges D F ∧ ¬ D.IsLoop e}) (fun _ he => he.1.1)).to_subtype
   have hex : ∀ i : Q, ∃ a b, a ≠ b ∧ closure i.1 ∩ D.V = {a, b} ∧
       IsLineWithEnds (closure i.1) a b := fun i =>
     exists_line_ends_of_not_loop i.2.1.1 i.2.2

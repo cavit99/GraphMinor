@@ -629,14 +629,14 @@ theorem theorem_5_2_proof [Nonempty β] {G : Digraph α β} {Z : Set α} {ξ δ 
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro x hx
       rw [hvMap_V u]
-      exact mem_biUnion hi hx
+      exact mem_iUnion₂.mpr ⟨i, hi, hx⟩
     · intro e heSub
       have heG : e ∈ G.edgeSet := (hsub i).edgeSet_subset heSub
       have hhead_mem : G.head e ∈ liftV u :=
-        mem_biUnion hi ((hsub i).head_eq heSub ▸ (sub i).head_mem heSub)
+        mem_iUnion₂.mpr ⟨i, hi, (hsub i).head_eq heSub ▸ (sub i).head_mem heSub⟩
       have htail_mem : G.tail e ∈ liftV u :=
-        mem_biUnion hi ((hsub i).tail_eq heSub ▸ (sub i).tail_mem heSub)
-      exact ⟨⟨heG, Or.inr (mem_biUnion hi heSub)⟩, hhead_mem, htail_mem⟩
+        mem_iUnion₂.mpr ⟨i, hi, (hsub i).tail_eq heSub ▸ (sub i).tail_mem heSub⟩
+      exact ⟨⟨heG, Or.inr (mem_iUnion₂.mpr ⟨i, hi, heSub⟩)⟩, hhead_mem, htail_mem⟩
     · intro e heSub
       exact (hsub i).head_eq heSub
     · intro e heSub
@@ -652,7 +652,7 @@ theorem theorem_5_2_proof [Nonempty β] {G : Digraph α β} {Z : Set α} {ξ δ 
     have hj_mem : j.1 ∈ (vMap' u).vertexSet := by
       rw [← htail', ← hsubM'.tail_eq he]
       exact (vMap' u).tail_mem he
-    exact ⟨⟨heG, Or.inl he⟩, mem_biUnion hi_mem hi, mem_biUnion hj_mem hj⟩
+    exact ⟨⟨heG, Or.inl he⟩, mem_iUnion₂.mpr ⟨i, hi_mem, hi⟩, mem_iUnion₂.mpr ⟨j, hj_mem, hj⟩⟩
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · -- sub_of_mem
     intro u _
@@ -666,7 +666,7 @@ theorem theorem_5_2_proof [Nonempty β] {G : Digraph α β} {Z : Set α} {ξ δ 
     rcases (hconn ⟨n₀, hn₀_lt⟩).1 with ⟨x₀, hx₀⟩
     refine ⟨⟨x₀, ?_⟩, fun x hx y hy => ?_⟩
     · rw [hvMap_V u]
-      exact mem_biUnion hn₀ hx₀
+      exact mem_iUnion₂.mpr ⟨⟨n₀, hn₀_lt⟩, hn₀, hx₀⟩
     · rw [hvMap_V u] at hx hy
       rcases mem_iUnion₂.mp hx with ⟨ia, hia, hxa⟩
       rcases mem_iUnion₂.mp hy with ⟨ib, hib, hyb⟩
@@ -694,7 +694,7 @@ theorem theorem_5_2_proof [Nonempty β] {G : Digraph α β} {Z : Set α} {ξ δ 
     change G'.head (eMap' e) ∈ _ ∧ G'.tail (eMap' e) ∈ _ at hht'
     rw [hhead', htail'] at hht'
     rw [hvMap_V (H.digraph.head e), hvMap_V (H.digraph.tail e)]
-    exact ⟨mem_biUnion hht'.1 hi, mem_biUnion hht'.2 hj⟩
+    exact ⟨mem_iUnion₂.mpr ⟨i, hht'.1, hi⟩, mem_iUnion₂.mpr ⟨j, hht'.2, hj⟩⟩
   · -- loop_not_mem
     intro e he hloop hmem
     have heG' := hM'.edge_mem he
@@ -714,7 +714,7 @@ theorem theorem_5_2_proof [Nonempty β] {G : Digraph α β} {Z : Set α} {ξ δ 
   · -- root_mem
     intro r
     rw [hvMap_V (H.roots r)]
-    exact mem_biUnion (hM'.root_mem r) (hidx_mem r).2
+    exact mem_iUnion₂.mpr ⟨idxOf r, hM'.root_mem r, (hidx_mem r).2⟩
 
 
 /-- Given a single vertex `x ∈ G.vertexSet`, the 1-vertex edgeless subdigraph `{x}` of `G`. -/
@@ -883,7 +883,7 @@ theorem theorem_5_3_base_matching {G : Digraph α β} {Z : Set α} {ξ k : ℕ}
     have hcard_le1 : (sub i).vertexSet.ncard ≤ 1 := by
       by_contra hgt
       have hge2 : 2 ≤ (sub i).vertexSet.ncard := by omega
-      exact huNotY (mem_biUnion hge2 hui)
+      exact huNotY (mem_iUnion₂.mpr ⟨i, hge2, hui⟩)
     have hcard_ge1 : 1 ≤ (sub i).vertexSet.ncard :=
       (ncard_pos (hsub_fin i)).mpr ⟨u, hui⟩
     have hcard1 : (sub i).vertexSet.ncard = 1 := le_antisymm hcard_le1 hcard_ge1
@@ -996,12 +996,12 @@ theorem theorem_5_3_base_matching {G : Digraph α β} {Z : Set α} {ξ k : ℕ}
         exact ⟨a, b, ha, hb, hab⟩
       let pairOf (i : S2) := Classical.indefiniteDescription _ (htwo i)
       let f2 : S2 × Bool → Y := fun ⟨i, b⟩ =>
-        if b then ⟨(pairOf i).1, mem_biUnion (by
-            have hm := i.2; simp only [S2, Finset.mem_filter, Finset.mem_univ, true_and] at hm; exact hm)
-          (Classical.choose_spec (pairOf i).2).1⟩
-        else ⟨(Classical.choose (pairOf i).2), mem_biUnion (by
-            have hm := i.2; simp only [S2, Finset.mem_filter, Finset.mem_univ, true_and] at hm; exact hm)
-          (Classical.choose_spec (pairOf i).2).2.1⟩
+        if b then ⟨(pairOf i).1, mem_iUnion₂.mpr ⟨i.1, (by
+            have hm := i.2; simp only [S2, Finset.mem_filter, Finset.mem_univ, true_and] at hm; exact hm),
+          (Classical.choose_spec (pairOf i).2).1⟩⟩
+        else ⟨(Classical.choose (pairOf i).2), mem_iUnion₂.mpr ⟨i.1, (by
+            have hm := i.2; simp only [S2, Finset.mem_filter, Finset.mem_univ, true_and] at hm; exact hm),
+          (Classical.choose_spec (pairOf i).2).2.1⟩⟩
       have hf2_inj : Function.Injective f2 := by
         rintro ⟨i₁, b₁⟩ ⟨i₂, b₂⟩ heq
         have hval : (f2 ⟨i₁, b₁⟩).1 = (f2 ⟨i₂, b₂⟩).1 := congrArg Subtype.val heq

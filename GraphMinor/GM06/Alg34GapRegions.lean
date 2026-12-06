@@ -52,7 +52,7 @@ theorem dualVertexLabel_mem_gap (h : GM06DrawingRep x G Δ)
   have hne := nonempty_of_mem_segmentsOf hS.isOArc_bd hs
   have hcard := (hd.2.2.2.2.1.2 hne).2 seg hs
   have hp : 0 < ((D.V ∩ bd S) ∩ seg).ncard := by omega
-  obtain ⟨w, hw, hws⟩ := (Set.ncard_pos (D.finite_V.subset (fun _ hz => hz.1.1))).mp hp
+  obtain ⟨w, hw, hws⟩ := (Set.ncard_pos (D.finite_V.subset (inter_subset_left.trans inter_subset_left))).mp hp
   have hwr : w ∈ (h.region r).val :=
     gap_subset_region hd.1 hs (h.region r).property hmeet hws
   have heq : (h.dualVertexLabel hd r).val = w :=

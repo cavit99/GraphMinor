@@ -260,10 +260,14 @@ noncomputable def Painting.removeDisc (hS : IsSurface S) (Γ : Painting S) (Δ :
     if hasTouch then Γ.N ∩ closure (Set.univ \ Δ) else Γ.N \ Δ
   have hN'_sub_N : N' ⊆ Γ.N := by
     dsimp only [N']
-    split_ifs <;> exact inter_subset_left
+    split_ifs
+    · exact inter_subset_left
+    · exact sdiff_subset
   have hN'_sub_U' : N' ⊆ U' := by
     dsimp only [N', U']
-    split_ifs <;> exact inter_subset_inter_left _ Γ.N_subset
+    split_ifs
+    · exact inter_subset_inter_left _ Γ.N_subset
+    · exact sdiff_subset_sdiff_left Γ.N_subset
   have hN'_fin : N'.Finite := Γ.finite_N.subset hN'_sub_N
   have htilde_sub_N' : ∀ c ∈ I₂, tilde c ⊆ N' := by
     intro c ⟨hc, hc_sub⟩
@@ -409,7 +413,9 @@ theorem Painting.removeDisc_C (hS : IsSurface S) (Γ : Painting S) (Δ : Set S)
   let hasTouch : Prop := ∃ c ∈ I₂, (tilde c ∩ discBd Δ).Nonempty
   have hN'_sub_N : Γ'.N ⊆ Γ.N := by
     change (if hasTouch then Γ.N ∩ closure (Set.univ \ Δ) else Γ.N \ Δ) ⊆ Γ.N
-    split_ifs <;> exact inter_subset_left
+    split_ifs
+    · exact inter_subset_left
+    · exact sdiff_subset
   have htilde_sub_N' : ∀ c ∈ I₂, tilde c ⊆ Γ'.N := by
     intro c ⟨hc, hc_sub⟩
     have hcl_sub := (closure_cell_inter_disc_of_subset_compl hS Γ hΔ hnorm hc hc_sub).1

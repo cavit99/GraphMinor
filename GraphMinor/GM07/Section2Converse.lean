@@ -162,7 +162,7 @@ theorem isSeamGraph_of_conditions_of_connected (hS : IsSurface S) [ConnectedSpac
   have : CompactSpace S := hS.1
   -- the edges of `J - bd(Σ)` and their parameters
   set E := {e : Set S // e ∈ J.E ∧ e ∩ bd S = ∅} with hEdef
-  have : Finite E := (J.finite_edges.subset fun e (he : e ∈ J.E ∧ _) => he.1).to_subtype
+  have : Finite E := (J.finite_edges.sep fun e => e ∩ bd S = ∅).to_subtype
   obtain ⟨e₀, he₀, he₀b⟩ := exists_edge_disjoint_bd_of_nonempty h2 hJc.nonempty
   have hp := fun e : E => GM06.exists_edge_param_isLink J e.2.1
   choose γ hγc hγ0 hγ1 hγi hγe hγcl _ using hp

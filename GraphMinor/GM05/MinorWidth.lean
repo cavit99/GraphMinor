@@ -190,7 +190,7 @@ theorem treeWidthLE_treeWidth {G : (⊤ : SimpleGraph α).Subgraph}
       exact inter_subset_left
   have hex : ∃ w, TreeWidthLE G w :=
     ⟨G.verts.ncard, treeWidthLE_of_isTreeDecomposition htd (fun _ ↦ Nat.le_succ _)⟩
-  exact Nat.sInf_mem hex
+  exact Nat.sInf_mem (s := {w | TreeWidthLE G w}) hex
 
 /-- Graph Minors V, (1.3), page 93:
 "If $H$ is a minor of $G$ then the tree-width of $H$ is no greater than the tree-width of $G$."

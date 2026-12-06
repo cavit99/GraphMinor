@@ -21,7 +21,7 @@ universe w
 
 /-- Vertices strictly on the first side of a hoop within a tube. This is the
 quantity minimized in Case 2 of VIII (16.2), page 283. -/
-def Tube.firstSideVertices {S : Type w} [TopologicalSpace S] (τ : Tube S) (H : Set S) : Set S :=
+noncomputable def Tube.firstSideVertices {S : Type w} [TopologicalSpace S] (τ : Tube S) (H : Set S) : Set S :=
   τ.Γ.V ∩ (cylinderBetween τ.F₁ H \ H)
 
 /-- Choose the small hoop with the fewest vertices on its first side, as in

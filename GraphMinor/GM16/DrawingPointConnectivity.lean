@@ -82,10 +82,10 @@ theorem drawing_walk_of_isPreconnected_U {S : Type u} [TopologicalSpace S] [T2Sp
     exact hf.2 (hef ▸ he)
   have hclosed₁ : IsClosed C₁ :=
     (D.finite_V.subset hRV).isClosed.union
-      ((D.finite_edges.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((D.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
   have hclosed₂ : IsClosed C₂ :=
     (D.finite_V.subset sdiff_subset).isClosed.union
-      ((D.finite_edges.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((D.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
   have hcover : C₁ ∪ C₂ = D.U := by
     apply subset_antisymm
     · rintro x ((hx | hx) | hx | hx)

@@ -766,8 +766,9 @@ theorem exists_spoke_arc_subdrawing {S : Type*} [TopologicalSpace S] [T2Space S]
     GM07.exists_top_split hOArc hR_sub hR_conn hR_disj ht hlr hτ hP hoff
   have hmem01 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Icc (0 : ℝ) 1 :=
     ⟨⟨le_rfl, zero_le_one⟩, zero_le_one, le_rfl⟩
-  have hcomp : ∀ i, IsCompact {m | m ∈ Icc (0 : ℝ) 1 ∧ τ m ∈ (R i).U} := fun i =>
-    isCompact_Icc.of_isClosed_subset
+  have hcomp : ∀ i, IsCompact {m | m ∈ Icc (0 : ℝ) 1 ∧ τ m ∈ (R i).U} := fun i => by
+    rw [show {m | m ∈ Icc (0 : ℝ) 1 ∧ τ m ∈ (R i).U} = Icc (0 : ℝ) 1 ∩ τ ⁻¹' (R i).U by ext; simp]
+    exact isCompact_Icc.of_isClosed_subset
       (hτ.cont.preimage_isClosed_of_isClosed isClosed_Icc (R i).isClosed_U) inter_subset_left
   obtain ⟨a, ⟨haI, haR⟩, hamax⟩ := (hcomp l).exists_isMaxOn
     ⟨0, hmem01.1, by rw [hτ.zero]; exact (R l).V_subset_U (ht l)⟩ continuous_id.continuousOn

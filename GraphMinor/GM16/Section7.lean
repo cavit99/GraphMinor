@@ -150,7 +150,7 @@ theorem ofGraph_deleteVertices_eq (G : Graph α β) (hV : V(G).Finite) (hE : E(G
     simp only [Hypergraph.ends, Hypergraph.ofGraph, GM09.deleteVertices, Graph.Inc,
       induce_isLink, mem_ofPred_eq, mem_sdiff]
     change e ∈ E(G.induce (V(G) \ Z)) at he
-    rw [edgeSet_induce, mem_ofPred_eq] at he
+    rw [Graph.edgeSet_induce, mem_ofPred_eq] at he
     obtain ⟨x, y, hlink, ⟨hxG, hxZ⟩, ⟨hyG, hyZ⟩⟩ := he
     constructor
     · rintro ⟨z, hlink'⟩
@@ -169,7 +169,7 @@ theorem ofGraph_deleteVertices_eq (G : Graph α β) (hV : V(G).Finite) (hE : E(G
       Hypergraph.ofGraph G hV hE := deleteVertices_le _ _
   refine eq_of_le_of_vertexSet_eq_of_edgeSet_eq hle1 hle2 rfl ?_
   ext e
-  simp only [Hypergraph.ofGraph, GM09.deleteVertices, Hypergraph.deleteVertices, edgeSet_induce,
+  simp only [Hypergraph.ofGraph, GM09.deleteVertices, Hypergraph.deleteVertices, Graph.edgeSet_induce,
     mem_ofPred_eq, mem_sdiff]
   constructor
   · rintro ⟨u, v, hlink, ⟨huG, huZ⟩, ⟨hvG, hvZ⟩⟩

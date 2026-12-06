@@ -81,7 +81,7 @@ theorem cutPointLabel_spec {p₀ : D} {left : Bool} {c : ClosedCylinder}
   exact h.choose_spec
 
 /-- The points of `D` over curve points, for a set of `D` over a set of the cylinder. -/
-@[expose] def cutEdgeLabel (left : Bool) (f : Set ClosedCylinder) : Set D :=
+@[expose] noncomputable def cutEdgeLabel (left : Bool) (f : Set ClosedCylinder) : Set D :=
   cutProj D ⁻¹' f \ cutSideSet L hG D (if left then 2 else 1)
 
 variable {θ : ℝ} (hθ : L.HasTheta θ) (hD : IsClosedDisc D)

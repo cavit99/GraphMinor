@@ -78,7 +78,7 @@ theorem exists_period_parameter_of_approach
     rw [closure_Ioo hcd.ne]
     exact ⟨hcd.le, le_rfl⟩
   rw [← hgd]
-  exact closure_mono (image_subset_iff.mpr himage)
+  exact closure_mono (Set.MapsTo.image_subset himage)
     (image_closure_subset_closure_image hg ⟨d, hd, rfl⟩)
 
 /-- When local sides lie in disjoint labelled corner sets, an

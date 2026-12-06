@@ -226,7 +226,7 @@ lemma isVertexSplit_ends_ncard_eq {G G' : Hypergraph α β}
       have hG_eq : G.ends e = insert v (G.ends e \ {v}) :=
         (insert_sdiff_self_of_mem hinc_v).symm
       rw [hends_eq, ncard_insert_of_notMem hv₁_not hfin]
-      conv_rhs => rw [hG_eq, ncard_insert_of_notMem (fun h => h.2 rfl) hfin]
+      conv_rhs => rw [hG_eq, ncard_insert_of_notMem (fun (h : v ∈ G.ends e \ {v}) => h.2 rfl) hfin]
     · have hnot1 : ¬ G'.Inc e v₁ := fun h1 => hnot_both e ⟨h1, h2⟩
       have hends_eq : G'.ends e = insert v₂ (G.ends e \ {v}) := by
         ext u
@@ -250,7 +250,7 @@ lemma isVertexSplit_ends_ncard_eq {G G' : Hypergraph α β}
       have hG_eq : G.ends e = insert v (G.ends e \ {v}) :=
         (insert_sdiff_self_of_mem hinc_v).symm
       rw [hends_eq, ncard_insert_of_notMem hv₂_not hfin]
-      conv_rhs => rw [hG_eq, ncard_insert_of_notMem (fun h => h.2 rfl) hfin]
+      conv_rhs => rw [hG_eq, ncard_insert_of_notMem (fun (h : v ∈ G.ends e \ {v}) => h.2 rfl) hfin]
   · have hnot1 : ¬ G'.Inc e v₁ := fun h1 => hinc_v ((hor_iff e).mp (Or.inl h1))
     have hnot2 : ¬ G'.Inc e v₂ := fun h2 => hinc_v ((hor_iff e).mp (Or.inr h2))
     have hends_eq : G'.ends e = G.ends e := by
@@ -379,7 +379,7 @@ lemma terminals_splitSpanningSubgraph_ncard_le {G G' L : Hypergraph α β}
         by_contra hx_not_term
         exact hnot2 ((hL.1.1.notMem_terminals_iff hxL).mp hx_not_term)
   have hfin : (insert v₁ (insert v₂ (terminals L))).Finite :=
-    ((L.vertexSet_finite.subset fun _ h => h.1).insert v₂).insert v₁
+    ((L.vertexSet_finite.sep _).insert v₂).insert v₁
   calc
     (terminals L').ncard ≤ (insert v₁ (insert v₂ (terminals L))).ncard :=
       ncard_le_ncard hsub hfin

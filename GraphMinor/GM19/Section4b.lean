@@ -338,7 +338,7 @@ theorem theorem_4_2_proof {χ : ColourScheme S α} (h : χ.IsBad) :
   refine ⟨χ.orient, rfl, ?_⟩
   by_cases hor : IsOrientableSurface S
   · obtain ⟨ω⟩ := hor
-    let B : ℕ → Set S → Prop := fun i e ↦ (P i).Γ.E e ∧ (tilde e).ncard = 3 ∧
+    let B : ℕ → Set S → Prop := fun i e ↦ e ∈ (P i).Γ.E ∧ (tilde e).ncard = 3 ∧
       ∃ a b c, (P i).Γ.γ e = [a, b, c] ∧ ¬ ω.pos (closure e) a b c
     have hB : ∀ i e, B i e → (tilde e).ncard = 3 := fun i e h ↦ h.2.1
     refine ⟨fun i ↦ (P i).orient (B i) (hB i), fun i j hij ⟨σv, σe, hσ⟩ ↦ ?_, Or.inr ⟨ω, ?_⟩⟩

@@ -224,7 +224,7 @@ theorem exists_disc_grid [T2Space S] [T2Space T] [ConnectedSpace S] (hT : ∀ x 
     have hbA : discBd (ρ '' B) ⊆ A := fun x hx => by
       refine ⟨hρin hBΔ (Surface.discBd_subset _ hx), fun h6 => ?_⟩
       have h7 : τ x ∈ discInt (τ '' D₁) := hτint₁ h6
-      have h8 : τ x ∈ interior B := interior_maximal (fun z hz => h3 hz.1) (hD₁'.isOpen_discInt hRman) h7
+      have h8 : τ x ∈ interior B := interior_maximal (sdiff_subset.trans h3) (hD₁'.isOpen_discInt hRman) h7
       have h9 : τ x ∈ discBd B := by
         rw [hB₀b] at hx
         obtain ⟨y, hy, rfl⟩ := hx

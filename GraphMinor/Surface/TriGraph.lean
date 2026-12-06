@@ -207,7 +207,7 @@ theorem graph_bound (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedS
     · intro i w hw
       have hE : {x ∈ Y i | w ∈ (h.cx hT).ends x}.ncard = {x ∈ Y₀ i | w.1 ∈ x}.ncard := by
         have h1 := ncard_coe_preimage E {x ∈ Y₀ i | w.1 ∈ x}
-        rw [inter_eq_left.mpr fun x hx => hYE i hx.1] at h1
+        rw [inter_eq_left.mpr fun x (hx : x ∈ {x ∈ Y₀ i | w.1 ∈ x}) => hYE i hx.1] at h1
         exact h1
       rw [hE]
       have h2 : w.1 ∈ ({u i, v i} : Set X) := hi i ▸ hw

@@ -502,7 +502,7 @@ theorem exists_minimal_Y_interval_containing_pair {K P : Graph α β} {s t u v :
         Disjoint (V(P_au) \ {a}) Y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a₀ P_sa₀ P_a₀u ha₀Y hP_sa₀ hP_a₀u hpath_sa₀ hpath_a₀u hinter_a₀ hunion_a₀ hcard
       by_cases hhit : ∃ y ∈ V(P_a₀u) \ {a₀}, y ∈ Y
       · rcases hhit with ⟨y, ⟨hy_in, hy_ne⟩, hyY⟩
@@ -569,7 +569,7 @@ theorem exists_minimal_Y_interval_containing_pair {K P : Graph α β} {s t u v :
         Disjoint (V(P_vc) \ {c}) Y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro c₀ P_vc₀ P_c₀t hc₀Y hP_vc₀ hP_c₀t hpath_vc₀ hpath_c₀t hinter_c₀ hunion_c₀ hcard
       by_cases hhit : ∃ y ∈ V(P_vc₀) \ {c₀}, y ∈ Y
       · rcases hhit with ⟨y, ⟨hy_in, hy_ne⟩, hyY⟩
@@ -779,7 +779,7 @@ theorem exists_minimal_Y_interval_containing_single {K P : Graph α β} {s t u :
           Disjoint (V(P_ac) \ {a, c}) Y := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a₀ c₀ P_sa₀ P_ac₀ P_c₀t ha₀Y hc₀Y ha₀c₀ hP_sa₀ hP_ac₀ hP_c₀t
         hpath_sa₀ hpath_ac₀ hpath_c₀t hinter_sa₀ hinter_c₀t hdisj_sa₀c₀t hunion_sa₀c₀t hu_ac₀ hcard
       by_cases hhit : ∃ y ∈ V(P_ac₀) \ {a₀, c₀}, y ∈ Y

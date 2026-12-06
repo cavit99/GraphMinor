@@ -824,7 +824,7 @@ theorem inSubtree_le (p : ℕ → ℕ) :
     ∀ {x y : ℕ}, inSubtree p x y = true → x ≤ y := by
   intro x y
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     cases y with
     | zero =>
       unfold inSubtree
@@ -848,7 +848,7 @@ theorem inSubtree_zero_eq_true {t : ℕ} {p : ℕ → ℕ}
     ∀ {y : ℕ}, y < t → inSubtree p 0 y = true := by
   intro y
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     intro hy_lt
     cases y with
     | zero => exact inSubtree_self p 0
@@ -865,7 +865,7 @@ theorem inSubtree_child_iff {t : ℕ} {p : ℕ → ℕ}
         y = x ∨ ∃ c, x < c ∧ c < t ∧ p c = x ∧ inSubtree p c y = true) := by
   intro y
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     intro hy_lt
     by_cases hyx : y = x
     · subst hyx
@@ -909,7 +909,7 @@ theorem inSubtree_children_disjoint {t : ℕ} {p : ℕ → ℕ}
     ∀ {y : ℕ}, y < t → inSubtree p c₁ y = true → inSubtree p c₂ y = true → False := by
   intro y
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     intro hy_lt h₁ h₂
     have hc₁_le : c₁ ≤ y := inSubtree_le p h₁
     have hc₂_le : c₂ ≤ y := inSubtree_le p h₂

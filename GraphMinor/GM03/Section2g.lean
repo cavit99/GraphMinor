@@ -633,7 +633,7 @@ theorem exists_binWordTree_model_of_forest {α : Type u} {β : Type v}
     hind V(F).ncard F hSimple hVF rfl hNoCirc r
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro F₀ hS₀ hVF₀ hn hNoCirc₀ r₀
     by_cases hV_empty : V(F₀) = ∅
     · refine ⟨1, fun _ => ∅, fun _ => [], le_rfl, ?_, fun hr => (notMem_empty r₀ (hV_empty ▸ hr)).elim⟩

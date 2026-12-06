@@ -33,7 +33,7 @@ theorem isOArc_nonempty {T : Type} [TopologicalSpace T] {F : Set T} (hF : IsOArc
 namespace TangleDatum
 
 /-- The union of all restraints that contain `c`, of length at most `k`. -/
-def reach (D : TangleDatum cap χ) (c : Shat) (k : ℕ) : Set Shat :=
+noncomputable def reach (D : TangleDatum cap χ) (c : Shat) (k : ℕ) : Set Shat :=
   restraintUnion D.rad.G D.ins (2 * D.rep) c k
 
 theorem mem_reach {D : TangleDatum cap χ} {c x : Shat} {k : ℕ} :

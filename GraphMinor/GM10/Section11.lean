@@ -262,7 +262,7 @@ theorem theorem_11_2_proof {G : Hypergraph α β} {θ : ℕ} {𝒮 : Set (Design
         rw [hset]
         exact Set.ncard_union_le _ _
       have hdisj_ZX : Disjoint (Z ∩ X.vertexSet) (Z \ X.vertexSet) :=
-        Set.disjoint_iff_inter_eq_empty.2 (by ext; simp; tauto)
+        Set.disjoint_iff_inter_eq_empty.2 (by ext; simp)
       have hZ_split : (Z ∩ X.vertexSet).ncard + (Z \ X.vertexSet).ncard = Z.ncard := by
         rw [← Set.ncard_union_eq hdisj_ZX
           (hZ_fin.subset Set.inter_subset_left) (hZ_fin.subset Set.sdiff_subset),
@@ -775,7 +775,7 @@ theorem theorem_11_3_proof {G : Hypergraph α β} {θ : ℕ} {𝒮 : Set (Design
     hmain G.vertexSet.ncard G Z rfl hperv hZ_sub hZ_card
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G' Z' hn hperv' hZ'_sub hZ'_card
     -- First prove the exact case `|Z''| = 3 * θ - 2` for `G'`:
     have hexact : ∀ (Z'' : Set α), Z'' ⊆ G'.vertexSet → Z''.ncard = 3 * θ - 2 →

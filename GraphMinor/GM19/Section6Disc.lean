@@ -23,7 +23,7 @@ def edgesIn (G : Drawing S) (A : Set S) (P : Set S → Prop) : Set S :=
   ⋃ e ∈ {e ∈ G.E | e ⊆ A ∧ P e}, closure e
 
 theorem isClosed_edgesIn (G : Drawing S) (A : Set S) (P : Set S → Prop) : IsClosed (edgesIn G A P) :=
-  (G.finite_edges.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+  (G.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
 
 /-- A point of `U(G)` in `r̄ ∩ Δ` lies in a vertex or an edge of `G` in `r̄ ∩ Δ`. -/
 theorem mem_edges_or_vertex (hT : IsClosedSurface S) (G : Drawing S) (hl : LoopFree G) {r Δ : Set S} (hr : r ∈ G.regions) (hΔ : IsClosedDisc Δ)

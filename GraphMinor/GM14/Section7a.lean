@@ -679,7 +679,7 @@ theorem theorem_7_3_proof :
     exact hind B₀.vertexSet.ncard B₀ rfl hAB₀ hBz₀
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro B hBn hAB hBz
     have hsep : H.toHypergraph.IsSeparation A₀ B := hT.isSeparation hAB
     have hord : separationOrder A₀ B < θ := hT.order_lt hAB

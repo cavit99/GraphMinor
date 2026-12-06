@@ -588,7 +588,7 @@ theorem exists_empty_interval_AB_of_subset_union {A B W : Set α}
       ∃ a₁ ∈ A ∩ W, ∃ b₁ ∈ B ∩ W, Disjoint (Ω.interval a₁ b₁) W := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a' b ha' hb hcard
       by_cases hdisj : Disjoint (Ω.interval a' b) W
       · exact ⟨a', ha', b, hb, hdisj⟩

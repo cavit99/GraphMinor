@@ -492,7 +492,7 @@ theorem subgraphOfLists_case3KVList_case3KEList_eq_wallCompass
   simp only [Set.mem_ofPred_eq, mem_case3KEList_iff]
   change (e ∈ D_del.toGMDigraph.edgeSet ∧ e.1 ∈ case3KVList W ∧ e.2.1 ∈ case3KVList W) ↔
     e ∈ E((delGraph G X').induce (GM13.wallCompassVerts (delGraph G X') (W.toGMWall h2 he hW)))
-  rw [← hV_verts, edgeSet_induce]
+  rw [← hV_verts, Graph.edgeSet_induce]
   constructor
   · rintro ⟨heD, he1, he2⟩
     refine ⟨e.1, e.2.1, ?_, he1, he2⟩

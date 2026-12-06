@@ -1041,7 +1041,7 @@ private def δ (N : Net S) : N.W_bd →ₗ[K] (Fin N.r → K) where
     ring
 
 /-- Helper constructing the cuff containing a boundary point `x ∈ bd S`. -/
-private def cuffOf {x : S} (hx : x ∈ bd S) : cuffs S :=
+private noncomputable def cuffOf {x : S} (hx : x ∈ bd S) : cuffs S :=
   ⟨connectedComponentIn (bd S) x, x, hx, rfl⟩
 
 private theorem cuffOf_eq {C : cuffs S} {x : S} (hx : x ∈ C.1) (hxbd : x ∈ bd S) :

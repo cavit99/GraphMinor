@@ -200,12 +200,12 @@ theorem indented_of_push (Γ : Painting S) {W D T₁ T₂ A₁ A₂ Θ c₀ : Se
     · rintro e (rfl | rfl | ⟨d, hd, rfl⟩) e' (rfl | rfl | ⟨d', hd', rfl⟩) hne
       · exact absurd rfl hne
       · exact hdisj12
-      · exact (hsidefree d' hd').symm.mono_left (fun x hx => .inl hx.1)
+      · exact (hsidefree d' hd').symm.mono_left (fun x hx => Or.inl hx.1)
       · exact hdisj12.symm
       · exact absurd rfl hne
-      · exact (hsidefree d' hd').symm.mono_left (fun x hx => .inr hx.1)
-      · exact (hsidefree d hd).mono_right (fun x hx => .inl hx.1)
-      · exact (hsidefree d hd).mono_right (fun x hx => .inr hx.1)
+      · exact (hsidefree d' hd').symm.mono_left (fun x hx => Or.inr hx.1)
+      · exact (hsidefree d hd).mono_right (fun x hx => Or.inl hx.1)
+      · exact (hsidefree d hd).mono_right (fun x hx => Or.inr hx.1)
       · have hdd : d ≠ d' := fun h => hne (by rw [h])
         refine disjoint_left.mpr ?_
         rintro _ ⟨y, hy, rfl⟩ ⟨y', hy', he⟩

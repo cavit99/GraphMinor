@@ -136,12 +136,14 @@ theorem finite_large_disjoint_preconnected_subsets_of_two_arcs
     by_contra hne
     exact Set.disjoint_left.mp (hdis hJ.1 hK.1 hne) hJ.2 hK.2
   have hleft := finite_large_disjoint_preconnected_subsets_of_arc hab.1
-    (fun J (hJ : J ∈ A ∧ J ⊆ range a) => hA J hJ.1)
-    (fun _ (hJ : _ ∈ A ∧ _ ⊆ range a) => hJ.2)
+    (A := {J ∈ A | J ⊆ range a})
+    (fun J hJ => hA J hJ.1)
+    (fun _ hJ => hJ.2)
     (fun _ hJ _ hK hne => hdis hJ.1 hK.1 hne) hε
   have hright := finite_large_disjoint_preconnected_subsets_of_arc hab.2
-    (fun J (hJ : J ∈ A ∧ J ⊆ range b) => hA J hJ.1)
-    (fun _ (hJ : _ ∈ A ∧ _ ⊆ range b) => hJ.2)
+    (A := {J ∈ A | J ⊆ range b})
+    (fun J hJ => hA J hJ.1)
+    (fun _ hJ => hJ.2)
     (fun _ hJ _ hK hne => hdis hJ.1 hK.1 hne) hε
   refine ((hexc (a 0)).union (hexc (a 1))).union hleft |>.union hright |>.subset ?_
   rintro J ⟨hJA, hlarge⟩

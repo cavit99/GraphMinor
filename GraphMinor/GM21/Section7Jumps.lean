@@ -642,7 +642,7 @@ theorem ncard_terminals_deleteVertices_le_of_reachable {G L : Hypergraph α β}
     · -- `P` is the single vertex `a`.
       have haP : a ∈ f x₀ := (hS ▸ mem_singleton a : a ∈ terminals L ∩ f x₀).2
       have hinc : incidentEdges L a = ∅ :=
-        (ncard_eq_zero (L.edgeSet_finite.subset fun _ he ↦ he.1)).1 h0
+        (ncard_eq_zero (L.edgeSet_finite.subset (t := incidentEdges L a) fun _ he ↦ he.1)).1 h0
       have hsub : terminals K ∩ f x₀ ⊆ {a} := by
         rintro u ⟨-, hu⟩
         by_contra hua

@@ -123,7 +123,7 @@ theorem RadialDrawing.exists_region_at (hS : IsSurface S) (rad : RadialDrawing c
     obtain ⟨s, hs, hys⟩ := exists_region_of_notMem hyU
     exact ⟨y, hyO, mem_iUnion₂.mpr ⟨s, ⟨hs, y, hys, hyρ⟩, hys⟩⟩
   have hq' := closure_minimal hcov isClosed_closure hq
-  rw [(hRfin.subset fun _ h ↦ h.1).closure_biUnion] at hq'
+  rw [(hRfin.sep fun s ↦ (s ∩ ρ).Nonempty).closure_biUnion] at hq'
   obtain ⟨s, ⟨hs, hm⟩, hqs⟩ := mem_iUnion₂.mp hq'
   exact ⟨s, hs, hm, hqs⟩
 

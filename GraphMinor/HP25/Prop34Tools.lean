@@ -324,7 +324,7 @@ theorem IsRibOn.no_chord (h : IsRibOn G R C) (h4 : 4 ≤ C.length)
       refine ⟨⟨hwR, hwC⟩, hvw', fun c hc hwc => hno ?_⟩
       obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hc
       exact (hring i hi w ⟨hwR, hwC⟩ hwc.symm).trans hvw'.symm
-    obtain ⟨v, hvK, hvC⟩ := hφ.meets_frame hC hR (fun v hv => hv.1.1) hKne hKcl
+    obtain ⟨v, hvK, hvC⟩ := hφ.meets_frame hC hR (fun v (hv : v ∈ K) => hv.1.1) hKne hKcl
     exact hvK.1.2 hvC
   intro u v hu hv
   exact (hreach u hu).symm.trans (hreach v hv)

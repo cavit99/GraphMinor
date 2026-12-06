@@ -663,7 +663,7 @@ theorem Wall.exists_inc_baseEdge (W : Wall α β) {x : α} (hx : x ∈ V(W.graph
 
 /-- The point set of the drawing of the elementary wall of height `h` in Fig. 1: the union of
 the unit segments of its edges. -/
-def fig1WallSet (h : ℕ) : Set EuclideanPlane :=
+noncomputable def fig1WallSet (h : ℕ) : Set EuclideanPlane :=
   ⋃ (p : ℕ × ℕ) (q : ℕ × ℕ) (_ : elementaryWallAdj h p q), fig1PlaneEquiv '' fig1Segment p q
 
 /-- A wall drawn as in Fig. 1 has as point set the union of the unit segments of the edges of the

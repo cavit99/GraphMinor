@@ -96,7 +96,7 @@ theorem patchSlash_patchSlash (Δ : Patch α) (W₁ W₂ : Set α) :
       rwa [hV]
     · ext x
       simp only [SimpleGraph.Subgraph.verts_sup, emptySubgraph_verts, h₂, ← hV]
-      change (x ∈ _ \ _ ∨ x ∈ _ ∩ _) ↔ _
+      change (x ∈ (_ : Set α) \ _ ∨ x ∈ (_ : Set α) ∩ _) ↔ _
       by_cases hx : x ∈ W₂ <;> simp [hx]
 
 theorem RootedHypergraph.ext_of {G G' : RootedHypergraph α β} (hV : G.vertexSet = G'.vertexSet)

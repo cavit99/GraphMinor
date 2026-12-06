@@ -231,7 +231,7 @@ theorem isLinkage_of_isPathGraph (hP : IsPathGraph P) (hPG : P ≤ G) :
     rw [eq_of_isComponentOf_of_isPathGraph hP hC]
     exact inter_eq_left.2 fun x hx ↦ hx.1
   · rintro rfl
-    exact ⟨P, isComponentOf_self_of_isPathGraph hP, (inter_eq_left.2 fun x hx ↦ hx.1).symm⟩
+    exact ⟨P, isComponentOf_self_of_isPathGraph hP, (inter_eq_left.2 fun x (hx : x ∈ terminals P) ↦ hx.1).symm⟩
 
 end PathLinkage
 

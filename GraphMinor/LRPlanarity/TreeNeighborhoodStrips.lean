@@ -23,15 +23,15 @@ namespace GraphMinor.LRPlanarity
 open Set Metric Topology Surface
 
 /-- Part IV, Section 7b: a rectangular strip in coordinates along angle `μ`. -/
-def orientedStrip (center : ℂ) (μ a b width : ℝ) : Set ℂ :=
+noncomputable def orientedStrip (center : ℂ) (μ a b width : ℝ) : Set ℂ :=
   (fun z => center + eC μ * z) '' (Icc a b ×ℂ Icc (-width) width)
 
 /-- The centerline segment of a strip in Part IV, Section 7b. -/
-def stripCenterline (center : ℂ) (μ a b : ℝ) : Set ℂ :=
+noncomputable def stripCenterline (center : ℂ) (μ a b : ℝ) : Set ℂ :=
   (fun t : ℝ => center + eC μ * (t : ℂ)) '' Icc a b
 
 /-- Part IV, Section 7b: the short tangent interval used for a strip end. -/
-def vertexFacetInterval (μ r width : ℝ) : Set ℂ :=
+noncomputable def vertexFacetInterval (μ r width : ℝ) : Set ℂ :=
   (fun t : ℝ => r • eC μ + t • (Complex.I * eC μ)) '' Icc (-width) width
 
 private theorem normal_projection_rotation (μ : ℝ) (z : ℂ) : gf μ (eC μ * z) = z.re := by

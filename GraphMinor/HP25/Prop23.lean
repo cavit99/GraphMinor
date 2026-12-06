@@ -271,7 +271,8 @@ theorem link_ncard_two {x : V} (hx : x ∈ R) (a : R) (hxa : G.Adj x a)
     (haC : ¬ IsCycleEdge C x a) : ((linkGraph G R x).neighborSet a).ncard = 2 := by
   obtain ⟨hle, -, htwo⟩ := hφ.common_neighbours hC hR hx a.2 hxa
   obtain ⟨z₁, z₂, hne, hz₁, hz₂⟩ := htwo haC
-  rw [linkGraph_neighborSet a hxa, Set.ncard_def, encard_val_preimage _ (fun z hz => hz.1)]
+  rw [linkGraph_neighborSet a hxa, Set.ncard_def,
+    encard_val_preimage {z | z ∈ R ∧ G.Adj x z ∧ G.Adj a z} (fun z hz => hz.1)]
   have h2 : 2 ≤ {z | z ∈ R ∧ G.Adj x z ∧ G.Adj a z}.encard := by
     rw [← encard_pair hne]
     exact encard_le_encard (by rintro z (rfl | rfl) <;> assumption)
@@ -282,7 +283,8 @@ theorem link_ncard_two {x : V} (hx : x ∈ R) (a : R) (hxa : G.Adj x a)
 theorem link_ncard_le {x : V} (hx : x ∈ R) (a : R) :
     ((linkGraph G R x).neighborSet a).encard ≤ 2 := by
   by_cases hxa : G.Adj x a
-  · rw [linkGraph_neighborSet a hxa, encard_val_preimage _ (fun z hz => hz.1)]
+  · rw [linkGraph_neighborSet a hxa,
+      encard_val_preimage {z | z ∈ R ∧ G.Adj x z ∧ G.Adj a z} (fun z hz => hz.1)]
     exact (hφ.common_neighbours hC hR hx a.2 hxa).1
   · have : (linkGraph G R x).neighborSet a = ∅ :=
       eq_empty_iff_forall_notMem.mpr fun b hb => hxa hb.1
@@ -297,7 +299,8 @@ theorem link_frame {x : V} (hx : x ∈ R) (a : R) (hxa : G.Adj x a) (haC : IsCyc
   obtain ⟨hle, z, hz⟩ := hone haC
   rw [linkGraph_neighborSet a hxa]
   refine ⟨?_, ⟨⟨z, hz.1⟩, hz⟩⟩
-  rw [← encard_le_one_iff_subsingleton, encard_val_preimage _ (fun z hz => hz.1)]
+  rw [← encard_le_one_iff_subsingleton,
+    encard_val_preimage {z | z ∈ R ∧ G.Adj x z ∧ G.Adj a z} (fun z hz => hz.1)]
   exact hle
 
 end Rib

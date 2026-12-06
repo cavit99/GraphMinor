@@ -213,7 +213,7 @@ theorem IsMatched.exists_inverse [Nonempty X] (h : IsMatched Γ Γ' f B) :
       exact (image_congr fun z hz => hl (hU hz)).trans (image_id' _)
     have hcapA : ψ '' (f '' (closure e ∩ Γ.V)) = closure e ∩ Γ.V := by
       rw [image_image]
-      exact (image_congr fun z hz => hl (hU hz.1)).trans (image_id' _)
+      exact (image_congr fun z (hz : z ∈ closure e ∩ Γ.V) => hl (hU hz.1)).trans (image_id' _)
     have hy : y ∈ closure (f '' e) ∩ Γ'.V := by rw [hcap]; simp
     refine ⟨hy.2, by rw [hee]; exact he, ?_, ?_⟩
     · rw [hee, ← hcapA, ← h.cap he, hcap, image_pair]

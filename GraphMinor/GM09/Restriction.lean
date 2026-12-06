@@ -177,7 +177,7 @@ theorem exists_isRestriction (Ω : CyclicPerm α) (X : Set α) :
       ∃ m : ℕ, (nextW^[m]) x = z := by
     intro K
     induction K using Nat.strong_induction_on with
-    | h K ih =>
+    | ind K ih =>
       intro x z hx hz hK
       rcases Nat.eq_zero_or_pos K with rfl | hK_pos
       · exact ⟨0, hK⟩

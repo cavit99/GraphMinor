@@ -58,7 +58,7 @@ private theorem segment_graph_avoid {V : Set ℂ} {E : Set (Set ℂ)} (h : IsGra
 
 /-- The straight plane embedding of the segment arrangement graph used in
 Part IV, Section 7a. -/
-@[expose] def segmentArrangementEmbedding {V : Set ℂ} {E : Set (Set ℂ)}
+@[expose] noncomputable def segmentArrangementEmbedding {V : Set ℂ} {E : Set (Set ℂ)}
     (h : IsGraph V E) : HP25.PlaneEmbedding (segmentArrangementGraph V E) univ where
   pt := Subtype.val
   line u v := segment ℝ u.val v.val

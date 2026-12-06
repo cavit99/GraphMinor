@@ -146,7 +146,7 @@ theorem vlist_eq_sort : vlist (ndB x segs) (onpB x segs) (repF x segs) x.n =
     ((fVerts x segs).sort (· ≤ ·)).map Fin.val := by
   apply List.Perm.eq_of_pairwise' (r := (· ≤ ·))
   · exact (pairwise_vlist _).imp le_of_lt
-  · exact List.Pairwise.map _ (fun a b h => h) (Finset.pairwise_sort _ _)
+  · exact List.Pairwise.map Fin.val (fun _ _ h => h) (Finset.pairwise_sort (fVerts x segs) (· ≤ ·))
   · rw [List.perm_ext_iff_of_nodup (nodup_vlist _)
       ((Finset.sort_nodup _ _).map Fin.val_injective)]
     intro z

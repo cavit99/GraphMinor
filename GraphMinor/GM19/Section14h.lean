@@ -178,7 +178,7 @@ theorem disjoint_int {i j : ℕ} (hne : fr.R.reg i ≠ fr.R.reg j) : Disjoint (d
   SectorAt.disjoint_int fr.hW fr.hbdS fr.hin (fr.sec i).toSectorAt (fr.sec j).toSectorAt hne
 
 /-- The vertices of `Γ` in `Σ̂` that are on both spokes of the sector `i`. -/
-def secX (i : ℕ) : Set Shat := (cap.emb '' D.Γ.V) ∩ (walkDrawing D.rad.G (fr.R.spoke fr.sp i)).U ∩ (walkDrawing D.rad.G (fr.R.spoke fr.sp (i + 1))).U
+noncomputable def secX (i : ℕ) : Set Shat := (cap.emb '' D.Γ.V) ∩ (walkDrawing D.rad.G (fr.R.spoke fr.sp i)).U ∩ (walkDrawing D.rad.G (fr.R.spoke fr.sp (i + 1))).U
 
 theorem secX_sub (i : ℕ) : fr.secX i ⊆ cap.emb '' D.Γ.V := fun _ h ↦ h.1.1
 

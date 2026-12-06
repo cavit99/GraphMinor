@@ -73,7 +73,7 @@ theorem isSeriesParallelSimple_of_treeWidthLE_two
       G.verts.ncard = n → G.verts.Finite → TreeWidthLE G 2 → IsSeriesParallelSimple G := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro G hcard hfin hw
       by_cases hemp : G.verts = ∅
       · exact .empty hemp

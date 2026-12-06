@@ -2147,7 +2147,7 @@ theorem theorem_4_7_proof
         (X ∩ A.vertexSet).ncard ≤ separationOrder A B := by
       intro n
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         intro A B hn hAB
         have hsepAB : H'.toHypergraph.IsSeparation A B := hT'.isSeparation hAB
         have hordAB : separationOrder A B < θ' := hT'.order_lt hAB
@@ -2207,7 +2207,7 @@ theorem theorem_4_7_proof
               · exact hWw_E f hf
         -- Claim (1): every vertex of `A` belongs to `V₁` (`A` is connected).
         have hV₁_eq : A.vertexSet = V₁ := by
-          apply Set.Subset.antisymm _ (fun _ h => h.1)
+          apply Set.Subset.antisymm _ (fun _ (h : _ ∈ V₁) => h.1)
           intro u₀ hu₀A
           by_contra hu₀_not
           have hu₀V₂ : u₀ ∈ V₂ := ⟨hu₀A, hu₀_not⟩
@@ -2332,7 +2332,7 @@ theorem theorem_4_7_proof
             have hdisj : Disjoint (V₁ ∩ B.vertexSet) (V₂ ∩ B.vertexSet) :=
               Set.disjoint_left.mpr fun x ⟨hx₁, _⟩ ⟨hx₂, _⟩ => hx₂.2 hx₁
             have hfin₁ : (V₁ ∩ B.vertexSet).Finite :=
-              (hfinA_V.subset fun _ h => h.1).subset inter_subset_left
+              (hfinA_V.sep _).subset inter_subset_left
             have hfin₂ : (V₂ ∩ B.vertexSet).Finite :=
               (hfinA_V.subset sdiff_subset).subset inter_subset_left
             rw [hinter₁, hinter₂, ← Set.ncard_union_eq hdisj hfin₁ hfin₂]
@@ -2358,7 +2358,7 @@ theorem theorem_4_7_proof
             exact ⟨by rintro (hx | hx); exact hx.1; exact hx.1,
               fun hx => by by_cases hx₁ : x ∈ V₁; exact Or.inl hx₁; exact Or.inr ⟨hx, hx₁⟩⟩
           have hV₁_pos : 0 < V₁.ncard :=
-            (Set.ncard_pos (hfinA_V.subset fun _ h => h.1)).mpr ⟨v, hvV₁⟩
+            (Set.ncard_pos (hfinA_V.sep _)).mpr ⟨v, hvV₁⟩
           have hV₂_pos : 0 < V₂.ncard :=
             (Set.ncard_pos (hfinA_V.subset sdiff_subset)).mpr ⟨u₀, hu₀V₂⟩
           have hle₁ := ih V₁.ncard (by omega) A₁ (A₂ ∪ B) rfl hmem₁
@@ -2369,7 +2369,7 @@ theorem theorem_4_7_proof
             have hdisj : Disjoint (X ∩ V₁) (X ∩ V₂) :=
               Set.disjoint_left.mpr fun x ⟨_, hx₁⟩ ⟨_, hx₂⟩ => hx₂.2 hx₁
             have hfin₁ : (X ∩ V₁).Finite :=
-              (hfinA_V.subset fun _ h => h.1).subset inter_subset_right
+              (hfinA_V.sep _).subset inter_subset_right
             have hfin₂ : (X ∩ V₂).Finite :=
               (hfinA_V.subset sdiff_subset).subset inter_subset_right
             rw [← Set.ncard_union_eq hdisj hfin₁ hfin₂]

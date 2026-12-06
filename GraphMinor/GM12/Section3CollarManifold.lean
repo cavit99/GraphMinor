@@ -56,7 +56,7 @@ theorem isManifoldPoint_discComplement_of_collar
     norm_num
   have hmem : ∀ z : M, e z ∈ discComplement Δ ↔ 1 ≤ ‖z.val‖ := fun z =>
     collar_mem_discComplement_iff hS Δ hΔ hdisj i hcE hmiss hl himage p hp (hMsub z.property)
-  exact isManifoldPoint_of_open_coordinate_model isOpen_ball he hmem
+  exact isManifoldPoint_of_open_coordinate_model (Y := {z : ℂ | 1 ≤ ‖z‖}) isOpen_ball he hmem
     (z := ⟨w, hwM⟩) (by change 1 ≤ ‖(w : ℂ)‖; rw [Circle.norm_coe])
     (isManifoldPoint_circleExterior_boundary (Circle.norm_coe w))
 

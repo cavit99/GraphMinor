@@ -34,7 +34,7 @@ theorem exists_simplicial_outside_clique {V : Type u} [Finite V] {G : SimpleGrap
       (∃ v, v∉C) → ∃ v, v∉C ∧ IsSimplicial G v := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro W _ hcard G hG C hC hproper
       by_cases hcomplete : G.IsClique univ
       · obtain ⟨v,hv⟩ := hproper

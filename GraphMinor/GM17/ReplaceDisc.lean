@@ -137,7 +137,7 @@ theorem normalIArcReplaceDisc : NormalIArcReplaceDiscPaintingStatement := by
       exact hx.2 ⟨hx.1, h⟩)
   let J : Set (Set S) := insert c' {c ∈ Γ.C | c ⊆ Δᶜ}
   have hJ : arcComponentsIn ((Γ.U ∪ Δ) \ N') = J := by
-    refine arcComponentsIn_eq_of_finite_cover ((Γ.finite_cells.subset fun c hc => hc.1).insert _) ?_ ?_ ?_ ?_ ?_
+    refine arcComponentsIn_eq_of_finite_cover ((Γ.finite_cells.subset (t := {c ∈ Γ.C | c ⊆ Δᶜ}) fun c hc => hc.1).insert _) ?_ ?_ ?_ ?_ ?_
     · ext x
       constructor
       · rintro ⟨d, (rfl | ⟨hd, hdc⟩), hx⟩
@@ -200,7 +200,7 @@ theorem normalIArcReplaceDisc : NormalIArcReplaceDiscPaintingStatement := by
       finite_N := (Γ.finite_N.subset sdiff_subset).union (by simp)
       finite_cells := by
         rw [hJ]
-        exact (Γ.finite_cells.subset fun c hc => hc.1).insert _
+        exact (Γ.finite_cells.subset (t := {c ∈ Γ.C | c ⊆ Δᶜ}) fun c hc => hc.1).insert _
       cell_disc := by
         rw [hJ]
         rintro d (rfl | ⟨hd, -⟩)

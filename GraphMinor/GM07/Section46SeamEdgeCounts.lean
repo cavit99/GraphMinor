@@ -31,7 +31,7 @@ theorem ncard_centralEdges_le {S : Type*} [TopologicalSpace S]
     (s t : longSeamEdges G J μ w → unitInterval) :
     (centralEdges G J μ w γ s t).ncard ≤ (longSeamEdges G J μ w).ncard := by
   have : Finite (longSeamEdges G J μ w) :=
-    (J.finite_edges.subset fun e he => he.1).to_subtype
+    (J.finite_edges.subset (t := longSeamEdges G J μ w) fun e he => he.1).to_subtype
   exact ncard_range_le_card _
 
 /-- At most two linking edges arise from each long edge in VII (4.6),
@@ -41,7 +41,7 @@ theorem ncard_linkingEdges_le {S : Type*} [TopologicalSpace S]
     (s t : longSeamEdges G J μ w → unitInterval) :
     (linkingEdges G J μ w γ s t).ncard ≤ 2 * (longSeamEdges G J μ w).ncard := by
   have : Finite (longSeamEdges G J μ w) :=
-    (J.finite_edges.subset fun e he => he.1).to_subtype
+    (J.finite_edges.subset (t := longSeamEdges G J μ w) fun e he => he.1).to_subtype
   have hleft := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.1 '' Ioo 0 (s e))
   have hright := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.1 '' Ioo (t e) 1)
   have hu := ncard_union_le (range fun e : longSeamEdges G J μ w => γ e.1 '' Ioo 0 (s e))

@@ -69,7 +69,7 @@ structure VertexStep {Ω Ω' : Type*} (Q : Patchwork Ω α β) (S : Patchwork Ω
   length_le : ∀ e ∈ A, (S.μ e ++ [v]).length ≤ k
 
 /-- The expansion `η` with the new vertex `v` sent to `{v'}`. -/
-def addVertex (ηv : α → Set α) (v v' : α) : α → Set α := by
+noncomputable def addVertex (ηv : α → Set α) (v v' : α) : α → Set α := by
   classical exact fun x ↦ if x = v then {v'} else ηv x
 
 theorem addVertex_self (ηv : α → Set α) (v v' : α) : addVertex ηv v v' v = {v'} := by

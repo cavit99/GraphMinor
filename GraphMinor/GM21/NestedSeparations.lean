@@ -102,7 +102,7 @@ lemma isLinkage_of_deg_le_two_of_reachable_deg_le_one {G M : Hypergraph α β}
     have hxH : x ∈ H.vertexSet := H.vertex_mem_of_inc hincH
     have he_in : e ∈ incidentEdges H x := ⟨heH, hincH⟩
     have hpos : 1 ≤ (incidentEdges H x).ncard :=
-      Nat.succ_le_of_lt ((ncard_pos (H.edgeSet_finite.subset fun _ h => h.1)).mpr ⟨e, he_in⟩)
+      Nat.succ_le_of_lt ((ncard_pos (H.edgeSet_finite.subset (t := incidentEdges H x) fun _ h => h.1)).mpr ⟨e, he_in⟩)
     have hne1 : (incidentEdges H x).ncard ≠ 1 := hno1 x hxH
     have hsub : incidentEdges H x ⊆ incidentEdges M x := incidentEdges_subset_of_le hHM x
     have hle_M : (incidentEdges H x).ncard ≤ (incidentEdges M x).ncard :=
@@ -769,7 +769,7 @@ lemma exists_interval_isIndexedTransferLinkage
         M_ij ∩ (B r₀.castSucc ∩ A r₀.succ) = M r₀ := by
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     intro i j hij hd r₀
     have hi_eq : r₀.castSucc = i := by ext; rfl
     by_cases hstep : i.1 + 1 = j.1
@@ -1532,7 +1532,7 @@ lemma eq_transfer_of_claim_2 {G L A₀ B₀ A₁ B₁ A₂ B₂ M : Hypergraph �
     obtain ⟨e₀, he₀, hinc₀⟩ := hex_e
     have he₀_in : e₀ ∈ incidentEdges N z := ⟨he₀, he₀, hinc₀⟩
     have hN_pos : 1 ≤ (incidentEdges N z).ncard :=
-      Nat.succ_le_of_lt ((ncard_pos (N.edgeSet_finite.subset fun _ h => h.1)).mpr ⟨e₀, he₀_in⟩)
+      Nat.succ_le_of_lt ((ncard_pos (N.edgeSet_finite.subset (t := incidentEdges N z) fun _ h => h.1)).mpr ⟨e₀, he₀_in⟩)
     rw [hN_split z] at hN_pos ⊢
     by_cases hz_AB₂ : z ∈ (A₂ ∩ B₂).vertexSet
     · rw [← hM.range_right] at hz_AB₂
@@ -1781,13 +1781,13 @@ lemma eq_transfer_of_claim_2 {G L A₀ B₀ A₁ B₁ A₂ B₂ M : Hypergraph �
       | nil =>
         have : e ∈ incidentEdges M (u₁ t) := ⟨heM, hinc_w⟩
         have hpos : 1 ≤ (incidentEdges M (u₁ t)).ncard :=
-          Nat.succ_le_of_lt ((ncard_pos (M.edgeSet_finite.subset fun _ h => h.1)).mpr ⟨e, this⟩)
+          Nat.succ_le_of_lt ((ncard_pos (M.edgeSet_finite.subset (t := incidentEdges M (u₁ t)) fun _ h => h.1)).mpr ⟨e, this⟩)
         omega
       | cons hadj _ =>
         obtain ⟨_, e', hinc_u₁, _⟩ := hadj
         have : e' ∈ incidentEdges M (u₁ t) := ⟨M.edge_mem_of_inc hinc_u₁, hinc_u₁⟩
         have hpos : 1 ≤ (incidentEdges M (u₁ t)).ncard :=
-          Nat.succ_le_of_lt ((ncard_pos (M.edgeSet_finite.subset fun _ h => h.1)).mpr ⟨e', this⟩)
+          Nat.succ_le_of_lt ((ncard_pos (M.edgeSet_finite.subset (t := incidentEdges M (u₁ t)) fun _ h => h.1)).mpr ⟨e', this⟩)
         omega
     have hP_ST : ({u₁ t, u₂ t} : Set α) ∈ S_T := ⟨t, hT_univ t, hne_t, rfl⟩
     have hz_in_P : z ∈ ({u₁ t, u₂ t} : Set α) := by
@@ -1993,8 +1993,8 @@ theorem vital_linkages_constant_order_nested_separations {p k : ℕ}
     (2 * p + k + 1) ^ (2 * (2 * p + k))
   let Z : Set α := terminals L ∪ terminals L'
   have hZ_fin : Z.Finite :=
-    (L.vertexSet_finite.subset fun _ h => h.1).union
-      (L'.vertexSet_finite.subset fun _ h => h.1)
+    (L.vertexSet_finite.sep _).union
+      (L'.vertexSet_finite.sep _)
   have hZ_le : Z.ncard ≤ 2 * p := by
     have h1 : Z.ncard ≤ (terminals L).ncard + (terminals L').ncard := ncard_union_le _ _
     have h2 : (terminals L).ncard ≤ p := hL.2.2

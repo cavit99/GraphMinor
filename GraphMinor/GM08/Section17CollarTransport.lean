@@ -137,7 +137,7 @@ theorem maxDisjointPaths_mono_of_isSubdrawing {T : Type} [TopologicalSpace T]
   have h0 : HasDisjointPathsBetween K X Y 0 :=
     ⟨Fin.elim0, Fin.elim0, Fin.elim0, fun i => i.elim0, fun i => i.elim0⟩
   have hmem : HasDisjointPathsBetween K X Y (maxDisjointPaths K X Y) :=
-    Nat.sSup_mem ⟨0, h0⟩ ⟨K.V.ncard, fun _ hk => hasDisjointPathsBetween_le_ncard_V hk⟩
+    Nat.sSup_mem (s := {k | HasDisjointPathsBetween K X Y k}) ⟨0, h0⟩ ⟨K.V.ncard, fun _ hk => hasDisjointPathsBetween_le_ncard_V hk⟩
   exact le_maxDisjointPaths_of_paths (hasDisjointPathsBetween_of_isSubdrawing hsub hmem)
 
 /-- Disjoint paths of `S` give as many disjoint paths in `Q` between the images. -/

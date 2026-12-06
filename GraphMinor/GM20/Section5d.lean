@@ -396,8 +396,8 @@ theorem theorem_5_3_proof {𝓕 : Set (UnlabeledPatchwork α β)} (h𝓕 : WellB
       exact ⟨f C, ⟨C, hC, rfl⟩, heC⟩
   obtain ⟨Q', hQ'heart, hchain⟩ := heart_addRoots hl hfine hQ₀e hfine'
   have hmem := mem_chain (𝓕 := 𝓕) (k := θ ^ 2) ⟨Q₀, hQ₀, IsCompletionOf.refl _⟩ hchain
-    (hXfin.subset fun v hv ↦ hlX.mp hv.2.1)
-    ((Set.ncard_le_ncard (fun v hv ↦ hlX.mp hv.2.1) hXfin).trans (by nlinarith))
+    (by exact hXfin.subset fun v hv ↦ hlX.mp hv.2.1)
+    (by refine (Set.ncard_le_ncard ?_ hXfin).trans (by nlinarith); intro v hv; exact hlX.mp hv.2.1)
   have hordC : ∀ {X : RootedHypergraph α β}, X ∈ ℒ →
       separationOrder X.toHypergraph (complementHypergraph P.G X) < θ := fun hX ↦
     separationOrder_complement_le.trans_lt (hiso.order_lt hX)

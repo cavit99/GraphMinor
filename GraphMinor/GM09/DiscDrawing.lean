@@ -2931,7 +2931,7 @@ theorem exists_disc_shrink_map_with_homotopy {S : Type w} [TopologicalSpace S] [
     exact ⟨u1 ▸ Or.inl hmem, disjoint_left.mp u2 hmem⟩
   · have h1 : ContinuousOn (fun p : ℝ × S => radialShrinkHomotopy F₀ p.1 (h p.2)) (univ ×ˢ D) :=
       (continuous_radialShrinkHomotopy F₀).comp_continuousOn
-        (continuousOn_fst.prodMk (c.hc.comp continuousOn_snd (fun p hp => hp.2)))
+        (continuousOn_fst.prodMk (c.hc.comp continuousOn_snd (fun p (hp : p ∈ univ ×ˢ D) => hp.2)))
     refine c.gc.comp h1 ?_
     intro p hp
     exact radialShrinkHomotopy_mem_closedBall hF₀_sphere p.1 (c.hm hp.2)

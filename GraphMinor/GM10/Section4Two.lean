@@ -38,7 +38,7 @@ theorem branchWidth_le_two_of_not_isIsoMinor_completeGraphGraph_four
     exact this _ G hV hE hno rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G hV hE hno hn
     by_cases hsmall : E(G).ncard ≤ 1
     · rw [branchWidth_eq_zero_of_ncard_edgeSet_le_one hsmall]

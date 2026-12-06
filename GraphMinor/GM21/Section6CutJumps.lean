@@ -110,7 +110,7 @@ theorem edge_unique_of_jump {J : Hypergraph α β} (hJ : J ∈ sigmaJumps Γ Γ_
     · exact Or.inr rfl
   have hdeg : (incidentEdges J (ιV x)).ncard ≤ 1 :=
     (Nat.le_add_right _ _).trans hxt.2
-  exact (ncard_le_one (J.edgeSet_finite.subset fun _ h => h.1)).mp hdeg e ⟨he, hi⟩ e' ⟨he', hi'⟩
+  exact (ncard_le_one (J.edgeSet_finite.subset (t := incidentEdges J (ιV x)) fun _ h => h.1)).mp hdeg e ⟨he, hi⟩ e' ⟨he', hi'⟩
 
 /-- **Different `Σ`-jumps of `Γ` give different `Σ'`-jumps of `Γ'`.** -/
 theorem encard_sigmaJumps_le_cut (hP : IsPresentation G Γ Γ_sub ιV ιE r F_star H μ q)

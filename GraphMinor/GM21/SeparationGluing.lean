@@ -241,7 +241,7 @@ lemma prunedLeft_props {G L A B : Hypergraph α β}
   have hinc_eq : ∀ v : α, incidentEdges (prunedLeft L A B) v = incidentEdges (L ∩ A) v := by
     intro v
     rw [incidentEdges_eq_inter_edgeSet_of_le hle_LA, hedge,
-      inter_eq_self_of_subset_left fun _ h => h.1]
+      inter_eq_self_of_subset_left fun _ (h : _ ∈ incidentEdges (L ∩ A) v) => h.1]
   have hv_inter : (prunedLeft L A B).vertexSet ∩ B.vertexSet =
       A.vertexSet ∩ terminals (L ∩ B) := by
     ext v
@@ -384,7 +384,7 @@ lemma patternSubgraph_incidentEdges_props {B LB : Hypergraph α β} {S : Set (Se
     · rw [hinc_iff z hreach] at hcard1
       rcases hreach with ⟨P, _, u, _, hruz⟩
       have hzV : z ∈ LB.vertexSet := by
-        have : (incidentEdges LB z).Nonempty := (ncard_pos (LB.edgeSet_finite.subset fun _ h => h.1)).mp (by omega)
+        have : (incidentEdges LB z).Nonempty := (ncard_pos (LB.edgeSet_finite.subset (t := incidentEdges LB z) fun _ h => h.1)).mp (by omega)
         obtain ⟨e, he⟩ := this
         exact LB.vertex_mem_of_inc he.2
       have h2 : (incidentEdges LB z).ncard = 2 := (hLB.notMem_terminals_iff hzV).mp hz_not
@@ -1134,7 +1134,7 @@ lemma terminals_deleteVertices_ncard_le {G L : Hypergraph α β} {p : ℕ} {X : 
       have hvx : v ≠ x := fun h => hv.1.2 (h ▸ hxX)
       exact mem_biUnion hxX (mem_biUnion ⟨heL.1, hinc_x⟩ ⟨heL.2, hvx⟩)
   have hfin_rhs : (terminals L ∪ (⋃ x ∈ X, N x)).Finite :=
-    (L.vertexSet_finite.subset fun _ h => h.1).union (hX_fin.biUnion fun x _ => hN_fin x)
+    (L.vertexSet_finite.sep _).union (hX_fin.biUnion fun x _ => hN_fin x)
   calc
     (terminals (L.deleteVertices X)).ncard
       ≤ (terminals L ∪ (⋃ x ∈ X, N x)).ncard := ncard_le_ncard hsub_term hfin_rhs

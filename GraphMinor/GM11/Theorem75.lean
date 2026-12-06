@@ -295,8 +295,8 @@ theorem exists_region_between (hS : IsClosedSurface S) {N : Drawing S} {X₁ X�
   let P₂ : Set (Set S) := {q ∈ P | ¬ (closure q ∩ X₁).Nonempty}
   let B₁ : Set S := X₁ ∪ ⋃ q ∈ P₁, closure q
   let B₂ : Set S := X₂ ∪ ⋃ q ∈ P₂, closure q
-  have hB₁ : IsClosed B₁ := h₁.union ((hPf.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
-  have hB₂ : IsClosed B₂ := h₂.union ((hPf.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure)
+  have hB₁ : IsClosed B₁ := h₁.union ((hPf.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
+  have hB₂ : IsClosed B₂ := h₂.union ((hPf.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
   have hcov : (univ : Set S) ⊆ B₁ ∪ B₂ := by
     intro x _
     by_cases hx : x ∈ X₁ ∪ X₂
@@ -501,7 +501,7 @@ theorem isPathConnected_of_locallyArc [T2Space S] {X : Set S} (hl : IsLocallyArc
       exact hz'.2 ⟨hz'.1, (hzJ.2.trans (hBj z hzJ.1 y ⟨hy, hyz⟩)).trans
         (hBj z' hz'.1 y ⟨hy, hyz'⟩).symm⟩
     rcases isPreconnected_iff_subset_of_disjoint.mp hp _ _
-      (isOpen_biUnion fun z hz => hBo z hz.1) (isOpen_biUnion fun z hz => hBo z hz.1) hcov hdis with h | h
+      (isOpen_biUnion fun z (hz : z ∈ J) => hBo z hz.1) (isOpen_biUnion fun z (hz : z ∈ X \ J) => hBo z hz.1) hcov hdis with h | h
     · intro y hy
       obtain ⟨z, hzJ, hyz⟩ := mem_iUnion₂.mp (h hy)
       exact ⟨hy, hzJ.2.trans (hBj z hzJ.1 y ⟨hy, hyz⟩)⟩

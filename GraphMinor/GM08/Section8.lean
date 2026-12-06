@@ -604,7 +604,7 @@ theorem exists_forest_subdrawing_of_crossFree_sphere
         · exact Or.inr ⟨hδ, h2, h⟩
     have hfinΔ : Δ_div.Finite := hDiv.1
     have h1 := Set.ncard_le_ncard hcover
-      ((hfinΔ.subset fun _ h => h.1).union (hfinΔ.subset fun _ h => h.1))
+      ((hfinΔ.sep _).union (hfinΔ.sep _))
     have h2 := Set.ncard_union_le D₁ D₂
     have hfinA := finite_inl_mem A
     have hT_fin : T.Finite := hfinA.subset hTA

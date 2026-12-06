@@ -140,8 +140,8 @@ def fixedZ (Γ : Painting S) (Δ : Set S → Set S) : Set S :=
 
 theorem isClosed_fixedZ (hΔ : IsCore Γ Δ) : IsClosed (fixedZ Γ Δ) := by
   refine (Γ.finite_V.isClosed.union ?_).union ?_
-  · exact (Γ.finite_edges.subset fun _ h ↦ h.1).isClosed_biUnion fun _ _ ↦ isClosed_closure
-  · exact (Γ.finite_edges.subset fun _ h ↦ h.1).isClosed_biUnion fun c hc ↦
+  · exact (Γ.finite_edges.sep _).isClosed_biUnion fun _ _ ↦ isClosed_closure
+  · exact (Γ.finite_edges.sep _).isClosed_biUnion fun c hc ↦
       (hΔ c hc.1 hc.2).1.isClosed
 
 theorem fixedZ_subset : fixedZ Γ Δ ⊆ thinU Γ Δ := by
@@ -188,7 +188,7 @@ theorem exists_push (hS : IsSurface S) (hl : IsLensed Γ Δ L R) {F : Set S} (hF
     (hFU : F ∩ thinU Γ Δ ⊆ Γ.V) :
     ∃ h : S ≃ₜ S, (∀ n ∈ Γ.V, h n = n) ∧ (h '' F) ∩ Γ.U ⊆ Γ.V := by
   let Z3 : Type := {c : Set S // c ∈ Γ.E ∧ (tilde c).ncard = 3}
-  haveI : Finite Z3 := (Γ.finite_edges.subset fun _ h ↦ h.1).to_subtype
+  haveI : Finite Z3 := (Γ.finite_edges.sep _).to_subtype
   let ι : Type := Z3 × Fin 3
   obtain ⟨h, hfix, hZ', hD'⟩ := push_off_side (ι := ι) hS (N := Γ.V) (Z := fixedZ Γ Δ)
     (D := fun i ↦ R i.1.1 i.2) (L := fun i ↦ L i.1.1 i.2) Γ.finite_V (isClosed_fixedZ hl.isCore)

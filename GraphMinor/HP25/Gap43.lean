@@ -356,7 +356,7 @@ theorem gap [Finite V] (hc : Case2 G S x y z ℓ L P) :
       (x :: (M ++ z :: L))[s]? = some d := by
     rw [eD]
     exact ⟨i₀, r₀, j₀, s₀, hir, hrj, hjs, hi, hr, hj, hs⟩
-  refine φ.plane_gap hF hU hD (fun v hv => hDZ v (eD ▸ hv)) hA hγ hc.mem (fun v hv => hv.2)
+  refine φ.plane_gap hF hU hD (fun v hv => hDZ v (eD ▸ hv)) hA hγ hc.mem (fun v (hv : v ∈ 𝒦) => hv.2)
     h𝒦P hℓ𝒦 h𝒦 Q' R' hQ' hR' hdisj' hidx ?_ (hedge Q Q' hQ hQs hi hj (by omega)) ?_
     (hedge R R' hR hRs hr hs (by omega))
   · intro t ht

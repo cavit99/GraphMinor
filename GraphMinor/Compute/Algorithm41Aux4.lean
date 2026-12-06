@@ -151,7 +151,7 @@ theorem evalArena_set_gt (N : ℕ) (L_kd L_v1 L_v2 : List ℕ) (k kd v1 v2 : ℕ
         evalArena N L_kd L_v1 L_v2 p := by
   intro p
   induction p using Nat.strong_induction_on with
-  | h p ih =>
+  | ind p ih =>
     intro hpk
     cases p with
     | zero => simp [evalArena_zero]

@@ -101,7 +101,7 @@ theorem IsCuffCore.exists_collar [T2Space T] (h : IsCuffCore G C j D r v Y E₀ 
   let Z : F → Set (ℝ × ℝ) := fun c => {p | p ∈ cuffBox ∧ 1 ≤ p.2 ∧ φ c p ∈ Go.U}
   have hZcl : ∀ c, IsClosed (Z c) := fun c => by
     have h1 : IsClosed {p : ℝ × ℝ | p ∈ cuffBox ∧ 1 ≤ p.2} := isCompact_cuffBox.isClosed.inter (isClosed_le continuous_const continuous_snd)
-    have h2 := ((hbs.cont c).mono fun p hp => hp.1).preimage_isClosed_of_isClosed h1 Go.isClosed_U
+    have h2 := ((hbs.cont c).mono (sep_subset _ _)).preimage_isClosed_of_isClosed h1 Go.isClosed_U
     convert h2 using 1
     ext p
     exact ⟨fun hp => ⟨⟨hp.1, hp.2.1⟩, hp.2.2⟩, fun hp => ⟨hp.1.1, hp.1.2, hp.2⟩⟩

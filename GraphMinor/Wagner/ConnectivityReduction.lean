@@ -107,8 +107,8 @@ private theorem preconnected_induce_walk_support {γ : Type*} {K : SimpleGraph �
     {a b : γ} (w : K.Walk a b) :
     (K.induce {z : γ | z ∈ w.support}).Preconnected := by
   intro ⟨u, hu⟩ ⟨v, hv⟩
-  have r1 := reachable_induce_of_walk_support w (fun _ h => h) hu
-  have r2 := reachable_induce_of_walk_support w (fun _ h => h) hv
+  have r1 := reachable_induce_of_walk_support (X := {z : γ | z ∈ w.support}) w (fun _ h => h) hu
+  have r2 := reachable_induce_of_walk_support (X := {z : γ | z ∈ w.support}) w (fun _ h => h) hv
   exact r1.symm.trans r2
 
 private theorem mem_support_reverse_iff {γ : Type*} {K : SimpleGraph γ} {a b u : γ}

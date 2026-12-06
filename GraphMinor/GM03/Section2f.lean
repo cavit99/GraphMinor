@@ -232,7 +232,7 @@ theorem lemma_2_2_claim_2 [ConnectedSpace S] [T2Space S]
   have hbot_X : ∀ z : Circle, h (z, 0) ∈ N₁.U := by
     intro z
     apply hBU_sub_X
-    change (perimDraw N R_N).U _
+    change h (z, 0) ∈ (perimDraw N R_N).U
     rw [hBU_fr, ← hc.range_bottom]
     exact mem_range_self z
   have hoff_X : ∀ p : Circle × I, 0 < p.2 → h p ∉ N₁.U :=

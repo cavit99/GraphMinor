@@ -36,7 +36,7 @@ theorem segment_graph_add_point {V : Set ℂ} {E : Set (Set ℂ)} (h : IsGraph V
   classical
   by_cases hV : x ∈ V
   · refine ⟨E, by rwa [insert_eq_of_mem hV], ?_, hstraight⟩
-    rw [insert_eq_of_mem hV, insert_eq_of_mem (.inl hV)]
+    rw [insert_eq_of_mem hV, insert_eq_of_mem (show x ∈ gr V E from Or.inl hV)]
   by_cases hE : ∃ e ∈ E, x ∈ e
   · obtain ⟨e, he, hx⟩ := hE
     obtain ⟨u, v, huv, hl, hi⟩ := h.edge e he

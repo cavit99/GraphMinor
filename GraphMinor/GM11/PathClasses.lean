@@ -146,15 +146,15 @@ theorem exists_small_rel [CompactSpace T] [T2Space T] {ι : Type*} (U : ι → S
   let _ : UniformSpace T := uniformSpaceOfCompactR1
   obtain ⟨V, hV, hball⟩ := lebesgue_number_lemma (isCompact_univ (X := T)) hU hc
   obtain ⟨W, hW, hsym, hcomp⟩ := comp_symm_mem_uniformity_sets hV
-  refine ⟨fun x y => (x, y) ∈ V, fun x => ?_, fun x => ?_⟩
+  refine ⟨fun x y => (y, x) ∈ V, fun x => ?_, fun x => ?_⟩
   · obtain ⟨i, hi⟩ := hball x (mem_univ x)
     exact ⟨i, fun y hy => hi hy⟩
-  · have hn : UniformSpace.ball x W ∈ 𝓝 x := UniformSpace.ball_mem_nhds x hW
-    refine ⟨interior (UniformSpace.ball x W), isOpen_interior, mem_interior_iff_mem_nhds.mpr hn, ?_⟩
+  · have hn : SetRel.ball W x ∈ 𝓝 x := SetRel.ball_mem_nhds x hW
+    refine ⟨interior (SetRel.ball W x), isOpen_interior, mem_interior_iff_mem_nhds.mpr hn, ?_⟩
     intro a ha b hb
-    have h₁ : a ∈ UniformSpace.ball x W := interior_subset ha
-    have h₂ : b ∈ UniformSpace.ball x W := interior_subset hb
-    exact hcomp (SetRel.prodMk_mem_comp (SetRel.symm W h₁) h₂)
+    have h₁ : a ∈ SetRel.ball W x := interior_subset ha
+    have h₂ : b ∈ SetRel.ball W x := interior_subset hb
+    exact hcomp (SetRel.prodMk_mem_comp h₂ (SetRel.symm W h₁))
 
 theorem cl_cancel {a b c d : T} (u : Cl a b) (v : Cl c d) {f g : Cl b c}
     (h : u.trans (f.trans v) = u.trans (g.trans v)) : f = g := by

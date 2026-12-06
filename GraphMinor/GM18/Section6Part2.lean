@@ -50,7 +50,7 @@ theorem exists_fresh_isPlaceHeart [Infinite β] (P : PartialPatchwork Ω α β)
       IsPlaceHeart P ℒ newEdge Q ∧ ∀ ⦃A⦄, A ∈ ℒ → newEdge A ∉ P.G.edgeSet := by
   classical
   have hcompl_inf : ((P.G.edgeSet)ᶜ : Set β).Infinite :=
-    (Set.infinite_univ.sdiff P.G.edgeSet_finite).mono fun x hx ↦ hx.2
+    (Set.infinite_univ.sdiff P.G.edgeSet_finite).mono fun x (hx : x ∈ Set.univ \ P.G.edgeSet) ↦ hx.2
   let _ : Infinite ((P.G.edgeSet)ᶜ : Set β) := hcompl_inf.to_subtype
   let _ : Fintype ℒ := hℒ.finite.fintype
   let eℒ : ℒ ≃ Fin (Fintype.card ℒ) := Fintype.equivFin ℒ

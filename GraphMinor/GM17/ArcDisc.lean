@@ -345,7 +345,7 @@ theorem exists_border_cell [T2Space S] {Γ : Painting S} {I Δ : Set S} {n₁ n�
     obtain ⟨c, hc, hzc⟩ := exists_mem_arcComponentsIn hzU
     exact ⟨c, ⟨hc, z, hzc, hz.1.1⟩, hzc⟩
   have h6 := closure_mono hcov h5
-  rw [(Γ.finite_cells.subset fun c hc => hc.1).closure_sUnion] at h6
+  rw [(Γ.finite_cells.subset (t := {c ∈ Γ.C | (c ∩ I).Nonempty}) fun c hc => hc.1).closure_sUnion] at h6
   obtain ⟨c, ⟨hc, z, hzc, hzI⟩, hnc⟩ := mem_iUnion₂.mp h6
   exact ⟨c, hc, (hside c hc).resolve_right fun h => h hzc (hIΔ hzI), ⟨z, hzc, hIb hzI⟩, ⟨hnc, fun hnc' => (arcComponentsIn_subset hc hnc').2 hn₁N⟩,
     ⟨z, hzc, hzI⟩⟩

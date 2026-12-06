@@ -23,7 +23,7 @@ open Set Metric Surface
 /-- The three straight pieces of an edge in the coordinate port
 construction for XII (4.5), page 253: an outer piece, the inner
 chord, and the other outer piece. -/
-@[expose] def portEdgeArc {m n : ℕ} (v : Fin m → ℂ)
+@[expose] noncomputable def portEdgeArc {m n : ℕ} (v : Fin m → ℂ)
     (κ : Fin n × Bool → Fin m) (a : Fin n × Bool → ℂ) (i : Fin n) : Set ℂ :=
   (segment ℝ (a (i, false)) (v (κ (i, false))) ∪
     segment ℝ (a (i, false)) (a (i, true))) ∪

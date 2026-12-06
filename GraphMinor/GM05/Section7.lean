@@ -554,7 +554,7 @@ private lemma theorem_7_3_ind
         IsTreeDecomposition G T χ ∧ WidthLE χ (θ₉ θ) ∧ X ⊆ χ t₀ := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G hG_fin hG hG_card X hX_sub hX_le
     have hθ₉_eq : θ₉ θ = θ₇ θ * θ₈ θ + θ₇ θ + 1 := by
       unfold θ₉

@@ -45,36 +45,36 @@ universe u v w
 variable {α : Type u} {β : Type v} {S : Type w} [TopologicalSpace S]
 
 /-- The part of `F_j*` with angles between `x` and `y`. -/
-def piece {r : ℕ} (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (j : Fin r) (x y : ℝ) : Set S :=
+noncomputable def piece {r : ℕ} (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (j : Fin r) (x y : ℝ) : Set S :=
   GM19.cuffPoint f '' Icc (max (a j) x) (min (b j) y)
 
 /-- The vertices of `B(c)`: the vertices of the jumps inside `c` and of `μ` of the parts of the
 supports between the angles `c.x` and `c.y`. -/
-def cutW {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
+noncomputable def cutW {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
     (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (T : Set (Hypergraph α β))
     (lo hi : Hypergraph α β → ℝ) (c : Cut) : Set α :=
   (⋃ J ∈ insideSet lo hi T c, J.vertexSet) ∪
     ⋃ j, (supportGraph G Γ μ (piece f a b j c.x c.y)).vertexSet
 
 /-- The edges of `B(c)`. -/
-def cutF {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
+noncomputable def cutF {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
     (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (T : Set (Hypergraph α β))
     (lo hi : Hypergraph α β → ℝ) (c : Cut) : Set β :=
   (⋃ J ∈ insideSet lo hi T c, J.edgeSet) ∪
     ⋃ j, (supportGraph G Γ μ (piece f a b j c.x c.y)).edgeSet
 
 /-- `X(c) = V(μ(u₁) ∪ μ(u₂))`, where `u₁, u₂` are the points of angles `c.x, c.y`. -/
-def cutX (μ : BoundaryUnit S → Hypergraph α β) (f : Circle ≃ₜ bd S) (c : Cut) : Set α :=
+noncomputable def cutX (μ : BoundaryUnit S → Hypergraph α β) (f : Circle ≃ₜ bd S) (c : Cut) : Set α :=
   (μ (.vertex (GM19.cuffPoint f c.x))).vertexSet ∪ (μ (.vertex (GM19.cuffPoint f c.y))).vertexSet
 
 /-- `B(c)`, the side of the separation inside the cut. -/
-def cutB {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
+noncomputable def cutB {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
     (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (T : Set (Hypergraph α β))
     (lo hi : Hypergraph α β → ℝ) (c : Cut) : Hypergraph α β :=
   subOn G (cutW G Γ μ f a b T lo hi c) (cutF G Γ μ f a b T lo hi c)
 
 /-- `A(c)`, the side of the separation outside the cut. -/
-def cutA {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
+noncomputable def cutA {r : ℕ} (G : Hypergraph α β) (Γ : Drawing S) (μ : BoundaryUnit S → Hypergraph α β)
     (f : Circle ≃ₜ bd S) (a b : Fin r → ℝ) (T : Set (Hypergraph α β))
     (lo hi : Hypergraph α β → ℝ) (c : Cut) : Hypergraph α β :=
   subOn G (G.vertexSet \ (cutW G Γ μ f a b T lo hi c \ cutX μ f c))

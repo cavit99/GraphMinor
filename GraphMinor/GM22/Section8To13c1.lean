@@ -1504,7 +1504,7 @@ lemma isElemWallDeg2_of_mem_diff_of_disjoint_row_strip {h : ℕ} (hh : 2 ≤ h) 
     · have hy_ne_0 : y ≠ 0 := by
         intro hy0
         subst hy0
-        exact hodd (by rw [Nat.odd_iff]; have := hy0_odd rfl; rw [Nat.even_iff] at this; omega)
+        exact hodd (by rw [Nat.odd_iff]; have := hy0_odd rfl; rw [Nat.odd_iff] at this; omega)
       omega
   by_cases hy_int : 0 < y ∧ y < h
   · -- Case 1: 0 < y < h
@@ -1622,13 +1622,13 @@ lemma isElemWallDeg2_of_mem_diff_of_disjoint_row_strip {h : ℕ} (hh : 2 ≤ h) 
       rcases hy_bd with rfl | hy_eq_h
       · have hodd : x % 2 = 1 := by
           have := hy0_odd rfl
-          rw [Nat.even_iff] at this
+          rw [Nat.odd_iff] at this
           omega
         have hx1 : x ≠ 1 := fun h1 => hp10 (Prod.ext h1 rfl)
         omega
       · have hev : x % 2 = 0 := by
           have := hyh_even hy_eq_h
-          rw [Nat.odd_iff] at this
+          rw [Nat.even_iff] at this
           omega
         have hx2h : x ≠ 2 * h := fun h2h => hp2hh (Prod.ext h2h hy_eq_h)
         omega

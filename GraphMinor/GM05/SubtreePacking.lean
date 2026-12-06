@@ -57,7 +57,7 @@ theorem subtrees_pack_or_hit [Fintype ι] {T : SimpleGraph ι} (hT : T.IsTree)
         ∃ X : Set κ, X.ncard < k ∧ ∀ i, (X ∩ A i).Nonempty := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro κ _ hcard T hT I A hN hconv k
       cases k with
       | zero => exact Or.inl ⟨Fin.elim0, fun i ↦ Fin.elim0 i⟩

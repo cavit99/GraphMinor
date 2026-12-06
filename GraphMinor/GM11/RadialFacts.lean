@@ -362,7 +362,7 @@ theorem regionFacts_of_radial (hE : Γ.E.Nonempty) :
     have hsub : s ⊆ e ∪ ⋃ p ∈ {p ∈ (radialUnion hrad).R | p ⊆ s ∧ e ⊆ closure p}, p :=
       region_eq_faceUnion hrad hS hmax hE hs he hes
     have hcl := closure_mono hsub hvs
-    rw [closure_union, ((hfin.subset fun _ h => h.1).closure_biUnion _)] at hcl
+    rw [closure_union, ((hfin.sep fun p => p ⊆ s ∧ e ⊆ closure p).closure_biUnion _)] at hcl
     rcases hcl with h | h
     · exact h
     · obtain ⟨p, hp, hvp⟩ := mem_iUnion₂.mp h

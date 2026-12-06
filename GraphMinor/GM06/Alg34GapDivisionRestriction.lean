@@ -25,7 +25,7 @@ variable {S : Type u} [TopologicalSpace S] [T1Space S]
 /-- Restricting division blocks and discarding empty restrictions gives a division. -/
 theorem inducedDivision_isDivision (h : GM06DrawingRep x G Δ) (vs : List (Fin x.n))
     (hD : IsDivision Δ) : IsDivision (h.inducedDivision vs) := by
-  refine ⟨(hD.1.subset (fun _ hh => hh.1)).image _, ?_, ?_⟩
+  refine ⟨(hD.1.subset (by intro _ hh; exact hh.1)).image _, ?_, ?_⟩
   · rintro B ⟨A, ⟨_, hA⟩, rfl⟩
     exact hA
   · rintro B ⟨A, ⟨hA, _⟩, rfl⟩ C ⟨D, ⟨hD', _⟩, rfl⟩ hne

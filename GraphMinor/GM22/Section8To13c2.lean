@@ -205,7 +205,7 @@ theorem corner_mem_perimeter {α : Type u} {β : Type v} (W : Wall α β) (k : F
   exact branchVertex_mem_perimeter_of_mem_perimeterVerts W hp
 
 /-- The set `PiSet` of the four drawn corners in the sphere drawing `Γ`. -/
-def wallPiSet {α : Type u} {β : Type v} (W : Wall α β)
+noncomputable def wallPiSet {α : Type u} {β : Type v} (W : Wall α β)
     (φ : EuclideanPlane ≃ₜ EuclideanPlane) (pos : α → ℝ × ℝ) :
     Set (OnePoint EuclideanPlane) :=
   Set.range (fun k : Fin 4 => fig1Sph φ (pos (W.corner k)))

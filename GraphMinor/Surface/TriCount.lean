@@ -178,7 +178,7 @@ theorem M_mul_N : T.M * T.N = 0 := by
     exact zmod_add_self _
   calc _ = ∑ e, (if T.I e Φ then (if v ∈ T.ends e then (1 : K) else 0) else 0) := by
         refine Finset.sum_congr rfl fun e _ => ?_
-        by_cases h3 : T.I e Φ <;> by_cases h4 : v ∈ T.ends e <;> simp [h3, h4]
+        by_cases h3 : T.I e Φ <;> by_cases h4 : v ∈ T.ends e <;> simp [M, N, h3, h4]
     _ = 0 := h2
 
 /-- The boundary of a set of faces: the edges with exactly one face in the set. -/

@@ -391,9 +391,9 @@ theorem bad_collar_edge_subsingleton [ConnectedSpace S] [T2Space S] (hS : IsClos
     intro z hz
     have hcl_pre : IsClosed (h ⁻¹' closure f) := isClosed_closure.preimage h.continuous
     have hz_clf : h (z, 0) ∈ closure f :=
-      hcl_pre.closure_subset_iff.mpr (fun p hp => subset_closure hp.2) hz
+      hcl_pre.closure_subset_iff.mpr (fun p (hp : p ∈ {p : Circle × I | 0 < p.2 ∧ h p ∈ f}) => subset_closure hp.2) hz
     have hz_BU : h (z, 0) ∈ B.U := by
-      change (perimDraw N R_N).U _
+      change h (z, 0) ∈ (perimDraw N R_N).U
       rw [hBU_fr, ← hc.range_bottom]
       exact mem_range_self z
     refine ⟨hz_clf, ?_⟩
@@ -585,7 +585,7 @@ theorem bad_collar_vertex_subsingleton [ConnectedSpace S] [T2Space S] (hS : IsCl
         hBs.U_subset.trans (hShell.innerDraw_U_subset_interior hd')
       have hz_Uint : h (z, 0) ∈ U_int := by
         apply hBU_sub
-        change (perimDraw N R_N).U _
+        change h (z, 0) ∈ (perimDraw N R_N).U
         rw [hBU_fr, ← hc.range_bottom]
         exact mem_range_self z
       have hCi_disj : ∀ i : Fin d', Disjoint (C i).V U_int := by

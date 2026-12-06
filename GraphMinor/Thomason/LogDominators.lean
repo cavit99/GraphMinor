@@ -36,7 +36,7 @@ theorem exists_small_dominating_set
     hmain X.card X rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro X hk
     by_cases hX : X = ∅
     · subst X

@@ -141,10 +141,10 @@ theorem zx_arc (W : ↥s.𝒲) (i : ℕ) : s.zx W i ∈ s.arc W i := (s.arc_reg 
 theorem e_zx (W : ↥s.𝒲) (i : ℕ) : s.e (s.zx W i) = (s.fr W).R.reg i := (s.arc_reg W i).choose_spec.2
 
 /-- The vertices of the frame. -/
-def markN : Set ↥Tᶜ := ⋃ W, ⋃ i ∈ s.sing W, {s.vx W i, s.vx W (i + 1)}
+noncomputable def markN : Set ↥Tᶜ := ⋃ W, ⋃ i ∈ s.sing W, {s.vx W i, s.vx W (i + 1)}
 
 /-- The singular vertices of `R*`. -/
-def markZ : Set ↥Tᶜ := ⋃ W, ⋃ i ∈ s.sing W, {s.zx W i}
+noncomputable def markZ : Set ↥Tᶜ := ⋃ W, ⋃ i ∈ s.sing W, {s.zx W i}
 
 include s
 

@@ -1068,7 +1068,7 @@ theorem exists_leaf_in_treeComponent [Fintype ι] {T : SimpleGraph ι}
     this (treeComponent T u s(u, w)).ncard u w hadj rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro u w hadj hcard
     by_cases hleaf : IsLeaf T u
     · exact ⟨u, hleaf, Reachable.rfl⟩
@@ -1153,7 +1153,7 @@ theorem theorem_3_3_proof [Fintype ι] {E : Set β} {κ : Set β → ℤ} {𝒜 
     exact this (treeComponent T u f).ncard u f huf rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro u f huf hcard
     obtain ⟨w, hadj, rfl⟩ := isTreeIncidence_iff_exists_adj.1 huf
     by_cases hleaf : IsLeaf T u

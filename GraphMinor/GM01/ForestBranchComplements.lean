@@ -76,7 +76,7 @@ theorem forestTreeBranchComplement_connected (lam : ℕ) (i : Fin 3) :
       Relation.ReflTransGen ((forestTreeGraph lam).induce (forestTreeBranchComplement lam i)).Adj v none := by
     intro v hv
     induction hd : forestTreeDepth v using Nat.strong_induction_on generalizing v with
-    | h n ih =>
+    | ind n ih =>
       by_cases he : v = none
       · subst v
         exact .refl

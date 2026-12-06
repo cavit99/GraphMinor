@@ -39,7 +39,7 @@ theorem exists_clockwise_reduced_separation_with_linkage_eq
   classical
   generalize hn : G₂.E.ncard = n
   induction n using Nat.strong_induction_on generalizing G G₂ with
-  | h n ih =>
+  | ind n ih =>
     by_cases hclock : ∃ e ∈ G₂.E, IsClockwiseInitialEdge L i e
     · obtain ⟨e, he, hside⟩ := hclock
       obtain ⟨H, M, hH, hRed, hV, hE, _⟩ := exists_reduction1_deleting_clockwise_edge L hG

@@ -115,7 +115,7 @@ theorem pathWidthLE_of_not_rootedPathComb_of_fork_width {α β : Type*} [Finite 
       HasPathWidthLE G.graph (pathWidthBound lam γ δ) := by
   intro δ
   induction δ using Nat.strong_induction_on with
-  | h δ ih =>
+  | ind δ ih =>
     intro hδ G hV hConn hGrid hNo
     by_cases hFour : HasRootedMinor (rootedForkGraph γ 4 hγ (by decide)) G
     · have hne : δ ≠ 2 := by

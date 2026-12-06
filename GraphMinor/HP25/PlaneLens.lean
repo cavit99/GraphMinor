@@ -169,10 +169,10 @@ theorem exists_plane_edge_lens_sides {L : Set ℂ} {u v : ℂ} (hL : IsLineWithE
     exact ((continuous_infDist_pt Z₁).comp continuous_ofReal).div_const 2
   have hw1 : w 1 = 0 := by
     show infDist (((1 : ℝ) : ℂ)) Z₁ / 2 = 0
-    rw [Complex.ofReal_one, infDist_zero_of_mem (.inr (.inl rfl)), zero_div]
+    rw [Complex.ofReal_one, infDist_zero_of_mem (mem_union_right _ (Or.inl rfl)), zero_div]
   have hwm : w (-1) = 0 := by
     show infDist (((-1 : ℝ) : ℂ)) Z₁ / 2 = 0
-    rw [Complex.ofReal_neg, Complex.ofReal_one, infDist_zero_of_mem (.inr (.inr rfl)), zero_div]
+    rw [Complex.ofReal_neg, Complex.ofReal_one, infDist_zero_of_mem (mem_union_right _ (Or.inr rfl)), zero_div]
   have hlc := continuousOn_lensMap hwc hw1 hwm
   have hli := injOn_lensMap hZ₁ hZne hsZ
   have hl1 : lensMap w 1 = 1 := by simpa using lensMap_real (w := w) 1
@@ -267,6 +267,8 @@ theorem exists_plane_edge_lens_sides {L : Set ℂ} {u v : ℂ} (hL : IsLineWithE
           _ ≤ 2 := by rw [hin]; linarith
       nlinarith
   have hconv : ∀ c : ℝ, Convex ℝ {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ 0 < c * z.im} := fun c => by
+    rw [show {z : ℂ | z ∈ closedBall (0 : ℂ) 1 ∧ 0 < c * z.im} =
+        closedBall (0 : ℂ) 1 ∩ {z : ℂ | 0 < c * z.im} by ext; simp]
     refine (convex_closedBall _ _).inter ?_
     intro x hx y hy p q hp hq hpq
     have e : c * (p • x + q • y).im = p * (c * x.im) + q * (c * y.im) := by

@@ -176,7 +176,7 @@ theorem exists_edges_cut_sum (hS : IsSurface S) (cc : ∀ e, Continuous (c e)) (
   obtain ⟨V, E', hNV, hg, hVE, hU, hsub⟩ := GM19.exists_graph_of_lines hS hNfin (Set.finite_range _) hline hdisj hbd' hNs
   obtain ⟨V₂, E₂, 𝓕, hd, hV₂, hgr⟩ := GM19.exists_dissection_graph hS hg hVE (by rw [hU]; exact subset_union_left)
   set R := {L : Set S // L ∈ E' ∧ L ∉ 𝓔} with hR
-  haveI : Finite R := (hg.fine.subset fun L hL => hL.1).to_subtype
+  haveI : Finite R := (hg.fine.sep _).to_subtype
   have hrep : ∀ r : R, ∃ a : 𝕀 → S, IsArcMap a ∧ range a = r.1 ∧ r.1 ∩ V = {a 0, a 1} := fun r => by
     obtain ⟨u, v, -, hl, hcap⟩ := hg.edge r.1 r.2.1
     obtain ⟨a, ha, h2, rfl, rfl⟩ := hl.exists_arc

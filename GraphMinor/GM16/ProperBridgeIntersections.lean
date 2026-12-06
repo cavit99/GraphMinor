@@ -45,7 +45,7 @@ theorem isBridge_of_component {α : Type u} {β : Type v}
     simp [B]
   have hEB_eq : E(B) = E_B := by
     ext e
-    simp only [B, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+    simp only [B, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
     refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
     rcases he with heC | ⟨heG, u, huC, v, hvH, hlink⟩
     · obtain ⟨x, y, hxy⟩ := C.exists_isLink_of_mem_edgeSet heC
@@ -78,7 +78,7 @@ theorem exists_bridge_of_mem_edgeSet {α : Type u} {β : Type v}
       have hVB : V(B) = {u, v} := by simp [B]
       have hEB : E(B) = {e} := by
         ext e'
-        simp only [B, edgeSet_restrict, mem_inter_iff, edgeSet_induce, mem_singleton_iff]
+        simp only [B, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce, mem_singleton_iff]
         refine ⟨fun h => h.2, ?_⟩
         rintro rfl
         exact ⟨⟨u, v, hlink, Or.inl rfl, Or.inr rfl⟩, rfl⟩

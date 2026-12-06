@@ -111,7 +111,7 @@ theorem walkIn_puncturedTrunk {ι : Type*} [DecidableEq ι]
       WalkIn rectGridGraph S (c_left, y_tr) (c_left + d, y_tr) := by
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     intro hd_hi hunp
     have hcur_mem : (c_left + d, y_tr) ∈ S :=
       hsub (mem_puncturedTrunkRow hle ⟨by omega, hd_hi⟩ hunp)

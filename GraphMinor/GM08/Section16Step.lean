@@ -855,7 +855,7 @@ theorem Tube.exists_hoop_step_inward_refined {S : Type w} [TopologicalSpace S] (
       have hvBdB₁ : v ∈ discBd B₁ := by
         rw [← IsClosedDisc.frontier_eq_discBd hZ_cs hB₁, frontier_eq_closure_inter_closure,
           hB₁.isClosed.closure_eq]
-        exact ⟨hvB₁, closure_mono (disjoint_left.mp hdis_e_B₁) hvcl⟩
+        exact ⟨hvB₁, closure_mono (subset_compl_iff_disjoint_right.mpr hdis_e_B₁) hvcl⟩
       exact ⟨hvBdB₁, (hbdB₁U ⟨hvBdB₁, ΓZ.V_subset_U hvV⟩).2⟩
     rcases ΓZ.edge_cond e he with ⟨a, b, hab, hcap_e, hline_e⟩ | ⟨u, hcap_e, ho_e⟩
     · have ha_mem : a ∈ closure e ∩ ΓZ.V := hcap_e.symm.subset (Or.inl rfl)

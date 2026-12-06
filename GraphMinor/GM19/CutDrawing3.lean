@@ -158,7 +158,7 @@ theorem exists_cut_lines (hS : IsSurface S) [ConnectedSpace S] {N : Set S} {𝓔
   have hin : ∀ k, 0 < k → k < m → t k ∈ Ioo (0 : ℝ) 1 := fun k h0' hk ↦
     ⟨ht0 ▸ chain_mono hlt h0' hk.le, htm ▸ chain_mono hlt hk le_rfl⟩
   let Tf : Set ℝ := t '' {k | 0 < k ∧ k < m}
-  have hTf : Tf.Finite := (Set.finite_Iio m |>.subset fun k hk ↦ hk.2).image t
+  have hTf : Tf.Finite := ((Set.finite_Iio m).subset (t := {k | 0 < k ∧ k < m}) fun k hk ↦ hk.2).image t
   obtain ⟨a, b, ha0, hab, hb1, hsubab⟩ := exists_Icc_of_compact (hQ'c.union hTf.isCompact)
     (union_subset hQ'I (by rintro _ ⟨k, hk, rfl⟩; exact hin k hk.1 hk.2))
   have hta : ∀ k, 0 < k → k < m → a < t k ∧ t k < b := fun k h0' hk ↦

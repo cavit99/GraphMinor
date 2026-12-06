@@ -42,7 +42,7 @@ theorem exists_drawing_inside_ring {S : Type u} [TopologicalSpace S]
     intro e he x hx
     exact ⟨hx.2, hDisc.symm ▸ hcl e he hx.1⟩
   obtain ⟨J, hJ, hJV, hJE⟩ := exists_span_subdrawing_in_disc hS
-    (subset_univ D.U) inter_subset_left (fun e he => he.1) hends
+    (subset_univ D.U) inter_subset_left (fun e (he : e ∈ edgesInsideOArc D univ F) => he.1) hends
   refine ⟨J, hJ, hJV, hJE, ?_, ?_⟩
   · rw [J.U_eq]
     refine union_subset (hJV ▸ inter_subset_right) (iUnion₂_subset fun e he => ?_)

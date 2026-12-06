@@ -140,7 +140,7 @@ variable {G : Drawing ClosedCylinder} {θ : ℝ} {D : Set (ℝ × ℝ)}
   wholeSubdrawing F (cutSideSet L hG D m)
 
 /-- The points of the cut disc over the closure of the lifted region. -/
-@[expose] def cutRc (G : Drawing ClosedCylinder) (D : Set (ℝ × ℝ)) : Set D :=
+@[expose] noncomputable def cutRc (G : Drawing ClosedCylinder) (D : Set (ℝ × ℝ)) : Set D :=
   cutCov D ⁻¹' closure (cylinderCoverRegion 1 G 0)
 
 /-- The edges of the cut drawing that lie over an edge of `G`. -/

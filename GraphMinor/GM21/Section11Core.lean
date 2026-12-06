@@ -217,7 +217,7 @@ theorem exists_linkage_of_separations (hG : G.IsGraph) (hs : G.IsSeparation A B)
       ∀ P ∈ linkagePattern M, ∃ u ∈ (A ∩ B).vertexSet, ∃ w ∈ (A' ∩ B').vertexSet, P = {u, w} := by
   have hKG : B ∩ A' ≤ G := GM10.inter_le hs.right_le hs'.left_le
   exact exists_linkage_of_hasDisjointPaths (isGraph_of_le hKG hG)
-    (fun x hx ↦ ⟨hx.2, hAA'.vertexSet_subset hx.1⟩)
+    (fun x (hx : x ∈ (A ∩ B).vertexSet) ↦ ⟨hx.2, hAA'.vertexSet_subset hx.1⟩)
     (hasDisjointPaths_inter_of_separations hs hs' hAA' hBB' hk)
 
 end Transfer

@@ -184,7 +184,7 @@ theorem RayOverlap.osecP_side {W₁ W₂ : Circle} {ε₁ ε₂ R₂ : ℝ} {X :
     χ₂ '' osecP W₂ ε₂ R₂ ⊆ χ₁ '' osecP W₁ ε₁ 1 ∨ χ₂ '' osecP W₂ ε₂ R₂ ⊆ χ₁ '' osecM W₁ ε₁ 1 :=
   image_subset_osecP_or_osecM h.cont₁ h.inj₁ h.ε₁_pos h.ε₁_lt h.ray
     ((convex_openSector _ _ _).isPreconnected.image _ h.cont₂.continuousOn)
-    ((image_mono fun _ hz => mem_closedBall_zero_iff.mpr (hz.1.le)).trans h.ball) h.off
+    ((image_mono fun _ (hz : _ ∈ osecP W₂ ε₂ R₂) => mem_closedBall_zero_iff.mpr (hz.1.le)).trans h.ball) h.off
 
 /-- **Outward transfer.** If the ray of `χ₂` runs outward along the ray of `χ₁`, the thin
 counterclockwise sector of `χ₂` lies in the thin counterclockwise sector of `χ₁`. Three points

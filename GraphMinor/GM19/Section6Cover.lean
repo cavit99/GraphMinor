@@ -195,9 +195,9 @@ theorem cuff_cover (hS : IsSurface S) (h : IsInflation Γ₁ Γ₂ ℓ σe)
     let Z₁ : Set S := Y ∪ ⋃ g ∈ {g | g ∈ {g | g ∈ Γ₂.E ∧ g ⊆ Θ} ∧ P g}, closure g
     let Z₂ : Set S := ((Γ₂.V ∩ Θ) \ Y) ∪ ⋃ g ∈ {g | g ∈ {g | g ∈ Γ₂.E ∧ g ⊆ Θ} ∧ ¬ P g}, closure g
     have hc₁ : IsClosed Z₁ := (Γ₂.finite_V.subset hYsub).isClosed.union
-      ((hF.subset fun g hg => hg.1).isClosed_biUnion fun _ _ => isClosed_closure)
-    have hc₂ : IsClosed Z₂ := (Γ₂.finite_V.subset fun a ha => ha.1.1).isClosed.union
-      ((hF.subset fun g hg => hg.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((hF.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
+    have hc₂ : IsClosed Z₂ := (Γ₂.finite_V.subset (sdiff_subset.trans inter_subset_left)).isClosed.union
+      ((hF.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
     have hcover : Θ ⊆ Z₁ ∪ Z₂ := by
       intro x hxΘ
       by_cases hxV : x ∈ Γ₂.V

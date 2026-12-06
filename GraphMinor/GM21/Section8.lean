@@ -2571,7 +2571,7 @@ theorem theorem_8_4_of_infinite_explicit
           ¬ HasVitalPLinkage G (p + 2 * (q * r - k)) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk_le G hG Γ Γ_sub ιV ιE r' F_star μ q_vec θ_G 𝒯 hpp hr' hq_vec hr'0 hk_eq hθ_G h𝒯 hsurr hvital
       by_cases hdisj : ∀ s ∈ drawingSpaces Γ, ∀ u₁ u₂ : S,
           SpaceHasEnds Γ s u₁ u₂ → (∀ j : Fin r', ¬ s ⊆ F_star j) →

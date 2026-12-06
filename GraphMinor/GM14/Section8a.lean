@@ -490,7 +490,7 @@ theorem exists_chord_endpoints_of_not_le {α : Type u} {β : Type v}
         V(R') ∩ V(B) ⊆ V(R) ∩ V(B) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a₁ b₁ R hR hcard ha₁B hb₁B
       by_cases hRB : R ≤ B
       · exact ⟨R, (hR.of_le hRB).mono hBU, subset_union_left, Subset.rfl⟩

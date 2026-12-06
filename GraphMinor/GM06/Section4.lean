@@ -1067,7 +1067,7 @@ theorem theorem_4_3_proof : Statement43 := by
         a' ≠ b' ∧ K.toGraph.IsLink e' a' b' ∧ Disjoint (cuffSubArc C S_arc a' b') K.V := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro e a b he ha hb hab hlink hcard
       by_cases hdisj : Disjoint (cuffSubArc C S_arc a b) K.V
       · exact ⟨e, he, a, ha, b, hb, hab, hlink, hdisj⟩

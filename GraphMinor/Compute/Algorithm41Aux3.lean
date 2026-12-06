@@ -78,7 +78,7 @@ theorem inSubtree_congr_pos {p₁ p₂ : ℕ → ℕ} (h : ∀ z > 0, p₁ z = p
     ∀ y : ℕ, inSubtree p₁ x y = inSubtree p₂ x y := by
   intro y
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     cases y with
     | zero =>
       unfold inSubtree

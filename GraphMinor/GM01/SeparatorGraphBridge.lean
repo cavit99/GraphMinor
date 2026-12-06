@@ -28,9 +28,8 @@ subtype inclusion on the original graph's vertices. -/
 theorem graphSeparates_iff_simple_subgraph {α β : Type*} (G : Graph α β) (X A B : Set α) :
     GraphSeparates G X A B ↔
       Separates (SimpleGraph.toSubgraph G.toSimpleGraph le_top)
-        (Subtype.val ⁻¹' X) (Subtype.val ⁻¹' A) (Subtype.val ⁻¹' B) :=
-  (graphSeparates_iff_simple_paths G X A B).trans
-    (separates_toSubgraph_iff_paths G.toSimpleGraph _ _ _).symm
+        (Subtype.val ⁻¹' X) (Subtype.val ⁻¹' A) (Subtype.val ⁻¹' B) := by
+  simp [graphSeparates_iff_simple_paths, separates_toSubgraph_iff_paths]
 
 /-- A separator of the underlying simple graph maps to a separator of
 the original graph with the same number of vertices. -/

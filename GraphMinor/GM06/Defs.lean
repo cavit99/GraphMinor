@@ -736,12 +736,12 @@ noncomputable def cylinderM2Point (k : ℕ) (j : Fin k) : ClosedCylinder :=
 
 /-- The set $M_1 = \{(1, \frac{2j}{k}\pi) : 1 \le j \le k\} \subseteq C_1$.
 Graph Minors VI, Section 5 (page 127). -/
-def cylinderM1 (k : ℕ) : Set ClosedCylinder :=
+noncomputable def cylinderM1 (k : ℕ) : Set ClosedCylinder :=
   Set.range (cylinderM1Point k)
 
 /-- The set $M_2 = \{(2, \frac{2j}{k}\pi) : 1 \le j \le k\} \subseteq C_2$.
 Graph Minors VI, Section 5 (page 127). -/
-def cylinderM2 (k : ℕ) : Set ClosedCylinder :=
+noncomputable def cylinderM2 (k : ℕ) : Set ClosedCylinder :=
   Set.range (cylinderM2Point k)
 
 /-- The $j$-th dual boundary point $(1, \frac{2j+1}{k}\pi)$ on the inner cuff $C_1$ of
@@ -759,12 +759,12 @@ noncomputable def cylinderN2Point (k : ℕ) (j : Fin k) : ClosedCylinder :=
 
 /-- The set $N_1 = \{(1, \frac{2j+1}{k}\pi) : 1 \le j \le k\} \subseteq C_1$.
 Graph Minors VI, Section 5 (page 130). -/
-def cylinderN1 (k : ℕ) : Set ClosedCylinder :=
+noncomputable def cylinderN1 (k : ℕ) : Set ClosedCylinder :=
   Set.range (cylinderN1Point k)
 
 /-- The set $N_2 = \{(2, \frac{2j+1}{k}\pi) : 1 \le j \le k\} \subseteq C_2$.
 Graph Minors VI, Section 5 (page 130). -/
-def cylinderN2 (k : ℕ) : Set ClosedCylinder :=
+noncomputable def cylinderN2 (k : ℕ) : Set ClosedCylinder :=
   Set.range (cylinderN2Point k)
 
 /-- The standing assumption on $G$ in Section 5 (Graph Minors VI, page 128):

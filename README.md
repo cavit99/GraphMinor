@@ -120,7 +120,7 @@ Graph Minors XIII assumes no algorithm from outside the library.
 
 ## Building
 
-The library uses Lean `v4.35.0` (see [`lean-toolchain`](lean-toolchain)) and Mathlib's `v4.35.0`
+The library uses Lean `v4.36.0` (see [`lean-toolchain`](lean-toolchain)) and Mathlib's `v4.36.0`
 release (see [`lakefile.lean`](lakefile.lean)). To build it:
 
 ```sh

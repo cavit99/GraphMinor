@@ -1816,6 +1816,9 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
   have hQ_col_cl : IsClosed (mobCollarPairSet δ) := by
     have := continuous_circleTop
     have := continuous_circleBot
+    rw [show mobCollarPairSet δ =
+      {p : unitInterval × unitInterval | (p.2 : ℝ) ≤ δ (circleTop p.1)} ∪
+      {p : unitInterval × unitInterval | 1 - δ (circleBot p.1) ≤ (p.2 : ℝ)} from rfl]
     refine IsClosed.union ?_ ?_
     · refine isClosed_le (continuous_subtype_val.comp continuous_snd) ?_
       fun_prop
@@ -1824,6 +1827,9 @@ theorem exists_pinched_crosscapSplit {S : Type w} [TopologicalSpace S] [T2Space 
   have hQ_mid_cl : IsClosed (mobPinchPairSet δ) := by
     have := continuous_circleTop
     have := continuous_circleBot
+    rw [show mobPinchPairSet δ =
+      {p : unitInterval × unitInterval | δ (circleTop p.1) ≤ (p.2 : ℝ)} ∩
+      {p : unitInterval × unitInterval | (p.2 : ℝ) ≤ 1 - δ (circleBot p.1)} from rfl]
     refine IsClosed.inter ?_ ?_
     · refine isClosed_le ?_ (continuous_subtype_val.comp continuous_snd)
       fun_prop

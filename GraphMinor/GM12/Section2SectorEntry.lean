@@ -84,6 +84,6 @@ theorem exists_sector_entry_neighbourhood {S : Type*} [TopologicalSpace S] [T2Sp
     have hle : s.val ≤ (1 - t.val) * s.val + t.val * 1 := by
       nlinarith [t.property.1, s.property.2]
     exact lt_of_lt_of_le hs hle
-  exact entry_homotopy_of_ambient_patch hX hXsub hpuncture hXR p β hpX haX s hsX hprefix htail
+  exact entry_homotopy_of_ambient_patch (R := Subtype.val ⁻¹' r) hX hXsub hpuncture hXR p β hpX haX s hsX hprefix htail
 
 end GraphMinor.GM12

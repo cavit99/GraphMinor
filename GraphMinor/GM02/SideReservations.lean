@@ -25,15 +25,15 @@ def sideUsedVertices (side : Bool) : Set α :=
   {a | ∃ i : RunPieceIndex A G H P, i.color A G H P = side ∧ a ∈ (i.path A G H P).vertices}
 
 /-- Separator vertices absent from every termination. -/
-def unusedSeparator : Set α := (V(H) ∩ V(H')) \
+noncomputable def unusedSeparator : Set α := (V(H) ∩ V(H')) \
   (A.support ∪ (sideTermination A G H P hP true).support ∪
     (sideTermination A G H P hP false).support)
 
 /-- Reserve for the first deletion vertices unused by first-side pieces. -/
-def sideReservedLeft : Set α := unusedSeparator A G H H' P hP \ sideUsedVertices A G H P true
+noncomputable def sideReservedLeft : Set α := unusedSeparator A G H H' P hP \ sideUsedVertices A G H P true
 
 /-- Reserve for the second deletion the remaining unused separator vertices. -/
-def sideReservedRight : Set α := unusedSeparator A G H H' P hP ∩ sideUsedVertices A G H P true
+noncomputable def sideReservedRight : Set α := unusedSeparator A G H H' P hP ∩ sideUsedVertices A G H P true
 
 /-- The two reservations partition precisely the unused separator. -/
 theorem sideReservations_union : sideReservedLeft A G H H' P hP ∪

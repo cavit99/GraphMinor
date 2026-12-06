@@ -565,7 +565,7 @@ lemma isGraphPath_iff_isPathGraph {α : Type u} {β : Type v}
         rw [mem_range, mem_ofPred_eq, hW_supp]
         exact ⟨fun ⟨i, hi⟩ => ⟨i, Nat.zero_le _, hi⟩, fun ⟨i, _, hi⟩ => ⟨i, hi⟩⟩
       · ext e
-        rw [mem_ofPred_eq, hW_edges]
+        simp only [mem_ofPred_eq, hW_edges]
         constructor
         · intro he
           have hcard2 : (P_H.ends e).ncard = 2 := hP.2.2.2.1 e he

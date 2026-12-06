@@ -74,7 +74,7 @@ private theorem exists_treeLabelling_of_unique_bad_leaf {ι₁ : Type} [Fintype 
         IsTreeLabelling E κ 𝒜 T' α' := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro ι₂ _ T₂ α₂ hα₂ hcard
     let B₂ : Set ι₂ :=
       {u : ι₂ | IsLeaf T₂ u ∧
@@ -153,7 +153,7 @@ theorem theorem_3_4_proof {E : Set β} {κ : Set β → ℤ} {𝒜 : Set (Set β
         IsTreeLabelling E κ 𝒜 T α := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
       intro 𝒜 h𝒜 hno_bias hcard
       -- Since `E` is nonempty and no bias extends `𝒜`, `𝒜` is nonempty.
       have h𝒜_ne : 𝒜.Nonempty := by
@@ -402,7 +402,7 @@ theorem theorem_3_6_proof [Fintype ι] {E : Set β} {κ : Set β → ℤ} {𝒜 
           ∀ v e, IsTreeIncidence T' v e → IsLeaf T' v → α' v e ≠ E := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro ι₀ _ T₀ α₀ hcard hα₀
       by_cases hex : ∃ v₀ e₀, IsTreeIncidence T₀ v₀ e₀ ∧ IsLeaf T₀ v₀ ∧ α₀ v₀ e₀ = E
       · obtain ⟨v₀, e₀, he₀, hleaf₀, hα_v₀⟩ := hex

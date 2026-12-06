@@ -469,7 +469,7 @@ theorem minimal_kSeparation_exists_path {S : Society α γ} {k : ℕ}
       fun hzN₀ => ⟨Or.inr hzN₀, hC₁_le.vertexSet_mono hzN₀.1.1, fun hzU₀ => (hU₀_sub hzU₀).2 hzN₀.1.2⟩⟩
   have hcard_star : (V(C₁_star) ∩ V(C₂_star)).ncard ≤ k := by
     rw [hV_star_inter]
-    exact (ncard_le_ncard (fun _ hz => hz.1)
+    exact (ncard_le_ncard (fun _ (hz : _ ∈ N₀) => hz.1)
       (S.finite_V.subset (inter_subset_left.trans hC₁_le.vertexSet_mono))).trans hsep.2.1
   have hV₂_star_ne : V(C₂_star) ≠ V(S.G) := fun heq =>
     (heq.symm ▸ hC₁_le.vertexSet_mono hw₀.1 : w₀ ∈ V(C₂_star)).2 (self_mem_reachableComponent hw₀H)
@@ -570,7 +570,7 @@ theorem theorem_11_9_proof (S : Society α β) (D_set : Set (Graph α β × Grap
     rw [← vertexSet_subgraphInter S.G G₁ G₂, hG_inter]; rfl
   have hC_star_le : C_star ≤ S.G := restrict_le.trans (S.G.induce_le
       (inter_subset_left.trans (hC₁_le.vertexSet_mono.trans (vertexSet_consolidationCore_subset S D_set))))
-  have hU₁_all : ∀ P ∈ Prod.fst '' D₁, P ≤ S.G := fun P hP => hD.forall_fst_le P (image_mono (fun _ hp => hp.1) hP)
+  have hU₁_all : ∀ P ∈ Prod.fst '' D₁, P ≤ S.G := fun P hP => hD.forall_fst_le P (image_mono (sep_subset _ _) hP)
   have hU₂_all : ∀ P ∈ Prod.fst '' D₂, P ≤ S.G := fun P hP => hD.forall_fst_le P (image_mono sdiff_subset hP)
   have hU₁_le := subgraphSUnion_le hU₁_all; have hU₂_le := subgraphSUnion_le hU₂_all
   have hA_le_G₁ : ∀ ⦃A B : Graph α β⦄, (A, B) ∈ D₁ → A ≤ G₁ := fun A B hAB =>
@@ -712,7 +712,7 @@ theorem exists_core_path_of_path {S : Society α β}
       IsGraphPathWithEnds S.G P' a' b' → V(P').ncard = n → a' ∈ V(C) → b' ∈ V(C) →
       ∃ W_C : GraphWalk C a' b', ∀ z ∈ W_C.support, z ∈ V(P') ∩ V(C) := by
     intro n; induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a' b' P' hP' hcard ha' hb'
       by_cases hab' : a' = b'
       · subst hab'; refine ⟨.nil ha', fun z hz => ?_⟩

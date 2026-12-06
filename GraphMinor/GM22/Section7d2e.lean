@@ -865,7 +865,7 @@ theorem lemma_7_4_claim_4
     GM11.subset_region hr (GM14.IsClosedDisc.isPreconnected hDA_disc) hDisj hx₀ hx₀r
   let 𝒞 : Set (Graph α β) := {A' ∈ 𝒜 | D A' ⊆ r}
   have hA_𝒞 : A ∈ 𝒞 := ⟨hA, hDA_sub_r⟩
-  refine no_isolated_disc_cluster c.hJ c.hJ7 (fun _ h => h.1) hA_𝒞 hdist hr (fun _ h => h.2) ?_
+  refine no_isolated_disc_cluster c.hJ c.hJ7 (fun _ (h : _ ∈ 𝒞) => h.1) hA_𝒞 hdist hr (fun _ h => h.2) ?_
   intro A' hA' A'' hA''
   rw [Set.disjoint_left]
   intro s hsA' hsA''

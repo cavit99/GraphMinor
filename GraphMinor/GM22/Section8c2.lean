@@ -968,7 +968,7 @@ theorem conditionJ7_8_3
             (Set.ncard_le_ncard hbd_E₂_sub (Set.toFinite _)).trans (Set.ncard_pair hs₂₃).le
           obtain ⟨x₁, y₁, Q₁, hxy₁, hbd₁_eq, hQ₁_path, hE₁_eq, hverts₁_eq⟩ :=
             path_of_subset_interSet_E h83.hyp_i.1 h83.hyp_i.2 hT hord
-              (hD_disc A hA) (hD_norm A hA) (hins A hA) (fun _ h => h.1) hE₁_ne hc₁
+              (hD_disc A hA) (hD_norm A hA) (hins A hA) (fun _ (h : _ ∈ E₁) => h.1) hE₁_ne hc₁
           obtain ⟨x₂, y₂, Q₂, hxy₂, hbd₂_eq, hQ₂_path, hE₂_eq, hverts₂_eq⟩ :=
             path_of_subset_interSet_E h83.hyp_i.1 h83.hyp_i.2 hT hord
               (hD_disc A hA) (hD_norm A hA) (hins A hA) sdiff_subset hE₂_ne hc₂

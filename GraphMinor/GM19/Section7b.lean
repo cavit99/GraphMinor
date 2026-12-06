@@ -120,7 +120,7 @@ theorem RadialDrawing.region_facts (hS : IsSurface S) (h3 : Γ.IsInternallyThree
       obtain ⟨q, hq, hyq⟩ := exists_region_of_notMem hyU
       exact ⟨y, hyO, mem_iUnion₂.mpr ⟨q, ⟨hq, hin hs hq ⟨y, hyq, hys⟩⟩, hyq⟩⟩
     have hv' := closure_minimal hcov isClosed_closure hvs
-    rw [(hRfin.subset fun _ h ↦ h.1).closure_biUnion] at hv'
+    rw [(hRfin.sep fun q ↦ q ⊆ s).closure_biUnion] at hv'
     obtain ⟨q, ⟨hq, hqs⟩, hvq⟩ := mem_iUnion₂.mp hv'
     obtain ⟨f, c, hc, hfq⟩ := exists_colour hS hD hrad hmax hDE hq
     obtain rfl := hsame hs hp hq hps hqs ha hc hap hfq

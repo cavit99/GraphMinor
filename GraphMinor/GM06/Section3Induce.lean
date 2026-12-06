@@ -1059,7 +1059,7 @@ theorem not_component_split_of_chainRedundancy_nonneg (hS : IsClosedDiscSpace S)
   let S_bd : Set (Graph S (Set S)) := {C ∈ graphComponents G.toGraph | (V(C) ∩ bd S).Nonempty}
   let Δ_G : Set (Set S) := (fun C => V(C) ∩ bd S) '' S_bd
   have hΔG_div : IsDivision Δ_G := by
-    refine ⟨((finite_graphComponents G).subset fun _ h => h.1).image _, ?_, ?_⟩
+    refine ⟨((finite_graphComponents G).sep _).image _, ?_, ?_⟩
     · rintro _ ⟨C, hC, rfl⟩
       exact hC.2
     · rintro _ ⟨C, hC, rfl⟩ _ ⟨C', hC', rfl⟩ hne_set

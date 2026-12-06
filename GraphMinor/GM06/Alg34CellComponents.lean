@@ -35,9 +35,9 @@ theorem alg34_cell_reachable_of_isPreconnected {S : Type u} [TopologicalSpace S]
   let F := ⋃ a ∈ L, closure (A a)
   let H := ⋃ a ∈ M, closure (A a)
   by_contra hnot
-  have hF : IsClosed F := (hK.subset (fun _ h => h.1)).isClosed_biUnion
+  have hF : IsClosed F := (hK.sep _).isClosed_biUnion
     (fun _ _ => isClosed_closure)
-  have hH : IsClosed H := (hK.subset (fun _ h => h.1)).isClosed_biUnion
+  have hH : IsClosed H := (hK.sep _).isClosed_biUnion
     (fun _ _ => isClosed_closure)
   have hcover : C ⊆ F ∪ H := by
     intro z hz

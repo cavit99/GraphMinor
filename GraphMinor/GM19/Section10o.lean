@@ -134,7 +134,7 @@ theorem exit_mem (D : TangleDatum cap χ) {C : Drawing Shat} (hC : C.IsCircuitOf
   · have hdis : e ∩ D.ins C = ∅ := by
       by_contra hne
       exact hy (D.edge_inside hC hlt hl.1 heC (nonempty_iff_ne_empty.2 hne) hyc)
-    have hcl : a ∈ closure (D.ins C)ᶜ := closure_mono (fun x hx hxi ↦ (eq_empty_iff_forall_notMem.1 hdis x) ⟨hx, hxi⟩) hac
+    have hcl : a ∈ closure (D.ins C)ᶜ := closure_mono (subset_compl_iff_disjoint_right.2 (disjoint_iff_inter_eq_empty.2 hdis)) hac
     have : a ∈ frontier (D.ins C) := by
       rw [frontier_eq_closure_inter_closure]
       exact ⟨subset_closure ha, hcl⟩

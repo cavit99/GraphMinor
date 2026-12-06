@@ -44,7 +44,7 @@ theorem independent_selection_subset {V : Type u} [Finite V] {I : Type} [Fintype
       ∃ X : Set W, X⊆⋃ i,Z i ∧ G.IsIndepSet X ∧ ∀ i,(X∩Z i).ncard=x i := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro W _ hW I _ G hG Z hZ hdisj k hcard x hsum
       by_cases hzero : ∀ i,x i=0
       · refine ⟨∅,empty_subset _,?_,?_⟩
@@ -191,7 +191,7 @@ theorem independent_selection_subset {V : Type u} [Finite V] {I : Type} [Fintype
                 · rintro (rfl|⟨ha,haj⟩)
                   · exact ⟨Or.inl rfl,hvj⟩
                   · exact ⟨Or.inr ha,haj⟩
-              rw [he,ncard_insert_of_notMem (fun h ↦ hvY h.1),hcountY]
+              rw [he, ncard_insert_of_notMem (s := Y ∩ Z j) (fun h ↦ hvY h.1), hcountY]
               simp only [x',Function.update_self]
               omega
             · have hvZi : v∉Z i := fun h ↦ Set.disjoint_left.mp (hdisj hij) h hvj

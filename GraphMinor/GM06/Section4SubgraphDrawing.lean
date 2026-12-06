@@ -21,7 +21,7 @@ open Set GraphMinor.Surface GraphMinor.GM11
 universe u
 
 /-- The drawing spanned in `G` by the vertices and edges of `T`. -/
-def drawingOfSubgraph {S : Type u} [TopologicalSpace S] [T2Space S]
+noncomputable def drawingOfSubgraph {S : Type u} [TopologicalSpace S] [T2Space S]
     (G : Drawing S) (T : Graph S (Set S)) : Drawing S :=
   G.span (Graph.vertexSet T) (Graph.edgeSet T)
 

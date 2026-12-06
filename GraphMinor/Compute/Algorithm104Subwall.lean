@@ -140,12 +140,12 @@ theorem isSubwallPerimEdge_eq_true_iff {h i j h' : ℕ}
     have hadj' : GM13.elementaryWallAdj h' q₁ q₂ :=
       (GM13.elementaryWallAdj_wallShift_iff h2' hle hi_even hj_even hi_le hj_le hq₁.1 hq₂.1).mpr hadj
     have he₀ : s(q₁, q₂) ∈ E(GM13.elementaryWallPerimeter h') := by
-      unfold GM13.elementaryWallPerimeter; rw [edgeSet_induce, Set.mem_ofPred_eq]
+      unfold GM13.elementaryWallPerimeter; rw [Graph.edgeSet_induce, Set.mem_ofPred_eq]
       exact ⟨q₁, q₂, ⟨hadj', rfl⟩, hq₁, hq₂⟩
     exact ⟨s(q₁, q₂), he₀, by rw [hp₁_eq, hp₂_eq]; rfl⟩
   · rintro ⟨e₀, he₀, heq⟩
     unfold GM13.elementaryWallPerimeter at he₀
-    rw [edgeSet_induce, Set.mem_ofPred_eq] at he₀
+    rw [Graph.edgeSet_induce, Set.mem_ofPred_eq] at he₀
     rcases he₀ with ⟨q₁, q₂, ⟨_, rfl⟩, hq₁, hq₂⟩
     rcases Sym2.eq_iff.mp heq with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact ⟨⟨q₁, hq₁, h1⟩, ⟨q₂, hq₂, h2⟩⟩

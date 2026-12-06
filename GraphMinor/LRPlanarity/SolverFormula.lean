@@ -387,7 +387,8 @@ theorem branchFormula_dependsOnlyOn {N : ℕ} [NeZero N] {G : SimpleGraph (Fin N
     refine (s.forest N).subtreeFormula_congr (fun b hb => ?_) hform
     have hb_in : b ∈ (s.forest N).branchBackEdges G (arcOfIdx N s i) := hbr_eq.symm ▸ hb
     have hidx : idxOfArc N s b ∈ edgeSet N s ((s.forest N).branchBackEdges G (arcOfIdx N s i)) :=
-      idxOfArc_mem_edgeSet hAdj hinv hall (fun _ h => h.1) hb_in
+      idxOfArc_mem_edgeSet hAdj hinv hall (S := (s.forest N).branchBackEdges G (arcOfIdx N s i))
+        (fun _ h => h.1) hb_in
     exact heq (idxOfArc N s b) hidx
   · simp [htr]
 

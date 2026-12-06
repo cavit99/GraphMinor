@@ -190,7 +190,7 @@ theorem exists_flat_regions_of_sub (hS : IsClosedSurface S) (hE : Γ.E.Nonempty)
     · obtain ⟨C, hC, hCs, rfl⟩ := exists_circuit_of_oArc hF hFZ
       refine hnull C hC (hCs.trans hNs) (not_le.mp fun hl => ?_)
       exact absurd (hweight.le_ncard C hC ((hCs.trans hNs).trans hG₀) hl)
-        (not_le.mpr ((ncard_le_ncard (fun x hx => hNV ⟨hx.1, hCs.1 hx.2⟩) hS₀f).trans_lt hord))
+        (not_le.mpr ((ncard_le_ncard (by intro x hx; exact hNV ⟨hx.1, hCs.1 hx.2⟩) hS₀f).trans_lt hord))
   -- The triangle at a point of `r ∩ D s`.
   have htri' : ∀ r ∈ R₀, ∀ c ∈ r, c ∈ Γ'.V → ∀ s ∈ S₀, ∀ y, y ∈ r → y ∈ D s →
       ∃ (f : Cl c y) (g : Cl y s), Arw r f ∧ Arw (D s) g ∧ Arw N.U (f.trans g) := by

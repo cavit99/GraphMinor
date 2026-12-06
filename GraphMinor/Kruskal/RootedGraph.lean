@@ -21,7 +21,7 @@ open Graph Set GraphMinor.GM04
 
 /-- The underlying undirected multigraph of a rooted tree. Each edge is
 named by its head, as in the rooted-tree representation of IV, Section 2. -/
-@[reducible] def rootedGraph {ι : Type*} (T : RootedTree ι) : Graph ι ι where
+@[reducible] noncomputable def rootedGraph {ι : Type*} (T : RootedTree ι) : Graph ι ι where
   vertexSet := T.verts
   edgeSet := T.edges
   IsLink e x y := e ∈ T.edges ∧

@@ -40,7 +40,7 @@ theorem comb_subdivision_later_reachable {α β : Type*} {γ δ : ℕ}
         (c (spine j)) (c (spine ⟨m, hm⟩)) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro hm hjm hmt
       by_cases heq : j.val = m
       · have heq' : j = ⟨m, hm⟩ := Fin.ext heq

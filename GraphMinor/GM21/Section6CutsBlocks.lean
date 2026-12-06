@@ -295,8 +295,9 @@ theorem ncard_le_of_blocks (hlt : ∀ J ∈ T, lo J < hi J)
     · exact (Finset.mem_filter.1 hj').2.symm
     · exact Nat.mul_le_mul_right _ (hothers j)
   calc T.ncard ≤ _ := ncard_le_ncard hsub (((Set.toFinite _).biUnion fun j _ =>
-          hfin _ fun J hJ => hJ.1).union ((Set.toFinite _).biUnion fun j _ =>
-          (Set.toFinite _).biUnion fun j' _ => hfin _ fun J hJ => hJ.1))
+          hT.sep _).union ((Set.toFinite _).biUnion fun j _ =>
+          (Set.toFinite _).biUnion fun j' _ =>
+            hfin (blockCross lo hi T (a j) (b j) (a j') (b j')) fun J hJ => hJ.1))
     _ ≤ _ := ncard_union_le _ _
     _ ≤ _ := Nat.add_le_add hU1 hU2
 

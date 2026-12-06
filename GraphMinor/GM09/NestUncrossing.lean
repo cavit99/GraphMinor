@@ -2472,7 +2472,7 @@ private theorem prop2_inner_walk {N : Neighborhood α β} (P_pres : Presentation
     exact Surface.discBd_subset D_j
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro v W hlen hW_s hvC hW_le
     cases W with
     | @nil v hvG =>

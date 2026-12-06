@@ -70,7 +70,7 @@ theorem tilde_subset_nodes (Γ : GM17.Painting S) {c : Set S} (hc : c ∈ Γ.C) 
     linarith
   have hZ' : IsPathConnected (Subtype.val ⁻¹' Z : Set ClosedUnitDisc) := by
     rw [IsInducing.subtypeVal.isPathConnected_iff]
-    rwa [Subtype.image_preimage_coe, inter_eq_right.mpr fun z hz ↦ hz.1]
+    rwa [Subtype.image_preimage_coe, inter_eq_right.mpr fun z (hz : z ∈ Z) ↦ hz.1]
   have hY : (fun z ↦ (φ z).1) '' (Subtype.val ⁻¹' Z : Set ClosedUnitDisc) = insert x c := by
     ext y
     constructor

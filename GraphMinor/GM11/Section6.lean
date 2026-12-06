@@ -999,7 +999,7 @@ theorem small_or_small (hS : IsClosedSurface S) [ConnectedSpace S] (hf : RegionF
   have hsub : Γ.V ∩ (boundaryDrawing Γ' (PaintingOrDrawing.regionsIncludingEdge Γ' A)).V ⊆
       (A ∩ B).vertexSet := fun x hx => boundary_vertex hS hf hsep hx.1 hx.2
   have hlt := lt_of_le_of_lt (ncard_le_ncard hsub (A ∩ B).vertexSet_finite) hord
-  have := theorem_5_2_proof hS hsl hw (fun s hs => hs.1) hlt
+  have := theorem_5_2_proof hS hsl hw (fun s (hs : s ∈ PaintingOrDrawing.regionsIncludingEdge Γ' A) => hs.1) hlt
   rwa [compl_regions hf hsep] at this
 
 end Sep

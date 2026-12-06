@@ -283,7 +283,7 @@ lemma exists_walk_webAuxGraph_of_path {G : (⊤ : SimpleGraph V).Subgraph} {m n 
       exact ⟨Q.first, hfirst, Q.first_mem_verts⟩
     · let S_other : Set V := ⋃ s ≠ i₁, (A s).verts
       have hQ_other : (Q.verts ∩ S_other).Nonempty :=
-        ⟨Q.last, Q.last_mem_verts, Set.mem_biUnion (Ne.symm hii) hlast⟩
+        ⟨Q.last, Q.last_mem_verts, Set.mem_iUnion₂.mpr ⟨i₂, Ne.symm hii, hlast⟩⟩
       obtain ⟨v, ⟨hvQ, hv_other⟩, hv_first⟩ := Q.exists_first_mem hQ_other
       obtain ⟨i', _, hi'_ne, hvAi'⟩ : ∃ i' ∈ Set.univ, i' ≠ i₁ ∧ v ∈ (A i').verts := by
         simpa [S_other] using hv_other
@@ -311,7 +311,7 @@ lemma exists_walk_webAuxGraph_of_path {G : (⊤ : SimpleGraph V).Subgraph} {m n 
           · exact hprec.asymm hzu'
         · have hprec : Q.Precedes z v :=
             ((Q.mem_takeUntil_verts_iff hvQ).1 hzQ₁).2.resolve_right hzv
-          have hz_other : z ∈ Q.verts ∩ S_other := ⟨hzQ, Set.mem_biUnion hs hzAs⟩
+          have hz_other : z ∈ Q.verts ∩ S_other := ⟨hzQ, Set.mem_iUnion₂.mpr ⟨s, hs, hzAs⟩⟩
           rcases hv_first z hz_other with rfl | hvz
           · exact hzv rfl
           · exact hprec.asymm hvz

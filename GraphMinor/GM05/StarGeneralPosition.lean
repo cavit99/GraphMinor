@@ -85,8 +85,8 @@ theorem exists_star_in_general_position {ι : Type u} [Fintype ι] {κ : Type v}
     exact ⟨fun hi ↦ disjoint_left.mp (htdis k) hi (.inl (.inr ⟨i,rfl⟩)),
       fun hi ↦ disjoint_left.mp (htdis k) hi (.inr ⟨i,rfl⟩)⟩
   · intro k i j hij
-    exact (htdis k).mono_right fun x hx ↦ .inl (.inl (mem_iUnion.mpr ⟨i,mem_iUnion.mpr
-      ⟨j,by simpa [hij] using hx⟩⟩))
+    exact (htdis k).mono_right fun x hx ↦ mem_union_left _ (mem_union_left _ (mem_iUnion.mpr ⟨i, mem_iUnion.mpr
+      ⟨j, by simpa [hij] using hx⟩⟩))
   · intro k l i hkl
     apply disjoint_left.mpr
     intro x hx hxi

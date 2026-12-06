@@ -125,7 +125,7 @@ noncomputable def hubSet (D : TangleDatum cap χ) (H : Drawing Shat) : Set Shat 
   classical exact if H.V.ncard = 1 then H.U else D.ins H
 
 /-- The hub with all the spokes. -/
-def SpokeSystem.A (sp : SpokeSystem D W H) : Set Shat := hubSet D H ∪ ⋃ v, sp.U v
+noncomputable def SpokeSystem.A (sp : SpokeSystem D W H) : Set Shat := hubSet D H ∪ ⋃ v, sp.U v
 
 /-- The two cases of a hub. -/
 theorem IsWheelHubOfRadius.hub_cases (hW : D.IsWheelHubOfRadius W H ρ) :

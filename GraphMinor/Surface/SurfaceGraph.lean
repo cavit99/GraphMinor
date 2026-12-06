@@ -64,7 +64,7 @@ theorem IsGraph.add_point [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
   classical
   by_cases hV : x ∈ V
   · refine ⟨E, by rwa [insert_eq_of_mem hV], ?_, subset_rfl⟩
-    rw [insert_eq_of_mem hV, insert_eq_of_mem (.inl hV)]
+    rw [insert_eq_of_mem hV, insert_eq_of_mem (show x ∈ gr V E from Or.inl hV)]
   by_cases hE : ∃ e ∈ E, x ∈ e
   · obtain ⟨e, he, hx⟩ := hE
     obtain ⟨u, v, huv, hl, hi⟩ := h.edge e he

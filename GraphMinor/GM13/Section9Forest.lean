@@ -585,7 +585,7 @@ theorem exists_first_hit_subpath {G P : Graph α β} {a b : α}
         Q ≤ P ∧ IsGraphPathWithEnds G Q a y ∧ V(Q) ∩ Y = {y} := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro b' P' hP'_le hP' hcard hb'
       by_cases hhit : ∃ z ∈ V(P') \ {a, b'}, z ∈ Y
       · obtain ⟨z, ⟨hzP', hz_not_ab⟩, hzY⟩ := hhit

@@ -205,7 +205,7 @@ private theorem cut_mulVec_apply (y : R.Faces → ZMod 2) (d : D) :
 
 private theorem incid_mul_cut : R.incid * R.cut = 0 := by
   ext v f
-  simp only [mul_apply, incid, cut, Matrix.zero_apply]
+  simp only [Matrix.mul_apply, incid, cut, Matrix.zero_apply]
   rw [sum_incid R.edgeOf _ (fun d => R.vertexOf d = v) (dP := inferInstance) (fun _ _ => Iff.rfl)]
   have hpair : ∀ d, (∑ d', if R.edgeOf d' = R.edgeOf d ∧ R.faceOf d' = f then (1 : ZMod 2)
       else 0) = (if R.faceOf d = f then 1 else 0) +

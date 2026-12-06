@@ -65,8 +65,8 @@ theorem sum_edge_meeting_counts {m n : ℕ} (V : Fin m → ℂ) (E : Fin n → S
         · exact hx.1
         · exact hx.2
     calc
-      Fintype.card {i : Fin n // x.val ∈ E i} = ({i : Fin n | x.val ∈ E i} : Set (Fin n)).ncard :=
-        fintypeCard_eq_ncard _
+      Fintype.card {i : Fin n // x.val ∈ E i} = ({i : Fin n | x.val ∈ E i} : Set (Fin n)).ncard := by
+        convert fintypeCard_eq_ncard {i : Fin n | x.val ∈ E i}
       _ = 2 := by rw [hset, ncard_pair hij]
   calc
     (∑ i, (E i ∩ X).ncard) = ∑ i, Fintype.card {x : X // x.val ∈ E i} :=

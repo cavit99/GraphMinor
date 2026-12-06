@@ -221,7 +221,7 @@ theorem exists_order_zero_separation_of_not_isPreconnected_U
         refine ⟨heΓ, (h_edge_side e heΓ).resolve_right fun h₂ => ?_⟩
         exact hdisj ⟨x, hxU, hx₁, h₂ (subset_closure hxe)⟩
       have hne_E₁ : E₁.Nonempty := ⟨e, he_E₁⟩
-      have hpos : 0 < E₁.ncard := (ncard_pos (Γ.finite_edges.subset fun _ h => h.1)).mpr hne_E₁
+      have hpos : 0 < E₁.ncard := (ncard_pos (Γ.finite_edges.sep _)).mpr hne_E₁
       omega
   have h_pos₂ : 0 < V₂.ncard + E₂.ncard := by
     rcases hne₂ with ⟨x, hxU, hx₂⟩
@@ -234,7 +234,7 @@ theorem exists_order_zero_separation_of_not_isPreconnected_U
         refine ⟨heΓ, (h_edge_side e heΓ).resolve_left fun h₁ => ?_⟩
         exact hdisj ⟨x, hxU, h₁ (subset_closure hxe), hx₂⟩
       have hne_E₂ : E₂.Nonempty := ⟨e, he_E₂⟩
-      have hpos : 0 < E₂.ncard := (ncard_pos (Γ.finite_edges.subset fun _ h => h.1)).mpr hne_E₂
+      have hpos : 0 < E₂.ncard := (ncard_pos (Γ.finite_edges.sep _)).mpr hne_E₂
       omega
   have hV_sum : Γ.V.ncard = V₁.ncard + V₂.ncard := by
     rw [← hV_union]
@@ -682,10 +682,10 @@ theorem claim_5_2_star_explicit
           False := by
     intro c
     induction c using Nat.strong_induction_on with
-    | h c ih_c =>
+    | ind c ih_c =>
       intro S Shat tS tShat cS hS cap hhat₀ hc p
       induction p using Nat.strong_induction_on with
-      | h p ih_p =>
+      | ind p ih_p =>
         letI := tS
         letI := tShat
         letI := cS

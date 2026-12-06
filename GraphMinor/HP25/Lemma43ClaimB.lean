@@ -65,7 +65,7 @@ theorem Z_not_K {v w : V}
     (hvK : v ∉ compOf G S {v | v ∈ P} ℓ) (hw : w ∈ compOf G S {u | u ∈ P ∨ u = y} v) :
     w ∉ compOf G S {v | v ∈ P} ℓ := fun hwK =>
   hvK (Reachable.trans hwK (Reachable.mono
-    (restrict_mono fun _ hu => ⟨hu.1, fun h' => hu.2 (Or.inl h')⟩) (Reachable.symm hw)))
+    (restrict_mono fun _ (hu : _ ∈ S \ {u | u ∈ P ∨ u = y}) => ⟨hu.1, fun h' => hu.2 (Or.inl h')⟩) (Reachable.symm hw)))
 
 /-- **Claim B** (page 15). Two vertices `u`, `u'` of a component of `G - P - y` other than the one
 of `ℓ` have no neighbours `P[j]`, `P[j']` on `P` with `j + 1 < j'`. Otherwise the path

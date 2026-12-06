@@ -287,9 +287,9 @@ private theorem isConnectedRegionSet_of_isPreconnected [ConnectedSpace S] (hS : 
   let K₂ : Set S := ⋃ r ∈ R₂, closure r
   let K₃ : Set S := ⋃ r ∈ H.R \ R_set, closure r
   have hK₁ : IsClosed K₁ :=
-    (hfinR.subset fun _ h => h.1.1).isClosed_biUnion fun _ _ => isClosed_closure
+    (hfinR.subset fun _ (h : _ ∈ R₁) => h.1.1).isClosed_biUnion fun _ _ => isClosed_closure
   have hK₂ : IsClosed K₂ :=
-    (hfinR.subset fun _ h => h.1.1).isClosed_biUnion fun _ _ => isClosed_closure
+    (hfinR.subset fun _ (h : _ ∈ R₂) => h.1.1).isClosed_biUnion fun _ _ => isClosed_closure
   have hK₃ : IsClosed K₃ :=
     (hfinR.subset sdiff_subset).isClosed_biUnion fun _ _ => isClosed_closure
   have hcov_univ : ∀ x : S, x ∉ K₃ → x ∈ K₁ ∪ K₂ := by
@@ -475,7 +475,7 @@ private theorem exists_regionChain [ConnectedSpace S] (hS : IsClosedSurface S)
   have hClopen : IsClopen Reach := by
     refine ⟨?_, ?_⟩
     · rw [hReach_eq]
-      exact (hfinR.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+      exact (hfinR.sep _).isClosed_biUnion fun _ _ => isClosed_closure
     · rw [← isClosed_compl_iff, hReach_compl]
       exact (hfinR.subset sdiff_subset).isClosed_biUnion fun _ _ => isClosed_closure
   have hReach_univ : Reach = univ :=
@@ -489,7 +489,8 @@ theorem regionalDistance_spec [ConnectedSpace S] (hS : IsClosedSurface S)
     (H : Drawing S) {X Y : Set S} (hX : X.Nonempty) (hY : Y.Nonempty) :
     ∃ (v_seq : Fin (regionalDistance H X Y + 1) → S) (r_seq : Fin (regionalDistance H X Y) → Set S),
       IsRegionChain H X Y v_seq r_seq :=
-  Nat.sInf_mem (exists_regionChain hS H hX hY)
+  Nat.sInf_mem (s := {k | ∃ (v_seq : Fin (k + 1) → S) (r_seq : Fin k → Set S),
+    IsRegionChain H X Y v_seq r_seq}) (exists_regionChain hS H hX hY)
 
 theorem regionalDistance_le {H : Drawing S} {X Y : Set S} {k : ℕ}
     {v_seq : Fin (k + 1) → S} {r_seq : Fin k → Set S} (hc : IsRegionChain H X Y v_seq r_seq) :

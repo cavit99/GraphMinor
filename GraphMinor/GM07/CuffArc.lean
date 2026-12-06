@@ -425,7 +425,8 @@ theorem outer_loop_beats [T2Space S] (hc : IsCappedCuff C T j D) {G : Drawing S}
   refine ⟨Δ₂, ⟨h1, hDB.trans h2, fun x hx => ?_, ?_⟩, cuffCount_lt G j (hsu.trans h2) (.inr ⟨e, he, ?_, ?_⟩)⟩
   · rw [hUa x hx.2 hx.1]
     exact ha
-  · exact (ncard_le_ncard (t := {a}) (fun x hx => hUa x (G.V_subset_U hx.1) hx.2)).trans (by simp)
+  · refine (ncard_le_ncard (t := {a}) ?_).trans (by simp)
+    intro x hx; exact hUa x (G.V_subset_U hx.1) hx.2
   · rintro _ ⟨x, hx, rfl⟩
     exact h2 (hee x hx)
   · obtain ⟨x, hx⟩ := he.1

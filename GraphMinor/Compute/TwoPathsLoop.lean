@@ -94,7 +94,7 @@ theorem loopWhile_exec (w N : ℕ) (H : SimpleGraph (Fin N)) (lists : Fin N → 
           IsOnSide (H ⊔ pairGraph N F) {x | x ∈ (a :: A ++ b :: B) ∨ x ∈ P.support} {x | x ∈ B} v) →
         M₀ <+: P'.support) := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro F M P s hPk hP_sub hF_new hsafe htpath hind hsep htight hsided
       hM_pref hM_both hF_in_M hF_len_M h40 hlenA hrDone hadj hent hcyc hpath hF hn
     have hw1 : 1 < 2 ^ w := by omega

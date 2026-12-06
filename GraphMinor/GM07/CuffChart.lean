@@ -118,10 +118,10 @@ theorem continuousOn_cellBd : ContinuousOn (cellBd pl pr pb pt) (frontier unitSq
     tauto
   have hcl : IsClosed unitSq := isClosed_Icc.reProdIm isClosed_Icc
   have hc : ∀ {g : ℂ → ℝ}, Continuous g → ∀ c : ℝ, IsClosed {z | z ∈ unitSq ∧ g z = c} := fun hg c => hcl.inter (isClosed_eq hg continuous_const)
-  have h1 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.re = 0} := (hl.cont.comp Complex.continuous_im.continuousOn fun z hz => hz.1.2).congr fun z hz => cellBd_left hl hr hb ht hz.2
-  have h2 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.re = 1} := (hr.cont.comp Complex.continuous_im.continuousOn fun z hz => hz.1.2).congr fun z hz => cellBd_right hl hr hb ht hz.2
-  have h3 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.im = 0} := (hb.cont.comp Complex.continuous_re.continuousOn fun z hz => hz.1.1).congr fun z hz => cellBd_low hl hr hb ht hz.2
-  have h4 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.im = 1} := (ht.cont.comp Complex.continuous_re.continuousOn fun z hz => hz.1.1).congr fun z hz => cellBd_high hl hr hb ht hz.2
+  have h1 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.re = 0} := (hl.cont.comp Complex.continuous_im.continuousOn (s := {z | z ∈ unitSq ∧ z.re = 0}) fun z hz => hz.1.2).congr fun z hz => cellBd_left hl hr hb ht hz.2
+  have h2 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.re = 1} := (hr.cont.comp Complex.continuous_im.continuousOn (s := {z | z ∈ unitSq ∧ z.re = 1}) fun z hz => hz.1.2).congr fun z hz => cellBd_right hl hr hb ht hz.2
+  have h3 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.im = 0} := (hb.cont.comp Complex.continuous_re.continuousOn (s := {z | z ∈ unitSq ∧ z.im = 0}) fun z hz => hz.1.1).congr fun z hz => cellBd_low hl hr hb ht hz.2
+  have h4 : ContinuousOn (cellBd pl pr pb pt) {z | z ∈ unitSq ∧ z.im = 1} := (ht.cont.comp Complex.continuous_re.continuousOn (s := {z | z ∈ unitSq ∧ z.im = 1}) fun z hz => hz.1.1).congr fun z hz => cellBd_high hl hr hb ht hz.2
   rw [hs]
   exact (h1.union_of_isClosed h2 (hc Complex.continuous_re 0) (hc Complex.continuous_re 1)).union_of_isClosed (h3.union_of_isClosed h4 (hc Complex.continuous_im 0) (hc Complex.continuous_im 1)) ((hc Complex.continuous_re 0).union (hc Complex.continuous_re 1)) ((hc Complex.continuous_im 0).union (hc Complex.continuous_im 1))
 

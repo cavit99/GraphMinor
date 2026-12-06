@@ -159,7 +159,7 @@ theorem cis'_injOn : InjOn cis' (Ioo (-Real.pi) Real.pi) := by
   simpa using h2
 
 /-- The part of the boundary of a closed disc between two angles of a chart. -/
-def angleArc (g : ℂ → S) (α β : ℝ) : Set S := (fun θ => g (cis' θ)) '' Icc α β
+noncomputable def angleArc (g : ℂ → S) (α β : ℝ) : Set S := (fun θ => g (cis' θ)) '' Icc α β
 
 /-- The arc between two angles is a line of the boundary. -/
 theorem IsChart.isLine_angleArc [T2Space S] {D : Set S} {h : S → ℂ} {g : ℂ → S} (c : IsChart D h g)

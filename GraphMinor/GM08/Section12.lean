@@ -42,7 +42,7 @@ theorem theorem_6_1_disc {α : Type u} {β : Type v} {S : Type w}
     IsWellRootedGraftClass {X : Graft α β | X.index ≤ k ∧ EmbedsGraft S X} := by
   classical
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     have hSmall : IsWellRootedGraftClass
         {X : Graft α β | X.index < k ∧ EmbedsGraft S X} := by
       intro X hX

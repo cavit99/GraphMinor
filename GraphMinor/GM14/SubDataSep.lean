@@ -141,7 +141,7 @@ theorem isSimpleThreeConnectedGraph_mapGraphOn
       have hfin : (V(G₁) ∩ V(G₂)).Finite :=
         (hVfin.image f).subset fun y hy => hle₁.vertexSet_mono hy.1
       have hle := Set.ncard_le_ncard hsub hfin
-      rw [(hfi₀.mono fun x hx => hx.1.1).ncard_image] at hle
+      rw [(hfi₀.mono (inter_subset_left.trans inter_subset_left)).ncard_image] at hle
       omega
 
 /-- Heterogeneous version of `Whitney.isSubdivision_of_iso`: a graph `G' : Graph α' β'`

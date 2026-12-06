@@ -154,7 +154,7 @@ theorem union_subset_closure_of_two_edges_of_edge
   -- The other edges, with their closures.
   set X : Set S := ⋃ f ∈ {f | f ∈ Γ.E ∧ f ≠ e ∧ f ≠ e'}, closure f
   have hXc : IsClosed X :=
-    (Γ.finite_edges.subset fun f hf => hf.1).isClosed_biUnion fun _ _ => isClosed_closure
+    (Γ.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hX : X ∩ (Γ.U \ V₂) ∩ E₂ = ∅ := by
     ext z
     simp only [mem_empty_iff_false, iff_false]

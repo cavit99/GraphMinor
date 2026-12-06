@@ -93,7 +93,7 @@ theorem theorem_2_1_proof {G G' : Hypergraph α β} {θ : ℕ} (hG' : G' ≤ G)
         · exact Or.inr ⟨h, hv⟩
   axiom3 A B h hV := by
     refine h𝒯'.axiom3 h.2.2 ?_
-    apply Set.Subset.antisymm (fun v hv ↦ hv.2)
+    apply Set.Subset.antisymm Set.inter_subset_right
     intro v hv
     exact ⟨hV ▸ hG'.vertexSet_subset hv, hv⟩
 

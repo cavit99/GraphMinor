@@ -71,7 +71,7 @@ theorem gm02CompressBoundaryScheme_left_pairs :
       (gm02Boundary_support_survives x L R)
       (gm02Boundary_separator_survives x L R H H' hHL hHR))
   simp only [Finset.coe_image] at he
-  convert he using 1; rfl
+  convert he using 1
 
 /-- Looking up original names after compression recovers the second pair set. -/
 theorem gm02CompressBoundaryScheme_right_pairs :
@@ -88,7 +88,7 @@ theorem gm02CompressBoundaryScheme_right_pairs :
       (gm02Boundary_support_survives x L R)
       (gm02Boundary_separator_survives x L R H H' hHL hHR))
   simp only [Finset.coe_image] at he
-  convert he using 1; rfl
+  convert he using 1
 
 /-- Looking up original names after compression recovers the first reserved set. -/
 theorem gm02CompressBoundaryScheme_reservedLeft :
@@ -97,7 +97,8 @@ theorem gm02CompressBoundaryScheme_reservedLeft :
   unfold gm02CompressBoundaryScheme
   rw [CrossingScheme.transferVertexSets_reservedLeft, CrossingScheme.mapEquiv_reservedLeft,
     gm02Compact_vertex_images]
-  exact C.induceBoundary_reservedLeft_image _ _
+  convert C.induceBoundary_reservedLeft_image (gm02Boundary_support_survives x L R)
+    (gm02Boundary_separator_survives x L R H H' hHL hHR) using 1
 
 /-- Looking up original names after compression recovers the second reserved set. -/
 theorem gm02CompressBoundaryScheme_reservedRight :
@@ -106,7 +107,8 @@ theorem gm02CompressBoundaryScheme_reservedRight :
   unfold gm02CompressBoundaryScheme
   rw [CrossingScheme.transferVertexSets_reservedRight, CrossingScheme.mapEquiv_reservedRight,
     gm02Compact_vertex_images]
-  exact C.induceBoundary_reservedRight_image _ _
+  convert C.induceBoundary_reservedRight_image (gm02Boundary_support_survives x L R)
+    (gm02Boundary_separator_survives x L R H H' hHL hHR) using 1
 /-- Compressing and then expanding recovers the entire parent scheme. -/
 theorem gm02ExpandCompressedBoundaryScheme_compress :
     gm02ExpandCompressedBoundaryScheme x L R H H' hHL hHR

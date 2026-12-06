@@ -138,7 +138,7 @@ theorem IsGraphPathWithEnds.exists_last_hit {G P : Graph α β} {u v : α}
         Q₂ ≤ Q ∧ IsGraphPathWithEnds Q Q₂ z v ∧ V(Q₂) ∩ S = {z} ∧ (a ∈ V(Q₂) → z = a) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a Q hQP hQ hcard ⟨w, hwQ, hwS⟩
       by_cases hhit : ∃ w' ∈ V(Q) ∩ S, w' ≠ a
       · obtain ⟨w', ⟨hw'Q, hw'S⟩, hw'a⟩ := hhit
@@ -300,7 +300,7 @@ theorem exists_replace_starts_disjoint_fromToPaths {G : Graph α β} {X Y : Set 
         (range y ⊆ range b → b' = b) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro Q a b hdisjQ hQ hm
       have hEQ_fin : (⋃ j : Fin k, E(Q j)).Finite :=
         finite_iUnion fun j => (hQ j).1.edgeSet_finite

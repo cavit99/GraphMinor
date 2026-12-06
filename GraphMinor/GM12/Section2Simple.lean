@@ -38,7 +38,7 @@ private theorem simple_trace_inside_aux
       (PaintingOrDrawing.drawing Γ).interOutside D) ∈ T)
     (hcD : (c ∩ D).Nonempty) : (c ∩ insWalk ins K W).Nonempty := by
   induction n using Nat.strong_induction_on generalizing φ u D with
-  | h n ih =>
+  | ind n ih =>
     have hF : IsOArc (range φ) := ⟨hφ.toHomeomorph⟩
     by_cases hzero : curveLength Γ φ = 0
     · exact theorem_2_1_zero hS hT hK.1 hW hzero hF subset_rfl hD hbdD hmD hc hcD

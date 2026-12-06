@@ -210,7 +210,7 @@ theorem no_oArc_of_circuits [ConnectedSpace S] (hS : IsClosedSurface S) (hns : �
         exact hxe
       exact (hC i).2.2.2 ⟨hxi.2, hxV⟩
   obtain ⟨Δ, hΔ, hNΔ⟩ := exists_disc_of_circuits hS N fun D hD hDs =>
-    null_of_few hw hd hD (hDs.trans hNs) ((ncard_le_ncard (fun x hx => hNV ⟨hDs.1 hx.2, hx.1⟩)
+    null_of_few hw hd hD (hDs.trans hNs) ((ncard_le_ncard (fun x (hx : x ∈ Γ.V ∩ D.V) => hNV ⟨hDs.1 hx.2, hx.1⟩)
       (A ∩ B).vertexSet_finite).trans_lt hord)
   have hsub : ∀ i, ins (C i) ⊆ Δ := fun i => by
     obtain ⟨d, b, -⟩ := hd (C i) (hC i).1 (hC i).2.1 (hC i).2.2.1

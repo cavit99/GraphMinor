@@ -1121,7 +1121,7 @@ private theorem straighten_one [ConnectedSpace S] (hS : IsSurface S) (AS : SurfA
       have h2 : min (δt / 2) (u / 2) ≤ δt / 2 := min_le_left _ _
       exact ⟨by linarith, by linarith⟩
     have hr₁_hit : r₁ ∈ Hit := ⟨hr₁_in, image_mono ball_subset_closedBall (hδtsub ⟨hr₁_ball, hr₁_in⟩)⟩
-    linarith [csInf_le ⟨0, fun _ hr => hr.1.1⟩ hr₁_hit, lt_min (half_pos hδt) (half_pos hu0)]
+    linarith [csInf_le (s := Hit) ⟨0, fun _ hr => hr.1.1⟩ hr₁_hit, lt_min (half_pos hδt) (half_pos hu0)]
   have hzv_sph : zv ∈ sphere (x₀ : ℂ) ε' := by
     refine mem_sphere.mpr (le_antisymm (mem_closedBall.mp hzv_cb) ?_)
     by_contra hlt; push Not at hlt
@@ -1139,7 +1139,7 @@ private theorem straighten_one [ConnectedSpace S] (hS : IsSurface S) (AS : SurfA
       have h2 : min (δt / 2) ((1 - v) / 2) ≤ δt / 2 := min_le_left _ _
       exact ⟨by linarith, by linarith⟩
     have hr₂_hit : r₂ ∈ Hit := ⟨hr₂_in, image_mono ball_subset_closedBall (hδtsub ⟨hr₂_ball, hr₂_in⟩)⟩
-    linarith [le_csSup ⟨1, fun _ hr => hr.1.2⟩ hr₂_hit, lt_min (half_pos hδt) (half_pos (sub_pos.mpr hv1))]
+    linarith [le_csSup (s := Hit) ⟨1, fun _ hr => hr.1.2⟩ hr₂_hit, lt_min (half_pos hδt) (half_pos (sub_pos.mpr hv1))]
   have hzu_ne_zv : zu ≠ zv := fun h => huv.ne (hγi hu_mem.1 hv_mem.1 (hzu_eq.symm.trans (h ▸ hzv_eq)))
   have hzu_im : zu.im ≠ 0 := fun him0 => by
     have hmemQ : γ u ∈ Q i := hzu_eq ▸ (sb.hQ_eq i zu (hBbig_rect (closedBall_subset_closedBall hε'_lt.le hzu_cb))).mpr him0

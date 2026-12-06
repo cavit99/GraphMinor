@@ -243,7 +243,7 @@ theorem exists_cuff_boxes [Finite ι] (hman : ∀ x : T, IsManifoldPoint x) (hD 
         · exact .inr ⟨h1, h2⟩
       · rintro (h1 | h1) <;> exact h1.1
     have hcb : IsClosed cuffBox := isCompact_cuffBox.isClosed
-    have h1 : ContinuousOn (Φ c) {p | p ∈ cuffBox ∧ p.2 ≤ 1} := ((hξ c hc).1.comp hto.continuousOn fun p hp => hsq hp.1 hp.2).congr fun p hp => hΦlow c hp.2
+    have h1 : ContinuousOn (Φ c) {p | p ∈ cuffBox ∧ p.2 ≤ 1} := ((hξ c hc).1.comp hto.continuousOn (s := {p | p ∈ cuffBox ∧ p.2 ≤ 1}) fun p hp => hsq hp.1 hp.2).congr fun p hp => hΦlow c hp.2
     have hμm : ∀ p : ℝ × ℝ, p ∈ {p | p ∈ cuffBox ∧ 1 ≤ p.2} → μ c p.1 ∈ discBd E := fun p hp => hμE c hc _ hp.1.1
     have h3 : ContinuousOn (fun p : ℝ × ℝ => μ c p.1) {p | p ∈ cuffBox ∧ 1 ≤ p.2} := (hμα c hc).1.cont.comp continuous_fst.continuousOn fun p hp => hp.1.1
     have h4 : ContinuousOn (fun p : ℝ × ℝ => ((pi (μ c p.1) : Circle) : ℂ)) {p | p ∈ cuffBox ∧ 1 ≤ p.2} := continuous_subtype_val.comp_continuousOn (hpic.comp h3 hμm)

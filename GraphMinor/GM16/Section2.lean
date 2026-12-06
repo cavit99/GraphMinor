@@ -57,7 +57,7 @@ theorem edgeSet_subgraphOfSubhypergraph {G : Graph α β} {hV : V(G).Finite} {hE
     {H : Hypergraph α β} (hH : H ≤ Hypergraph.ofGraph G hV hE) :
     E(subgraphOfSubhypergraph G H) = H.edgeSet := by
   ext e
-  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
   refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
   have heG : e ∈ E(G) := hH.edgeSet_subset he
   obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet heG
@@ -100,7 +100,7 @@ theorem subgraphOfSubhypergraph_ofGraph {G H : Graph α β} (hH : H ≤ G)
     restrict_le.trans (G.induce_le hH.vertexSet_mono)
   refine (Compatible.of_le_le hle hH).ext rfl ?_
   ext e
-  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce,
+  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce,
     Hypergraph.ofGraph]
   refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
   obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet he
@@ -160,7 +160,7 @@ theorem theorem_2_1_proof {G : Graph α β} {θ : ℕ} {𝒟 : Set (GraphDesign 
       have h1 : subgraphOfSubhypergraph G (GM10.locationCore G'_H ℒ_H) ≤ G :=
         subgraphOfSubhypergraph_le hcore_le
       have h2 : graphLocationCore G' ℒ ≤ G :=
-        (restrict_le.trans (G'.induce_le fun _ h => h.1)).trans hG'_le_G
+        (restrict_le.trans (G'.induce_le (sep_subset _ _))).trans hG'_le_G
       refine (Compatible.of_le_le h1 h2).ext ?_ ?_
       · ext v
         simp only [vertexSet_subgraphOfSubhypergraph, GM10.locationCore, graphLocationCore,
@@ -174,7 +174,7 @@ theorem theorem_2_1_proof {G : Graph α β} {θ : ℕ} {𝒟 : Set (GraphDesign 
           exact h p hp
       · ext e
         rw [edgeSet_subgraphOfSubhypergraph hcore_le]
-        simp only [GM10.locationCore, graphLocationCore, edgeSet_restrict, edgeSet_induce,
+        simp only [GM10.locationCore, graphLocationCore, edgeSet_restrict, Graph.edgeSet_induce,
           Set.mem_ofPred_eq, mem_inter_iff]
         rw [edgeSet_subgraphOfSubhypergraph hG'_le]
         constructor
@@ -348,7 +348,7 @@ theorem edgeSet_subgraphOfVE {G₀ : Graph α β} {W : Set α} {F : Set β}
     (hF : ∀ e ∈ F, ∃ x ∈ W, ∃ y ∈ W, G₀.IsLink e x y) :
     E(subgraphOfVE G₀ W F) = F := by
   ext e
-  simp only [subgraphOfVE, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+  simp only [subgraphOfVE, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
   refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
   obtain ⟨x, hx, y, hy, hlink⟩ := hF e he
   exact ⟨x, y, hlink, hx, hy⟩
@@ -570,7 +570,7 @@ theorem theorem_2_2_proof {ι : Type*} [Fintype ι] {G : Graph α (β ⊕ ℕ)}
       HasTreeStructureOver (torsosOfClass 𝒟) (subPiece s) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro s hcard hs_tree
       have hs_nonempty : s.Nonempty := by
         obtain ⟨⟨x, hx⟩⟩ := hs_tree.connected.nonempty
@@ -970,7 +970,7 @@ theorem exists_isTorsoOfDesign_isLooseVertexExtension_of_isGraphEnlargement
       exact Subset.antisymm (fun v hv => ⟨hV_sub_d hv, hv.2⟩)
         (sdiff_subset_sdiff_left hW_H)
     · ext e
-      simp only [GM09.deleteVertices, edgeSet_induce]
+      simp only [GM09.deleteVertices, Graph.edgeSet_induce]
       constructor
       · intro he_del
         rcases he_del with ⟨x, y, hlink, hx, hy⟩

@@ -32,7 +32,8 @@ noncomputable def θOf {α' : Type*} {β' : Type*} (H : Graph α' β') : ℕ :=
 
 theorem θOf_mem {α' : Type*} {β' : Type*} {H : Graph α' β'} (hH : IsPlanar H) :
     6 ≤ θOf H ∧ Even (θOf H) ∧ IsIsoMinor H (GM01.gridGraph (θOf H)) :=
-  Nat.sInf_mem (Planar.exists_even_grid_minor_of_isPlanar hH)
+  Nat.sInf_mem (s := {θ : ℕ | 6 ≤ θ ∧ Even θ ∧ IsIsoMinor H (GM01.gridGraph θ)})
+    (Planar.exists_even_grid_minor_of_isPlanar hH)
 
 theorem six_le_θOf {α' : Type*} {β' : Type*} {H : Graph α' β'} (hH : IsPlanar H) :
     6 ≤ θOf H :=

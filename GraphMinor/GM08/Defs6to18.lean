@@ -346,7 +346,7 @@ structure PaintingInDisc (S : Type u) [TopologicalSpace S] where
 
 /-- The set of *cells* `componentsIn (U \ N)` of a painting `(U, N)` in a disc `S`
 (GM VIII Section 10, page 270). -/
-def PaintingInDisc.cells (P : PaintingInDisc S) : Set (Set S) :=
+noncomputable def PaintingInDisc.cells (P : PaintingInDisc S) : Set (Set S) :=
   Surface.componentsIn (P.U \ P.N)
 
 /-- A painting `P = (U, N)` in a disc `S` has tree-width `≤ w` (GM VIII Section 10, page 271):

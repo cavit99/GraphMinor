@@ -389,7 +389,7 @@ theorem IsFan.exists_disc (n : ℕ) : ∀ (y : X) (𝓟 : Set (Set X × Set (Set
       ⟨_, hlo⟩ ⟨_, hlo'⟩
     set N : Set X × Set (Set X) := (P.1 ∪ P'.1, ({o, o'} : Set (Set X))) with hN
     have hlt : (insert N (𝓟 \ {P, P'})).ncard < n := by
-      rw [← hn, ncard_insert_of_notMem (fun h1 => hNnot h1.1) (h.fin.diff)]
+      rw [← hn, ncard_insert_of_notMem (s := 𝓟 \ {P, P'}) (fun h1 => hNnot h1.1) (h.fin.diff)]
       have hs : ({P, P'} : Set _) ⊆ 𝓟 := by
         rintro Q (rfl | rfl)
         · exact hP

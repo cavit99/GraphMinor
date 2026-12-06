@@ -48,7 +48,7 @@ theorem theorem_7_4_proof
       (∀ a ∈ Γ.A ∩ Γ'.A, d a {v} - 1 ≤ d' a r) ∧
       (∀ a ∈ Γ.A, a ⊆ r → d a {v} ≤ 2) := by
   induction hn : Γ.E.ncard using Nat.strong_induction_on generalizing Γ T d with
-  | h n ih =>
+  | ind n ih =>
     by_cases hex : ∃ (D F : Set S), IsClosedDisc D ∧ IsOArc F ∧ subBd D = F ∧
         (PaintingOrDrawing.drawing Γ).IsNormal F ∧ F ∩ Γ.V = {v} ∧
         ((PaintingOrDrawing.drawing Γ).inter D, (PaintingOrDrawing.drawing Γ).interOutside D) ∈ T ∧

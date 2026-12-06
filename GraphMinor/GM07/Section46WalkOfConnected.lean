@@ -57,11 +57,11 @@ theorem exists_walk_of_preconnected (Γ : Drawing S) {A : Set S} (hA : IsPreconn
   let T₁ : Set S := Rv ∪ ⋃ e ∈ Et, closure e
   let T₂ : Set S := (Γ.V \ Rv) ∪ ⋃ e ∈ En, closure e
   have hT₁ : IsClosed T₁ := by
-    apply IsClosed.union (Γ.finite_V.subset fun v hv => hv.1).isClosed
-    exact (Γ.finite_edges.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure
+    apply IsClosed.union (Γ.finite_V.sep _).isClosed
+    exact (Γ.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hT₂ : IsClosed T₂ := by
     apply IsClosed.union (Γ.finite_V.subset sdiff_subset).isClosed
-    exact (Γ.finite_edges.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure
+    exact (Γ.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hcov : A ⊆ T₁ ∪ T₂ := by
     intro x hx
     rcases (mem_U_iff_edge Γ).mp (hAU hx) with h | ⟨e, he, hxe⟩

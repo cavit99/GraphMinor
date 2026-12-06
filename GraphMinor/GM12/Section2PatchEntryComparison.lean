@@ -94,7 +94,7 @@ theorem entry_comparison_from_normal_patch
     rcases hXZ hz.1 with hzr | hzv
     · exact hzr
     · exact (hz.2 (hF1.symm ▸ hzv)).elim
-  obtain ⟨ρ, hρ, hhom⟩ := entry_homotopy_of_ambient_patch hX hXZ hpuncture' hXR
+  obtain ⟨ρ, hρ, hhom⟩ := entry_homotopy_of_ambient_patch (R := Subtype.val ⁻¹' r) hX hXZ hpuncture' hXR
     (F.subpath t 1) β hpX haX s hsX hprefix htail
   exact ⟨t, ht, ρ, hρ, hhom⟩
 

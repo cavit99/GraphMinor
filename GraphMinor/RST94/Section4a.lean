@@ -71,7 +71,7 @@ theorem free_of_sep {Z : Set α} (hT : IsTangle G θ T) (hfree : IsFreeSet G T �
 theorem paths_of_sep {Z : Set α} (hT : IsTangle G θ T) (hfree : IsFreeSet G T θ Z) (hAB : (A, B) ∈ T)
     (hZ : Z ⊆ A.vertexSet) : HasDisjointPaths A.skeleton Z (A ∩ B).vertexSet Z.ncard := by
   have hs := hT.isSeparation hAB
-  refine (menger A Z _ hZ (fun _ hx => hx.1) _).1 fun A₁ B₁ hs₁ hZ₁ hX₁ => ?_
+  refine (menger A Z (A ∩ B).vertexSet hZ (fun _ hx => hx.1) _).1 fun A₁ B₁ hs₁ hZ₁ hX₁ => ?_
   by_contra hlt
   push Not at hlt
   have hs₂ : G.IsSeparation A₁ (B ∪ B₁) := (sep_union_left hs.symm hs₁.symm).symm

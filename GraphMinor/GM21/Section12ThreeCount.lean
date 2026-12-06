@@ -242,7 +242,7 @@ theorem ncard_branch_le (hT : T.IsTree) (hdeg : ∀ s, (T.neighborSet s).ncard �
           exact hyu (Thomas.onTreePath_antisymm hT (Thomas.onTreePath_symm hyt')
             (Thomas.onTreePath_symm hx))
       have h' := ncard_le_ncard hsub (toFinite _)
-      rw [ncard_insert_of_notMem (fun h ↦ h.2.2 rfl) (toFinite _)] at h'
+      rw [ncard_insert_of_notMem (fun (h : y ∈ N ∩ {x | Thomas.OnTreePath T y t' x ∧ x ≠ y}) ↦ h.2.2 rfl) (toFinite _)] at h'
       omega
     -- Every vertex of `S` other than `y` lies in a branch at `y` other than that of `p`.
     let F : ι → Set ι := fun z ↦

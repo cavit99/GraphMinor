@@ -131,7 +131,7 @@ theorem branchWidth_eq_zero_of_maxEdgeSize_eq_zero {G : Hypergraph α β}
     intro ι _ T τ hbd
     rw [← Nat.le_zero, branchDecompWidth_le_iff]
     intro e _
-    rw [Nat.le_zero, branchEdgeOrder, Set.ncard_eq_zero (G.vertexSet_finite.subset fun _ h ↦ h.1),
+    rw [Nat.le_zero, branchEdgeOrder, Set.ncard_eq_zero (G.vertexSet_finite.sep _),
       Set.eq_empty_iff_forall_notMem]
     rintro v ⟨_, t₁, ht₁, _, _, _, hinc₁, _⟩
     exact hno_inc (τ t₁) (hbd.bijOn.mapsTo ht₁) v hinc₁
@@ -408,7 +408,7 @@ theorem theorem_4_3_claim_1 {G : Hypergraph α β} {k : ℕ}
   · rintro ⟨ℬ, hbias, hsub⟩
     let 𝒯 : Set (Hypergraph α β × Hypergraph α β) :=
       {p | G.IsSeparation p.1 p.2 ∧ separationOrder p.1 p.2 < k + 1 ∧ p.1.edgeSet ∈ ℬ}
-    refine ⟨𝒯, (theorem_2_7_proof (by omega) (fun _ _ h ↦ h.1) (fun _ _ h ↦ h.2.1) ?_ ?_).2 ?_⟩
+    refine ⟨𝒯, (theorem_2_7_proof (𝒯 := 𝒯) (by omega) (fun _ _ h ↦ h.1) (fun _ _ h ↦ h.2.1) ?_ ?_).2 ?_⟩
     · intro A B hsep hord
       have heffA : IsEfficient G.edgeSet (edgeConnFunc G k) A.edgeSet :=
         isEfficient_edgeSet_of_isSeparation hsep hord

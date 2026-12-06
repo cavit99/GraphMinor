@@ -596,7 +596,7 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
           (rad.G.adj.induce rad.G.V).Walk a₀ ⟨f s₀, hDG _ hs₀⟩, w₀.length ≤ 2 * n ∧
             (subP f 0 s₀).Homotopic (walkP hl w₀)) ∧ ∀ s, s₀ < s → s < t → f s ∉ D.V := by
         by_cases hS₀ : {s ∈ T₀ | s < t}.Nonempty
-        · obtain ⟨s₀, hs₀, hmax⟩ := Set.exists_max_image _ id (hT₀.subset fun _ h => h.1) hS₀
+        · obtain ⟨s₀, hs₀, hmax⟩ := Set.exists_max_image _ id (hT₀.sep _) hS₀
           have hlt : {s ∈ T₀ | s ≤ s₀}.ncard < {s ∈ T₀ | s ≤ t}.ncard := by
             refine ncard_lt_ncard ⟨fun x hx => ⟨hx.1, hx.2.trans hs₀.2.le⟩, fun hsub => ?_⟩
               (hT₀.subset fun _ h => h.1)
@@ -630,7 +630,7 @@ theorem exists_circuit_of_curve {F : Set Shat} (hF : IsOArc F) (hn : D.IsNormal 
   have h1T : (1 : 𝕀) ∈ T₀ := ⟨unitInterval.pos_iff_ne_zero.mpr one_ne_zero, hf1 ▸ haV⟩
   obtain ⟨w, hw, hhw⟩ := key _ 1 h1T le_rfl
   have hle : {s ∈ T₀ | s ≤ (1 : 𝕀)}.ncard ≤ (F ∩ D.V).ncard :=
-    (ncard_le_ncard (fun _ h => h.1) hT₀).trans hcard
+    (ncard_le_ncard (sep_subset _ _) hT₀).trans hcard
   have hclosed : a₀ = (⟨f 1, hDG _ h1T.2⟩ : rad.G.V) := Subtype.ext (hf0.trans hf1.symm)
   refine circuit_of_closed hl hclosed w (hw.trans (Nat.mul_le_mul_left 2 hle)) _ hhw fun hc => hnn ?_
   have hv01 : f 0 = f 1 := hf0.trans hf1.symm

@@ -284,7 +284,7 @@ theorem pair_side [ConnectedSpace Shat] (hS : IsSurface S) (hD : IsSkHat cap Γ 
       (hO.inter (region_isOpen hrD)) ⟨y, hyO, hyr⟩
     obtain ⟨p, hp, hzp⟩ := exists_region_of_notMem hzU
     exact ⟨z, hzO, mem_biUnion (x := p) ⟨hp, hHsub p hp ⟨z, hzp, hzr⟩⟩ hzp⟩
-  rw [(hRfin.subset fun _ h ↦ h.1).closure_biUnion] at hxdense
+  rw [(hRfin.sep fun p ↦ p ⊆ r).closure_biUnion] at hxdense
   obtain ⟨p, ⟨hp, hpr⟩, hxp⟩ := mem_iUnion₂.mp hxdense
   have hfp : cap.emb '' f ⊆ closure p :=
     edge_subset_closure_of_incident hT hgH hp ⟨x, hxf, hxp⟩

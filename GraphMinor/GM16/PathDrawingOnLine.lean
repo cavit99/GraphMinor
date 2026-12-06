@@ -53,9 +53,8 @@ theorem exists_path_drawing_on_line {α : Type u} {β : Type v}
     · rw [mem_singleton_iff] at hz
       exact hz.symm ▸ hL.right_mem
   have hPairCard : ({x,y} : Set S).ncard ≤ V(P).ncard := by rw [ncard_pair hxy]; exact hTwo
-  obtain ⟨A,hPairA,hAL,hACard⟩ := (infinite_of_isLineWithEnds hL).exists_superset_ncard_eq
+  obtain ⟨A,hAFinite,hPairA,hAL,hACard⟩ := (infinite_of_isLineWithEnds hL).exists_superset_ncard_eq
     hPairL ((finite_singleton y).insert x) hPairCard
-  have hAFinite : A.Finite := finite_of_ncard_pos (by omega)
   have hxA : x ∈ A := hPairA (mem_insert x {y})
   have hyA : y ∈ A := hPairA (mem_insert_of_mem x rfl)
   obtain ⟨D,hDU,hDV⟩ := exists_drawing_on_line A.ncard hL hxy hAFinite hxA hyA hAL le_rfl

@@ -209,7 +209,7 @@ theorem exists_region_near (hT : IsClosedSurface T) (G : Drawing T) {O : Set T} 
       (hQ.inter hO) ⟨y, hyQ, hyO⟩
     obtain ⟨p, hp, hzp⟩ := exists_region_of_notMem hzU
     exact ⟨z, hzQ, mem_biUnion (x := p) ⟨hp, z, hzp, hzO⟩ hzp⟩
-  rw [(hRfin.subset fun _ h ↦ h.1).closure_biUnion] at hd
+  rw [(hRfin.sep fun p ↦ (p ∩ O).Nonempty).closure_biUnion] at hd
   obtain ⟨p, ⟨hp, hpO⟩, hxp⟩ := mem_iUnion₂.mp hd
   exact ⟨p, hp, hxp, hpO⟩
 

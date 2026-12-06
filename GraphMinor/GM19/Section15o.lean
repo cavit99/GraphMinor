@@ -64,7 +64,7 @@ abbrev DiscIndex (S : Type) [TopologicalSpace S] [T2Space S] {β : Type w} {χ :
 
 theorem finite_discIndex (hS : IsSurface S) (P₀ : ColouredPainting χ) : Finite (DiscIndex S P₀) := by
   have h₁ : Finite {Θ : Set S // Θ ∈ cuffs S} := (cuff_statement S hS).2.1
-  have h₂ : Finite {e : Set S // e ∈ P₀.Γ.E ∧ Painting.IsInternal e} := P₀.Γ.finite_edges.subset fun _ h => h.1
+  have h₂ : Finite {e : Set S // e ∈ P₀.Γ.E ∧ Painting.IsInternal e} := P₀.Γ.finite_edges.sep _
   infer_instance
 
 /-- The closed set in which a disc lies, up to a thin neighbourhood. -/

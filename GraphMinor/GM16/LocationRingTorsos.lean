@@ -84,7 +84,7 @@ theorem exists_location_with_ring_torsos
       exact hSmallV A hA hs ▸ (((hPieces A hA).2.1.isLink_iff heP).mpr hxy).left_mem
     have hE₀ : E(G₀) = smallSocietyEdges 𝒮 F := edgeSet_baseTorsoGraph hF hSmallEnds
     let Big : Set (Society α β) := {A ∈ 𝒮 | 3 < A.Ω.bar.ncard}
-    let : Fintype Big := (hSeg.finite.subset (fun _ h => h.1)).fintype
+    let : Fintype Big := (hSeg.finite.sep _).fintype
     let k := Fintype.card Big
     let enum : Fin k ≃ Big := (Fintype.equivFin Big).symm
     let A : Fin k → Society α β := fun i => (enum i).1

@@ -244,7 +244,7 @@ theorem Tube.Framing.decomposes_pocket {S : Type w} [TopologicalSpace S] {τ : T
         · exact .inr hxa
       · exact .inl ⟨hxJ, hx⟩
     obtain ⟨htub, hwid⟩ := le_tubularPrintedWidth_of_piece cap.isClosedSurface cap.isSphere hb
-      hE₂ hVpV (fun e he => he.1) (hends K hK) subset_union_right hatt2
+      hE₂ hVpV (fun e (he : e ∈ Ep K) => he.1) (hends K hK) subset_union_right hatt2
       (by
         rintro x (⟨hx, hxK⟩ | ⟨hxC, -⟩)
         · exact (hWE (hKW K hK hxK)).2

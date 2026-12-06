@@ -25,7 +25,7 @@ theorem exists_ancestor_at_depth {N : ℕ} {G : SimpleGraph (Fin N)} {T : Forest
       ∃ u, T.Ancestor u v ∧ T.depth u = i from this _ v rfl i hi
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro v hv i hi
     by_cases hei : i = n
     · exact ⟨v,Relation.ReflTransGen.refl,hv.trans hei.symm⟩

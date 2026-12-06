@@ -836,19 +836,19 @@ theorem isSocietyDivision_coreDivision {S : Society α β} {C : Graph α β'}
       ext e
       simp only [mem_iUnion, exists_prop]
       refine ⟨fun ⟨B, ⟨_, ⟨A₀, hA₀, rfl⟩, hB_eq⟩, heB⟩ => ?_, fun ⟨A, hA, heA⟩ => ?_⟩
-      · rw [hB_eq, edgeSet_subgraphSUnion (fun A' hA' => hsub_raw A' hA'.1)] at heB
+      · rw [hB_eq, edgeSet_subgraphSUnion (fun A' (hA' : A' ∈ {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A₀}) => hsub_raw A' hA'.1)] at heB
         obtain ⟨A, ⟨hA, _⟩, heA⟩ := mem_iUnion₂.mp heB
         exact ⟨A, hA, heA⟩
       · refine ⟨subgraphSUnion S.G {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A},
           ⟨divBoundary S A, ⟨A, hA, rfl⟩, rfl⟩, ?_⟩
-        rw [edgeSet_subgraphSUnion (fun A' hA' => hsub_raw A' hA'.1)]
+        rw [edgeSet_subgraphSUnion (fun A' (hA' : A' ∈ {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A}) => hsub_raw A' hA'.1)]
         exact mem_iUnion₂.mpr ⟨A, ⟨hA, rfl⟩, heA⟩
   · intro B₁ B₂ hB₁ hB₂ hne
     obtain ⟨A₁, hA₁_raw, hB₁_eq, _⟩ := hB_bd hB₁
     obtain ⟨A₂, hA₂_raw, hB₂_eq, _⟩ := hB_bd hB₂
     rw [hB₁_eq, hB₂_eq,
-      edgeSet_subgraphSUnion (fun A hA => hsub_raw A hA.1),
-      edgeSet_subgraphSUnion (fun A hA => hsub_raw A hA.1),
+      edgeSet_subgraphSUnion (fun A (hA : A ∈ {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A₁}) => hsub_raw A hA.1),
+      edgeSet_subgraphSUnion (fun A (hA : A ∈ {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A₂}) => hsub_raw A hA.1),
       disjoint_left]
     intro e he₁ he₂
     obtain ⟨A₁', ⟨hA₁'_raw, hA₁'_bd⟩, heA₁'⟩ := mem_iUnion₂.mp he₁
@@ -928,7 +928,7 @@ theorem isSocietyDivision_coreDivision {S : Society α β} {C : Graph α β'}
     · right
       refine ⟨e, hA₀_le_B.edgeSet_mono heA₀, fun B' hB' hne heB' => ?_⟩
       obtain ⟨A₁, _, hB'_eq, _⟩ := hB_bd hB'
-      rw [hB'_eq, edgeSet_subgraphSUnion (fun A hA => hsub_raw A hA.1)] at heB'
+      rw [hB'_eq, edgeSet_subgraphSUnion (fun A (hA : A ∈ {A' ∈ coreRawDivision S C | divBoundary S A' = divBoundary S A₁}) => hsub_raw A hA.1)] at heB'
       obtain ⟨A', ⟨hA'_raw, hA'_bd⟩, heA'⟩ := mem_iUnion₂.mp heB'
       have hne_A : A' ≠ A₀ := fun heq => by
         subst heq

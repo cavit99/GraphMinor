@@ -83,18 +83,17 @@ theorem dualData_boundary [T1Space S] (h : GM06DrawingRep x G Δ)
     rfl
   change closure (h.dualRegionLabel hd v).val \ (h.dualRegionLabel hd v).val = _
   rw [hr, h.dualRegionBoundary_eq hS hconn hd v]
-  apply congrArg₂ (· ∪ ·)
-  · rfl
-  · ext p
-    constructor
-    · intro hp
-      obtain ⟨e, he, hpe⟩ := mem_iUnion₂.mp hp
-      refine mem_iUnion₂.mpr ⟨Fin.cast (x.dualEndsOfNonempty_length hR).symm e,
-        List.mem_map.mpr ⟨e, he, rfl⟩, ?_⟩
-      exact hpe
-    · intro hp
-      obtain ⟨e, he, hpe⟩ := mem_iUnion₂.mp hp
-      obtain ⟨a, ha, rfl⟩ := List.mem_map.mp he
-      exact mem_iUnion₂.mpr ⟨a, ha, hpe⟩
+  congr 1
+  ext p
+  constructor
+  · intro hp
+    obtain ⟨e, he, hpe⟩ := mem_iUnion₂.mp hp
+    refine mem_iUnion₂.mpr ⟨Fin.cast (x.dualEndsOfNonempty_length hR).symm e,
+      List.mem_map.mpr ⟨e, he, rfl⟩, ?_⟩
+    exact hpe
+  · intro hp
+    obtain ⟨e, he, hpe⟩ := mem_iUnion₂.mp hp
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp he
+    exact mem_iUnion₂.mpr ⟨a, ha, hpe⟩
 
 end GraphMinor.Compute.GM06DrawingRep

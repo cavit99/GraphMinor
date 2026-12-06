@@ -92,7 +92,7 @@ theorem theorem_6_1_proof  :
       refine (Compatible.of_le_le hU_le le_rfl).ext ?_ ?_
       · simpa [subgraphSUnion] using hV_eq
       · ext e
-        simp only [subgraphSUnion, edgeSet_restrict, mem_inter_iff, edgeSet_induce, hV_eq, hE_eq]
+        simp only [subgraphSUnion, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce, hV_eq, hE_eq]
         refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
         obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet he
         exact ⟨x, y, hlink, hlink.left_mem, hlink.right_mem⟩

@@ -428,7 +428,7 @@ theorem isTwoCell_of_subdivision_and_representative [ConnectedSpace S]
           rw [hbd_sub, Set.ncard_empty]
           omega
         obtain ⟨_, x, y, _, _, _, hbd_eq, _, _, _⟩ :=
-          SubDataSepGeneral.sep_general hsd (fun _ he => he.1) hbd_card hAE_ne hcompl_ne
+          SubDataSepGeneral.sep_general hsd (fun _ (he : _ ∈ A_E) => he.1) hbd_card hAE_ne hcompl_ne
         rw [hbd_sub] at hbd_eq
         exact (Set.insert_nonempty x {y}).ne_empty hbd_eq.symm
       have hΔ_disj : Disjoint Δ H.U := by

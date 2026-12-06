@@ -2768,7 +2768,7 @@ theorem parity_surgery [ConnectedSpace S] (hS : IsSurface S) (AS : SurfAtlas S)
         (∀ ωM ωM', IsCrossingCocycle M.U ωM → IsCrossingCocycle M'.U ωM' → BdCohRel s t ωM' ωM) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro sb M X htr hle
       by_cases hdone : ∀ i, (X i).card ≤ 1
       · refine ⟨sb, M, X, htr, hdone, rfl, fun ωM ωM' h1 h2 => ?_⟩

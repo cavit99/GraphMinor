@@ -41,7 +41,7 @@ universe u v
 /-! ## 1. Brick Regions and Tangle Distance Upper Bound `≤ 6 * h + 2` (`hyp_xiii`) -/
 
 /-- The open region in the sphere corresponding to the brick with lower-left corner `(x, y)`. -/
-def brickReg (φ : EuclideanPlane ≃ₜ EuclideanPlane) (x y : ℕ) : Set (OnePoint EuclideanPlane) :=
+noncomputable def brickReg (φ : EuclideanPlane ≃ₜ EuclideanPlane) (x y : ℕ) : Set (OnePoint EuclideanPlane) :=
   interior (fig1Sph φ '' fig1Brick x y)
 
 /-- Each valid brick `IsFig1Brick W.height x y` defines a region `brickReg φ x y ∈ Γ.drawing.R`
@@ -95,7 +95,7 @@ theorem dist_regions_le_two_of_common_vertex {α : Type u} {β : Type v}
   omega
 
 /-- The `(k, y)`-th brick region inside the shifted enclosed set `shiftHomeo i₀ j₀ '' fig1EnclosedSet h`. -/
-def shiftedBrickReg (φ : EuclideanPlane ≃ₜ EuclideanPlane) (i₀ j₀ k y : ℕ) :
+noncomputable def shiftedBrickReg (φ : EuclideanPlane ≃ₜ EuclideanPlane) (i₀ j₀ k y : ℕ) :
     Set (OnePoint EuclideanPlane) :=
   brickReg φ ((if Even y then 1 else 0) + 2 * k + i₀) (y + j₀)
 

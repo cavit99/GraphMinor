@@ -297,8 +297,8 @@ private theorem side_count {n : ℕ} {V : Fin n → Set α} (hVf : ∀ i, (V i).
     (D ∩ Z).ncard ≤ 2 + 2 * I.card + U.ncard := by
   classical
   have hle₁ : (D ∩ Z).ncard ≤ ∑ i, (V i ∩ D ∩ Z).ncard := by
-    rw [sum_ncard_eq _ _ (fun i => (hVf i).subset fun _ h => h.1.1) fun i _ j _ hij =>
-      (hd hij).mono (fun _ h => h.1.1) fun _ h => h.1.1]
+    rw [sum_ncard_eq _ _ (fun i => (hVf i).subset (inter_subset_left.trans inter_subset_left)) fun i _ j _ hij =>
+      (hd hij).mono (inter_subset_left.trans inter_subset_left) (inter_subset_left.trans inter_subset_left)]
     refine ncard_le_ncard (hZV.trans fun x hx => ?_) ((Finset.univ.finite_toSet).biUnion fun i _ => (hVf i).subset fun _ h => h.1.1)
     obtain ⟨i, hi⟩ := mem_iUnion.1 hx
     exact mem_iUnion₂.2 ⟨i, Finset.mem_univ i, hi⟩

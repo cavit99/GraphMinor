@@ -80,13 +80,13 @@ theorem gm06VertexValency_eq_endpoint_count {α : Type u} {β : Type v} [Decidab
   have hN : N.ncard =
       ({i : Fin pairs.length | (pairs[i.val].1 = a ∧ pairs[i.val].2 ≠ a) ∨
         (pairs[i.val].2 = a ∧ pairs[i.val].1 ≠ a)} : Set (Fin pairs.length)).ncard := by
-    rw [ncard_edge_labels edge (fun _ h => h.1)]
+    rw [ncard_edge_labels edge (fun _ (h : _ ∈ N) => h.1)]
     congr 1
     ext i
     simpa only [N, mem_ofPred_eq, (edge i).property, true_and] using hnon i
   have hL : L.ncard =
       ({i : Fin pairs.length | pairs[i.val].1 = a ∧ pairs[i.val].2 = a} : Set (Fin pairs.length)).ncard := by
-    rw [ncard_edge_labels edge (fun _ h => h.1)]
+    rw [ncard_edge_labels edge (fun _ (h : _ ∈ L) => h.1)]
     congr 1
     ext i
     simpa only [L, mem_ofPred_eq, (edge i).property, true_and] using hloop i

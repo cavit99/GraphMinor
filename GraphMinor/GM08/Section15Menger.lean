@@ -257,7 +257,7 @@ theorem subGraph_le (fr : τ.Framing X) (A : Set S) (hA : IsClosed A) :
 
 /-- The sub-graft of `X` cut out by laminar hoops `H₁, H₂`, with graph `fr.subGraph Σ(H₁, H₂)` and
 root set `(H₁ ∪ H₂)`-vertices. -/
-def subGraft (fr : τ.Framing X) {H₁ H₂ : Set S} (hlam : AreLaminarHoops H₁ H₂) : Graft α β where
+noncomputable def subGraft (fr : τ.Framing X) {H₁ H₂ : Set S} (hlam : AreLaminarHoops H₁ H₂) : Graft α β where
   G := fr.subGraph (cylinderBetween H₁ H₂) (isClosed_cylinderBetween hlam)
   T := fr.vertsIn H₁ ∪ fr.vertsIn H₂
   T_subset := union_subset
@@ -915,7 +915,7 @@ theorem Tube.hasDisjointPaths_subTube_of_forall_hoop_ncard_ge {S : Type w} [Topo
       ∃ z ∈ Z₁ \ X₀, ∃ p : K₀.Walk z u, (∀ w ∈ p.support, w ∈ Γ'Z.V \ X₀) ∧ p.length = n
     have hne : ∀ u ∈ K, ∃ n, P_rk u n := fun u ⟨_, z, hz, p, hp⟩ => ⟨_, z, hz, p, hp, rfl⟩
     let ρ : cap.Z → ℕ := fun u => sInf {n | P_rk u n}
-    have hρ : ∀ u ∈ K, P_rk u (ρ u) := fun u hu => Nat.sInf_mem (hne u hu)
+    have hρ : ∀ u ∈ K, P_rk u (ρ u) := fun u hu => Nat.sInf_mem (s := {n | P_rk u n}) (hne u hu)
     have hKsub : K ⊆ Γ'Z.V \ X₀ := Thomas.sepCompLeft_subset_sdiff _ _ _ _
     have hedge : ∀ e ∈ Γ'Z.E, ∀ u ∈ K, u ∈ closure e → ∀ w ∈ Γ'Z.V, w ∈ closure e → w ∈ K ∪ X₀ :=
       fun e he u hu hue w hw hwe => by

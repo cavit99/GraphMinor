@@ -485,7 +485,7 @@ theorem exists_tame_pair {Y : Type u} [MetricSpace Y] (G : List (𝕀 → Y)) (h
   obtain ⟨L, hL1, hL2, hL3⟩ := hcut
   have hLG : ∀ g ∈ L, range g ⊆ G₀ := fun g hg => by
     rw [← hL2]
-    exact subset_biUnion_of_mem (u := fun g : 𝕀 → Y => range g) hg
+    exact fun x hx => mem_iUnion₂.mpr ⟨g, hg, hx⟩
   let La := L.filter fun g => (range g ∩ range a).Nonempty
   let Lb := L.filter fun g => (range g ∩ range b).Nonempty
   have hLa : ∀ g ∈ La, g ∈ L ∧ (range g ∩ range a).Nonempty := fun g hg => by

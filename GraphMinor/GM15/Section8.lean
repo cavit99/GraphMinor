@@ -116,7 +116,7 @@ private theorem edgeSet_subgraphOfSubhypergraph {G : Graph α β} {hV : V(G).Fin
     {H : Hypergraph α β} (hH : H ≤ Hypergraph.ofGraph G hV hE) :
     E(subgraphOfSubhypergraph G H) = H.edgeSet := by
   ext e
-  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+  simp only [subgraphOfSubhypergraph, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
   refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
   have heG : e ∈ E(G) := hH.edgeSet_subset he
   obtain ⟨x, y, hlink⟩ := exists_isLink_of_mem_edgeSet heG

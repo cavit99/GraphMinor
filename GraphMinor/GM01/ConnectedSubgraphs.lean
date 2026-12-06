@@ -334,7 +334,7 @@ theorem theorem_2_3_simple {θ m n : ℕ} (hθ : 6 ≤ θ) (heven : Even θ)
       hPB_meet hP_ord
   intro M
   induction M using Nat.strong_induction_on with
-  | h M ih =>
+  | ind M ih =>
     intro m G P B hM hG_fin hG hP_in hP_disj hB_le hB_conn hB_disj hPB_meet hP_ord
     by_contra! h_contra
     obtain ⟨hm_ge, hn_ge⟩ := h_contra

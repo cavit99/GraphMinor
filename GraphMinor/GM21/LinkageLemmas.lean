@@ -448,7 +448,7 @@ lemma exists_two_deg_one_of_edgeSet_nonempty {P : Hypergraph α β}
     this H₀.edgeSet.ncard H₀ hH₀P rfl hH₀_ne
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro H hHP hn hne
     obtain ⟨a, haV, ha1⟩ := hdeg1 H hHP hne
     obtain ⟨e₀, he₀_eq⟩ := ncard_eq_one.mp ha1
@@ -670,7 +670,7 @@ lemma isPathGraph_one_le_ncard_incidentEdges {P : Hypergraph α β} (hP : IsPath
       | @cons _ b _ hadj _ =>
         rcases hadj with ⟨_, e', hz_e', _⟩
         exact ⟨e', P.edge_mem_of_inc hz_e', hz_e'⟩
-  exact (ncard_pos (P.edgeSet_finite.subset fun _ h => h.1)).mpr hinc_ne
+  exact (ncard_pos (P.edgeSet_finite.sep _)).mpr hinc_ne
 
 /-- **Structure of an edge-nonempty path graph:** `P` has exactly two distinct terminals `a ≠ b`,
 each of degree `1`, and every other vertex of `P` has degree `2`. -/
@@ -700,7 +700,7 @@ lemma isPathGraph_of_edgeSet_nonempty {P : Hypergraph α β} (hP : IsPathGraph P
       · exact ⟨hb, by omega⟩
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro Q hQ hn hQ_ne
     obtain ⟨a, haV, ha1⟩ := hQ.2.2.2.2.2.2 Q le_rfl hQ_ne
     obtain ⟨e₀, he₀_eq⟩ := ncard_eq_one.mp ha1

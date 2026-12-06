@@ -1265,7 +1265,7 @@ theorem cocInt_reparam {φ : X → X → A} (hφ : IsCoc φ) {γ : ℝ → X} (h
   have hH : ContinuousOn (fun p : ℝ × ℝ => H p.1 p.2) (Icc 0 1 ×ˢ Icc 0 1) := by
     refine hγ.comp ?_ ?_
     · exact ((continuous_const.sub continuous_fst).continuousOn.mul
-        (hτ.comp continuous_snd.continuousOn fun p hp => hp.2)).add
+        (hτ.comp continuous_snd.continuousOn fun p (hp : p ∈ Icc 0 1 ×ˢ Icc 0 1) => hp.2)).add
         (continuous_fst.mul continuous_snd).continuousOn
     · rintro ⟨s, u⟩ ⟨hs, hu⟩
       have ht := hτm u hu

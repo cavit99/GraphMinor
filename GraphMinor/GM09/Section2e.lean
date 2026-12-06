@@ -1281,7 +1281,7 @@ theorem Society.exists_subpath_crosses_disjoint_bar (S' : Society α β)
         S'.Ω.Crosses a₁' b₁' a₂ b₂ := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro P u v hPQ₁ hP hcard hc
       by_cases hhit : ∃ z ∈ V(P) ∩ S'.Ω.bar, z ≠ u ∧ z ≠ v
       · obtain ⟨z, ⟨hzP, hz_bar⟩, hzu, hzv⟩ := hhit
@@ -3427,7 +3427,7 @@ theorem exists_induced_catches_path_of_three_connected (S : Society α β)
           (∃ Q : Graph α β, IsGraphPathWithEnds S.G Q s t ∧ Avoids Q V(H')) → H' = H_m := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro H hGood hmeas
       by_cases hmax : ∀ H' : Graph α β, H ≤ H' → H' ≤ S.G → Catches Z H' →
           (∃ Q : Graph α β, IsGraphPathWithEnds S.G Q s t ∧ Avoids Q V(H')) → H' = H
@@ -3793,7 +3793,7 @@ theorem exists_induced_catches_path_of_three_connected_nonempty (S : Society α 
           (∃ Q : Graph α β, IsGraphPathWithEnds S.G Q s t ∧ Avoids Q V(H')) → H' = H_m := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro H hGood hmeas
       by_cases hmax : ∀ H' : Graph α β, H ≤ H' → H' ≤ S.G → Catches Z H' →
           (∃ Q : Graph α β, IsGraphPathWithEnds S.G Q s t ∧ Avoids Q V(H')) → H' = H
@@ -4000,7 +4000,7 @@ theorem exists_simple_reduction (S : Society α β)
     h E(S.G).ncard S rfl hconn hnocross hnotripod
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro S' hn hconn' hnocross' hnotripod'
     by_cases hG_loopless : ∀ x : α, ¬ S'.G.Adj x x
     · by_cases hG_simple : ∀ e₁ e₂ x y, S'.G.IsLink e₁ x y → S'.G.IsLink e₂ x y → e₁ = e₂
@@ -4969,7 +4969,7 @@ theorem exists_disc_drawing_of_isSimpleReduction :
         ∀ v : V(S.G), (Γ.iso.vertexEquiv v).1 = ν v.1 := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro S₀ S hred hn L hL θ hθ
     by_cases hE₀ : E(S₀.G).Nonempty
     · obtain ⟨s, hs₀, t, ht₀, hst, P, hP₀, hP_ind₀, hP_bar₀, hcatch₀⟩ :=

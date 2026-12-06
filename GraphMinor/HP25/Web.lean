@@ -96,7 +96,7 @@ def U : Set ℂ :=
   φ.pt '' R ∪ ⋃ u ∈ R, ⋃ v ∈ R, ⋃ (_ : G.Adj u v), φ.line u v
 
 /-- The faces of the embedding: the components of the complement of the drawn set. -/
-def faces : Set (Set ℂ) :=
+noncomputable def faces : Set (Set ℂ) :=
   componentsIn (univ \ φ.U)
 
 /-- The image of a cyclic list of vertices `x₁ … x_k`: the union of the lines

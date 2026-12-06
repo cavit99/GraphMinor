@@ -94,7 +94,7 @@ namespace IsEdgeChart
 variable {H : Drawing S} {γ : I → S} {t₀ a b : I} {G : ℂ → S}
 
 /-- The closed disc of the chart. -/
-def disc (_ : IsEdgeChart H γ t₀ G a b) : Set S := G '' closedBall 0 1
+noncomputable def disc (_ : IsEdgeChart H γ t₀ G a b) : Set S := G '' closedBall 0 1
 
 section
 
@@ -154,9 +154,9 @@ theorem conj (c : IsEdgeChart H γ t₀ G a b) :
   · intro z hz
     rw [c.mem_U _ (hnorm z hz)]
     simp
-  · rw [hset _ fun z hz => hz.2]
+  · rw [hset {z | z ∈ ball (0 : ℂ) 1 ∧ z.im = 0} fun z hz => hz.2]
     exact c.ball_eq
-  · rw [hset _ fun z hz => hz.2]
+  · rw [hset {z | z ∈ closedBall (0 : ℂ) 1 ∧ z.im = 0} fun z hz => hz.2]
     exact c.closed_eq
   · simpa using c.ends
 
@@ -734,7 +734,7 @@ theorem zone_step (hS : IsClosedSurface S) (c : IsEdgeChart H γ t₀ G a b)
         · refine Or.inr ?_
           have : γ y ∈ γ '' Ioo a b := ⟨y, ⟨c.left.trans_le (not_lt.mp hyt), hy.2⟩, rfl⟩
           rw [← c.ball_eq] at this
-          exact image_mono (fun z hz => hz.1) this
+          exact image_mono (sep_subset _ _) this
     · refine union_subset (zone_mono _ _ _ _ (c.right.le)) ?_
       rintro _ ⟨z, hz, rfl⟩
       by_cases him : z.im = 0
@@ -870,11 +870,11 @@ theorem zone_step (hS : IsClosedSurface S) (c : IsEdgeChart H γ t₀ G a b)
       · exact ⟨⟨z, hz.1, rfl⟩, hpqA (hcase (ball_subset_closedBall hz.1) hz.2.ne)⟩
       · have : γ y ∈ γ '' Ioo a b := ⟨y, ⟨hy.1, hy.2.trans c.right⟩, rfl⟩
         rw [← c.ball_eq] at this
-        exact ⟨image_mono (fun z hz => hz.1) this, Or.inr ⟨y, ⟨hs.trans hy.1, hy.2⟩, rfl⟩⟩
+        exact ⟨image_mono (sep_subset _ _) this, Or.inr ⟨y, ⟨hs.trans hy.1, hy.2⟩, rfl⟩⟩
       · exact ⟨⟨z, hz.1, rfl⟩, hpqA (hcase (ball_subset_closedBall hz.1) hz.2.ne')⟩
       · have : γ y ∈ γ '' Ioo a b := ⟨y, ⟨hy.1, hy.2.trans c.right⟩, rfl⟩
         rw [← c.ball_eq] at this
-        exact ⟨image_mono (fun z hz => hz.1) this, Or.inr ⟨y, ⟨hs.trans hy.1, hy.2⟩, rfl⟩⟩
+        exact ⟨image_mono (sep_subset _ _) this, Or.inr ⟨y, ⟨hs.trans hy.1, hy.2⟩, rfl⟩⟩
   have hBlc : IsPreconnected (G '' Bl) :=
     (((convex_ball _ _).inter (convex_halfSpace_im_lt 0)).isPreconnected).image _
       (c.cont.mono fun _ h => ball_subset_closedBall h.1)
@@ -1004,7 +1004,7 @@ theorem zone_right (hS : IsClosedSurface S) {s t : I} (hst : s < t)
     intro y hy
     obtain ⟨x, hx₁, hx₂⟩ := mem_closure_iff.mp hmc _ isOpen_Ioi hy
     exact ⟨x, hx₂, hx₁⟩
-  have hm : IsOpenDisc (zone p q γ s m) := d.zone_limit hS hsm (fun x hx => hx.2) hle hsup
+  have hm : IsOpenDisc (zone p q γ s m) := d.zone_limit hS hsm (fun x (hx : x ∈ T) => hx.2) hle hsup
   by_cases hm1 : m = 1
   · exact hm1 ▸ hm
   have hm₀ : m ∈ Ioo (0 : I) 1 :=

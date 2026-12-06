@@ -55,7 +55,7 @@ theorem exists_subtree_meeting_point [Fintype ι] [Nonempty J]
       ∃ i t, t ∈ A i ∧ ∀ j, (A i ∩ A j).Nonempty → t ∈ A j := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro κ _ hcard T hT A hN hconv
       by_cases hs : Subsingleton κ
       · obtain ⟨i⟩ := ‹Nonempty J›

@@ -1086,7 +1086,7 @@ theorem isArcMatching_of_isXMatching [T2Space S] {X : Set S} (hX : X ⊆ bd S)
       have h0' : {f ∈ G.E | G.VertexIncident v f ∧ (tilde f).ncard = 2}.ncard = 0 := by omega
       omega
     obtain ⟨e, he, hinc, -⟩ :=
-      (ncard_pos (G.finite_edges.subset fun _ hf => hf.1)).mp h_pos
+      (ncard_pos (G.finite_edges.sep _)).mp h_pos
     exact ⟨closure e, mem_image_of_mem closure he, hinc.2.2⟩
   refine ⟨⟨G.finite_edges.image closure, ?_, ?_, hV_sub⟩, ?_⟩
   · rintro _ ⟨e, he, rfl⟩
@@ -2461,7 +2461,7 @@ theorem move_one_point_on_cuff (hS : IsSurface S) {C U : Set S} (hC : IsCuff C) 
       have ha_ge : ∀ z ∈ F, z < u₀ → z ≤ a := fun z hz hzu =>
         Finset.le_max' _ _ (hFl_fin.mem_toFinset.mpr ⟨hz, hzu⟩)
       let F_right := insert (1 : ℝ) {z ∈ F | u₀ < z}
-      have hFr_fin : F_right.Finite := (hF_fin.subset (fun z hz => hz.1)).insert 1
+      have hFr_fin : F_right.Finite := (hF_fin.sep _).insert 1
       have hFr_ne : F_right.Nonempty := ⟨1, mem_insert 1 _⟩
       let b := hFr_fin.toFinset.min' (hFr_fin.toFinset_nonempty.mpr hFr_ne)
       have hb_mem : b ∈ F_right := hFr_fin.mem_toFinset.mp (Finset.min'_mem _ _)
@@ -2538,7 +2538,7 @@ theorem move_finite_set_on_cuff (hS : IsSurface S) {C U : Set S} (hC : IsCuff C)
       have hZ'card : Z'.ncard ≤ k := by
         have h1 : (insert x₀ Z').ncard ≤ k + 1 := by
           rwa [insert_sdiff_singleton, insert_eq_of_mem hx₀]
-        rw [ncard_insert_of_notMem (fun h => h.2 rfl) hZ'fin] at h1
+        rw [ncard_insert_of_notMem (fun (h : x₀ ∈ Z') => h.2 rfl) hZ'fin] at h1
         exact Nat.le_of_succ_le_succ h1
       obtain ⟨α₁, F₁, hF₁_sub, hF₁_0, hα₁_Z', hα₁_C, hα₁_out⟩ := ih hZ'C hZ'fin hZ'card
       have hα₁x₀ : α₁ x₀ ∈ C := hα₁_C x₀ (hZC hx₀)

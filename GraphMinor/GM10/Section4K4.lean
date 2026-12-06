@@ -159,8 +159,8 @@ theorem iso_branchWidth_le {H : Graph α' β'} {G : Graph α β} (φ : Iso H G)
         · rw [hτG_leaf ht₂, hv_eq] at hinc₂
           exact (iso_inc_iff φ ⟨τ t₂, hbd.bijOn.mapsTo ht₂⟩ vH).2 hinc₂
         · simp [f, vH.2, hv_eq]
-      exact (Set.ncard_le_ncard hSG_sub ((H_hyp.vertexSet_finite.subset fun _ h ↦ h.1).image f)).trans
-        (Set.ncard_image_le (H_hyp.vertexSet_finite.subset fun _ h ↦ h.1))
+      exact (Set.ncard_le_ncard hSG_sub ((H_hyp.vertexSet_finite.sep _).image f)).trans
+        (Set.ncard_image_le (H_hyp.vertexSet_finite.sep _))
     have hwG : branchDecompWidth G_hyp T τG ≤ branchWidth H_hyp := by
       rw [← hw_eq, branchDecompWidth_le_iff]
       intro e he

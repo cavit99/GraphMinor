@@ -2256,7 +2256,7 @@ private theorem isBridge_of_component {α : Type u} {β : Type v}
     simp [B]
   have hEB_eq : E(B) = E_B := by
     ext e
-    simp only [B, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+    simp only [B, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
     refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
     rcases he with heC | ⟨heG, u, huC, v, hvH, hlink⟩
     · obtain ⟨x, y, hxy⟩ := C.exists_isLink_of_mem_edgeSet heC
@@ -2289,7 +2289,7 @@ private theorem exists_bridge_of_mem_edgeSet {α : Type u} {β : Type v}
       have hVB : V(B) = {u, v} := by simp [B]
       have hEB : E(B) = {e} := by
         ext e'
-        simp only [B, edgeSet_restrict, mem_inter_iff, edgeSet_induce, mem_singleton_iff]
+        simp only [B, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce, mem_singleton_iff]
         refine ⟨fun h => h.2, ?_⟩
         rintro rfl
         exact ⟨⟨u, v, hlink, Or.inl rfl, Or.inr rfl⟩, rfl⟩
@@ -2447,12 +2447,12 @@ private theorem theorem_7_7_claim_1
       change e ∈ E(subgraphSUnion G {η.imageGraph, remainingBridgeUnion G H η d θ' μ r}) at he_G₀
       rw [edgeSet_subgraphSUnion hPair_le] at he_G₀
       change e ∈ E(eyeBridgeUnion G H η d θ' μ (r i)) at heJ
-      rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ hB => hB.1.2.1)] at heJ
+      rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ (hB : _ ∈ {B : Graph α β | IsBridge G η.imageGraph B ∧ (V(B) ∩ (η.vMap '' (H.V ∩ eyeAtomZone H d θ' μ (r i)))).Nonempty}) => hB.1.2.1)] at heJ
       obtain ⟨B₁, ⟨hB₁, z₁, hz₁B₁, u₁, ⟨hu₁H, hu₁Z₁⟩, rfl⟩, heB₁⟩ := mem_iUnion₂.mp heJ
       obtain ⟨Q, hQ, heQ⟩ := mem_iUnion₂.mp he_G₀
       rcases hQ with rfl | rfl
       · exact Set.disjoint_left.mp (isBridge_disjoint_edgeSet hB₁) heB₁ heQ
-      · rw [remainingBridgeUnion, edgeSet_subgraphSUnion (fun _ hB => hB.1.2.1)] at heQ
+      · rw [remainingBridgeUnion, edgeSet_subgraphSUnion (fun _ (hB : _ ∈ {B : Graph α β | IsBridge G η.imageGraph B ∧ Disjoint V(B) (⋃ i : Fin k, η.vMap '' (H.V ∩ eyeAtomZone H d θ' μ (r i)))}) => hB.1.2.1)] at heQ
         obtain ⟨B₀, ⟨hB₀, hB₀_disj⟩, heB₀⟩ := mem_iUnion₂.mp heQ
         have hVB_eq : V(B₁) = V(B₀) :=
           (isBridge_vertexSet_eq_of_inter hB₁ hB₀).2 e ⟨heB₁, heB₀⟩
@@ -2661,7 +2661,7 @@ private theorem exists_graphSeparation_of_mem_segregation {α : Type u} {β : Ty
   have hVB_eq : V(B) = V_B := by simp [B]
   have hEB_eq : E(B) = E_B := by
     ext e
-    simp only [B, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+    simp only [B, edgeSet_restrict, mem_inter_iff, Graph.edgeSet_induce]
     refine ⟨fun h => h.2, fun ⟨heG₀, he_not_A⟩ => ⟨?_, ⟨heG₀, he_not_A⟩⟩⟩
     have he_union : e ∈ E(subgraphSUnion G₀ ((fun S' : Society α β => S'.G) '' S_seg)) := by
       rw [hSeg.union_eq]
@@ -2821,8 +2821,8 @@ theorem theorem_7_7_proof
       (((hType_i j).1.le B hBj.1).vertexSet_mono hv)
   -- Claim (2): `S_final` is a graph segregation of `G`.
   have hFin_final : S_final.Finite :=
-    (hThree.1.finite.subset fun _ h => h.1).union
-      (finite_iUnion fun i => (hType_i i).1.finite.subset fun _ h => h.1)
+    (hThree.1.finite.subset fun _ (h : _ ∈ S') => h.1).union
+      (finite_iUnion fun i => (hType_i i).1.finite.subset fun _ (h : _ ∈ S_seg' i) => h.1)
   have hLe_final : ∀ B ∈ S_final, B.G ≤ G := by
     rintro B (hB_S' | hB_i)
     · exact (hThree.1.le B hB_S'.1).trans hG₀_le
@@ -2909,14 +2909,14 @@ theorem theorem_7_7_proof
                   refine Set.disjoint_left.mpr fun z hzB hz_u => ?_
                   obtain ⟨i, hz_i⟩ := mem_iUnion.mp hz_u
                   have he_Ji : e ∈ E(eyeBridgeUnion G H η d θ' μ (r i)) := by
-                    rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ hB' => hB'.1.2.1)]
+                    rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ (hB' : _ ∈ {B : Graph α β | IsBridge G η.imageGraph B ∧ (V(B) ∩ (η.vMap '' (H.V ∩ eyeAtomZone H d θ' μ (r i)))).Nonempty}) => hB'.1.2.1)]
                     exact mem_iUnion₂.mpr ⟨B, ⟨hB, z, hzB, hz_i⟩, heB⟩
                   have he_star : e ∈ E((D i).soc_star.G) := by
                     rw [(D i).soc_star_G, edgeSet_subgraphUnion (hJi_le i) (hPi_le i)]
                     exact Or.inl he_Ji
                   exact hex_i_e i he_star
                 have he_J₀ : e ∈ E(remainingBridgeUnion G H η d θ' μ r) := by
-                  rw [remainingBridgeUnion, edgeSet_subgraphSUnion (fun _ hB' => hB'.1.2.1)]
+                  rw [remainingBridgeUnion, edgeSet_subgraphSUnion (fun _ (hB' : _ ∈ {B : Graph α β | IsBridge G η.imageGraph B ∧ Disjoint V(B) (⋃ i : Fin k, η.vMap '' (H.V ∩ eyeAtomZone H d θ' μ (r i)))}) => hB'.1.2.1)]
                   exact mem_iUnion₂.mpr ⟨B, ⟨hB, hB_disj⟩, heB⟩
                 exact (le_subgraphSUnion hPair_le (Or.inr rfl)).edgeSet_mono he_J₀
             have he_u : e ∈ E(subgraphSUnion G₀ ((fun A : Society α β => A.G) '' S₀)) := by
@@ -3080,7 +3080,7 @@ theorem theorem_7_7_proof
       rw [(D i).soc_star_G, edgeSet_subgraphUnion (hJi_le i) (hPi_le i)] at he₀_star
       have he₀_P : η.eMap e₀ ∈ E(arrangementPullbackGraph G₀ S₀ α₀_disc α₀_pt (D i).Δ) := by
         rcases he₀_star with he₀_J | he₀_P
-        · rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ hB => hB.1.2.1)] at he₀_J
+        · rw [eyeBridgeUnion, edgeSet_subgraphSUnion (fun _ (hB : _ ∈ {B : Graph α β | IsBridge G η.imageGraph B ∧ (V(B) ∩ (η.vMap '' (H.V ∩ eyeAtomZone H d θ' μ (r i)))).Nonempty}) => hB.1.2.1)] at he₀_J
           obtain ⟨B, ⟨hB, _⟩, he₀_B⟩ := mem_iUnion₂.mp he₀_J
           exact False.elim (Set.disjoint_left.mp (isBridge_disjoint_edgeSet hB)
             he₀_B (η.bijOn_e.mapsTo he₀_H))

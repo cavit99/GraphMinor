@@ -352,7 +352,7 @@ lemma exists_spanning_subcubicTree {K : Graph α β}
         T'.ValidIn K ∧ ∀ z : α, Nonempty (GraphWalk K v₀ z) → z ∈ T'.verts := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro T hT hv₀T hcard
       by_cases hall : ∀ z : α, Nonempty (GraphWalk K v₀ z) → z ∈ T.verts
       · exact ⟨T, hT, hall⟩

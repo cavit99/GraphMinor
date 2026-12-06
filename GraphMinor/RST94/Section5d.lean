@@ -200,7 +200,7 @@ theorem shadow_touch [Fintype ι] [Fintype κ] {G₂ : Hypergraph α β} {y y' :
       · subst hij
         exact hE₄ j x h₂ hxw
       · exact disjoint_left.1 (hs.disj (i := b j) (j := b i) fun e => hij (hb e)) h₁ hxD
-  refine ⟨P, C, ⟨fun i => ?_, fun i t ht htG => ?_, fun i j hij => disjoint_left.2 fun t ht ht' => ?_⟩, conn_union_iUnion hC₀ hE₁ fun i => (hE₂ i).mono fun _ h => ⟨h.2, h.1⟩, fun x hx => ?_, fun x hx hxG => ?_, fun i => ⟨fun x hx hxC => ?_, ?_⟩⟩
+  refine ⟨P, C, ⟨fun i => ?_, fun i t ht htG => ?_, fun i j hij => disjoint_left.2 fun t ht ht' => ?_⟩, conn_union_iUnion hC₀ hE₁ fun i => by rw [Set.inter_comm]; exact hE₂ i, fun x hx => ?_, fun x hx hxG => ?_, fun i => ⟨fun x hx hxC => ?_, ?_⟩⟩
   · exact (hw₁ i).concat (fun h => hyoff _ _ (hw₃ i _ h)) _
   · rcases (hPs i t).1 ht with h | h
     · exact absurd htG (hs.off _ t (hw₃ i t h))

@@ -124,7 +124,7 @@ theorem isCompletedHeart_of (hd : χ.IsDisjoint) {X : Place χ} {Ω' : Type*} [P
   have hdom := hh.dom_eq
   rw [hcore] at hV hE hdom
   have hdomG : (GM18.toPartialPatchwork (X.P.toPatchwork hd)).dom = X.P.Γ.E := rfl
-  rw [hdomG, inter_eq_left.mpr fun e he ↦ he.1] at hdom
+  rw [hdomG, inter_eq_left.mpr fun e (he : e ∈ X.L.M.edgeSet) ↦ he.1] at hdom
   have hmem : ∀ {f}, f ∈ X.L.M.edgeSet →
       f ∈ (GM18.rootedLocationCore (GM18.toPartialPatchwork (X.P.toPatchwork hd)).G
         X.L.rooted).edgeSet := fun {f} hf ↦ by rw [hcore]; exact hf

@@ -340,10 +340,10 @@ theorem chordMapDisc_one (n : ℕ) (a b : Option (Fin n)) :
   dsimp [chordMapC]
   simp
 
-def closedChord (n : ℕ) (a b : Option (Fin n)) : Set ClosedUnitDisc :=
+noncomputable def closedChord (n : ℕ) (a b : Option (Fin n)) : Set ClosedUnitDisc :=
   range (chordMapDisc n a b)
 
-def openChord (n : ℕ) (a b : Option (Fin n)) : Set ClosedUnitDisc :=
+noncomputable def openChord (n : ℕ) (a b : Option (Fin n)) : Set ClosedUnitDisc :=
   chordMapDisc n a b '' {u : 𝕀 | 0 < (u : ℝ) ∧ (u : ℝ) < 1}
 
 theorem isClosed_closedChord (n : ℕ) (a b : Option (Fin n)) :
@@ -2975,7 +2975,7 @@ theorem theorem_9_2_shapes_explicit
   obtain ⟨e₀, _⟩ := exists_edge_of_isTangle h𝒯 (by omega)
   obtain ⟨Γ', ιV', ιE', hΓ'_proper, hV'_bd, hιV'_N, hiso⟩ :=
     exists_drawing_of_internal_cells (Γ'_sub := Γ'_sub) hS hG hport
-      (fun _ h => h.1) (fun _ h => h.2.1)
+      (fun _ (h : _ ∈ ℐ) => h.1) (fun _ (h : _ ∈ ℐ) => h.2.1)
       hℐ_card hℐ_draw (Classical.arbitrary α) e₀ rfl rfl
       (fun e he w => ⟨fun h => h.2, fun h => ⟨he, h⟩⟩)
   have hge2_Γ' : ∀ C ∈ cuffs S, 2 ≤ (Γ'.V ∩ C).ncard := by
@@ -3642,7 +3642,7 @@ theorem theorem_9_2_shapes_explicit
   refine ⟨L ∩ G', (theorem_2_3_proof hL.1.1 hsep_A₀G').2 hL.1, (theorem_2_2_proof hL.1.1 hsep_A₀G').1, ?_⟩
   have hterm_sub := (theorem_2_2_proof hL.1.1 hsep_A₀G').2
   have hfin_union : ((terminals L \ A₀.vertexSet) ∪ (A₀ ∩ G').vertexSet).Finite :=
-    ((L.vertexSet_finite.subset fun _ h => h.1).sdiff).union (A₀ ∩ G').vertexSet_finite
+    ((L.vertexSet_finite.sep _).sdiff).union (A₀ ∩ G').vertexSet_finite
   have hterm_fin : (terminals L).Finite := L.vertexSet_finite.subset fun _ h => h.1
   calc (terminals (L ∩ G')).ncard
       ≤ ((terminals L \ A₀.vertexSet) ∪ (A₀ ∩ G').vertexSet).ncard :=

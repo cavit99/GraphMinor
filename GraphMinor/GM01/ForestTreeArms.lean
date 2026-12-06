@@ -44,7 +44,7 @@ theorem forestTreeArm_reachable_centre {γ : ℕ} {k : Fin 3} {v : ForestTreeVer
     (hv : v ∈ forestTreeArm γ k) :
     Relation.ReflTransGen ((forestTreeGraph γ).induce (forestTreeArm γ k)).Adj v none := by
   induction hd : forestTreeDepth v using Nat.strong_induction_on generalizing v with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : v = none
     · subst v
       exact .refl

@@ -144,7 +144,7 @@ theorem eq_of_weight_eq (F F' : Drawing Shat) (hF : F.IsCircuitOf D.rad.G) (hF' 
     have split : ∀ {s t : Set (Set Shat)}, s.Finite → ∑ᶠ e ∈ s, D.tb.wtE e =
         ∑ᶠ e ∈ s ∩ t, D.tb.wtE e + ∑ᶠ e ∈ s \ t, D.tb.wtE e := by
       intro s t hs
-      rw [← finsum_mem_union (disjoint_left.mpr fun e h₁ h₂ ↦ h₂.2 h₁.2) (hs.inter_of_left _)
+      rw [← finsum_mem_union (disjoint_sdiff_right.mono_left inter_subset_right) (hs.inter_of_left _)
         hs.diff, inter_union_diff]
     have e₁ := split (s := F'.E) (t := F.E) F'.finite_edges
     have e₂ := split (s := F.E) (t := F'.E) F.finite_edges

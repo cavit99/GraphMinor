@@ -41,7 +41,7 @@ theorem edgeRoutes_suppress {α : Type u} {β : Type v} {k : ℕ}
   have hends : ∀ i, (ends i).1 ∈ V(H) ∧ (ends i).2 ∈ V(H) :=
     fun i => ⟨(hH i).left_mem, (hH i).right_mem⟩
   induction hsize : (V(K) \ V(H)).ncard using Nat.strong_induction_on generalizing K inner W with
-  | h n ih =>
+  | ind n ih =>
     by_cases hex : ∃ i, inner i ≠ []
     · obtain ⟨i, hiNon⟩ := hex
       obtain ⟨x, rest, hi⟩ := List.exists_cons_of_ne_nil hiNon

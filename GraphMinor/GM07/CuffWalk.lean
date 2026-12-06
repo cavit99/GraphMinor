@@ -133,8 +133,8 @@ theorem exists_walk_between_cuffs (hS : IsSurface S) [ConnectedSpace S] {C C' : 
   let Q : Set S := (bd S \ C) ∪ (K.V \ reachFrom K C) ∪ ⋃ e ∈ EQ, closure e
   have hfinE : K.E.Finite := K.finite_edges
   have hfinV : K.V.Finite := K.finite_V
-  have hPc : IsClosed P := ((hclc C hC).union (hfinV.subset (reachFrom_subset K C)).isClosed).union ((hfinE.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure)
-  have hQc : IsClosed Q := (hbdC.union (hfinV.subset sdiff_subset).isClosed).union ((hfinE.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure)
+  have hPc : IsClosed P := ((hclc C hC).union (hfinV.subset (reachFrom_subset K C)).isClosed).union ((hfinE.subset fun e (he : e ∈ EP) => he.1).isClosed_biUnion fun _ _ => isClosed_closure)
+  have hQc : IsClosed Q := (hbdC.union (hfinV.subset sdiff_subset).isClosed).union ((hfinE.subset fun e (he : e ∈ EQ) => he.1).isClosed_biUnion fun _ _ => isClosed_closure)
   have ha : ∀ z ∈ P, z ∈ K.V → z ∈ reachFrom K C := by
     rintro z ((h | h) | h) hv
     · exact hVC z hv h
@@ -321,7 +321,7 @@ theorem exists_walk_between_cuffs (hS : IsSurface S) [ConnectedSpace S] {C C' : 
   obtain ⟨c₂, hc₂⟩ : C'.Nonempty := by
     obtain ⟨x, hx, rfl⟩ := hC'
     exact ⟨x, mem_connectedComponentIn hx⟩
-  refine not_split_of_isOpenDisc hOdisc ((hj.isClosedMap _ hPc).union (hclosedD fun D hD => hD.1)) ((hj.isClosedMap _ hQc).union (hclosedD fun D hD => hD.1)) hdisjoint hunion ⟨j c, .inl ⟨c, .inl (.inl hc'), rfl⟩⟩ ?_
+  refine not_split_of_isOpenDisc hOdisc ((hj.isClosedMap _ hPc).union (hclosedD (sep_subset _ _))) ((hj.isClosedMap _ hQc).union (hclosedD (sep_subset _ _))) hdisjoint hunion ⟨j c, .inl ⟨c, .inl (.inl hc'), rfl⟩⟩ ?_
   exact ⟨j c₂, .inl ⟨c₂, .inl (.inl ⟨hsubc C' hC' hc₂, fun h => hne (GM17.cuffs_disjoint_eq hC hC' h hc₂)⟩), rfl⟩⟩
 
 /-- The set off a proper graph is not empty. -/

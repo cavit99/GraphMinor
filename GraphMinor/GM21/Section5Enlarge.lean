@@ -229,7 +229,7 @@ theorem incidentEdges_mapHypergraph_ncard {G A : Hypergraph α₁ β₁} {fV : �
     {v : α₁} (hv : v ∈ A.vertexSet) :
     (incidentEdges (mapHypergraph fV fE A) (fV v)).ncard = (incidentEdges A v).ncard := by
   rw [incidentEdges_mapHypergraph hA hinjV hv]
-  exact (hinjE.mono (fun _ h ↦ hA.edgeSet_subset h.1)).ncard_image
+  exact (hinjE.mono (fun _ (h : _ ∈ incidentEdges A v) ↦ hA.edgeSet_subset h.1)).ncard_image
 
 theorem vertexDegree_mapHypergraph {G A : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     (hA : A ≤ G) (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet)
@@ -258,7 +258,7 @@ theorem vertexDegree_mapHypergraph {G A : Hypergraph α₁ β₁} {fV : α₁ �
       rw [ends_mapHypergraph hA hinjE he.1]
       exact hsub.image fV
   rw [hloop_eq]
-  exact (hinjE.mono (fun _ h ↦ hA.edgeSet_subset h.1.1)).ncard_image
+  exact (hinjE.mono (by intro _ h; exact hA.edgeSet_subset h.1.1)).ncard_image
 
 theorem skeleton_adj_mapHypergraph {G A : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     (hA : A ≤ G) (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet)
@@ -618,7 +618,7 @@ theorem isVitalPLinkage_mapHypergraph {G L : Hypergraph α₁ β₁} {fV : α₁
   rw [isVitalLinkage_mapHypergraph hL hinjV hinjE,
     isLinkage_mapHypergraph hL hinjV hinjE,
     terminals_mapHypergraph hL hinjV hinjE,
-    (hinjV.mono (fun _ h ↦ hL.vertexSet_subset h.1)).ncard_image]
+    (hinjV.mono (fun _ (h : _ ∈ terminals L) ↦ hL.vertexSet_subset h.1)).ncard_image]
 
 theorem hasVitalPLinkage_mapHypergraph {G : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     {p : ℕ} (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet) :

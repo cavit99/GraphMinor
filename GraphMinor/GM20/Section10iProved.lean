@@ -23,7 +23,7 @@ theorem two_cells_of_87 {G : Hypergraph α β} {π : Portrayal G}
     (h₈₇ : ∀ n ∈ π.Γ.N, 2 ≤ {c ∈ starCells π.Γ | n ∈ tilde c}.ncard) :
     ∀ n ∈ π.Γ.N, ∃ c₁ ∈ π.Γ.C, ∃ c₂ ∈ π.Γ.C, c₁ ≠ c₂ ∧ n ∈ tilde c₁ ∧ n ∈ tilde c₂ := by
   intro n hn
-  obtain ⟨c₁, c₂, h₁, h₂, hne⟩ := (Set.one_lt_ncard_iff (π.Γ.finite_cells.subset
+  obtain ⟨c₁, c₂, h₁, h₂, hne⟩ := (Set.one_lt_ncard_iff (π.Γ.finite_cells.subset (t := {c ∈ starCells π.Γ | n ∈ tilde c})
     fun c hc ↦ hc.1.1)).mp (h₈₇ n hn)
   exact ⟨c₁, h₁.1.1, c₂, h₂.1.1, hne, h₁.2, h₂.2⟩
 

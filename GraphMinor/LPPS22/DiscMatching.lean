@@ -227,7 +227,7 @@ private theorem straighten_disc_matching_convex :
         (∀ i : Fin n, α '' A i = segment ℝ (u i) (v i)) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro K hK_sub hK_conv hK_cl hK_int A u v huv hA_sub hA_line hA_bd hA_disj hu_sph hv_sph hseg_int
     classical
     cases n with

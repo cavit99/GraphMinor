@@ -292,7 +292,7 @@ theorem UniqSystem.deleteFirst [Nonempty β] (hU : UniqSystem K Y Z k) (hYf : Y.
   have hkpos : 1 ≤ k := by
     rw [← hY]; exact Nat.one_le_iff_ne_zero.2 (ncard_ne_zero_of_mem hvY hYf)
   have hY₁k : (insert (c v 1) (Y \ {v})).ncard = k := by
-    rw [ncard_insert_of_notMem (fun h ↦ hv₁Y h.1) (hYf.subset sdiff_subset),
+    rw [ncard_insert_of_notMem (fun (h : c v 1 ∈ Y \ {v}) ↦ hv₁Y h.1) (hYf.subset sdiff_subset),
       ncard_sdiff_singleton_of_mem hvY, hY]
     omega
   have hY₁f : (insert (c v 1) (Y \ {v})).Finite := (hYf.subset sdiff_subset).insert _
@@ -503,7 +503,7 @@ theorem UniqSystem.deleteSet [Nonempty β] : ∀ (R : Finset α) {K : Hypergraph
         · rintro ⟨h, h'⟩; exact ⟨h, fun e ↦ hvZ (e ▸ h), h'⟩
       rw [← hZe] at h1
       have hcard : (insert v₁ (Y' \ {v})).ncard = k' := by
-        rw [ncard_insert_of_notMem (fun h ↦ hv₁ h.1) (hY'f.subset sdiff_subset),
+        rw [ncard_insert_of_notMem (fun (h : v₁ ∈ Y' \ {v}) ↦ hv₁ h.1) (hY'f.subset sdiff_subset),
           ncard_sdiff_singleton_of_mem hvY', hY']
         have : 1 ≤ k' := by
           rw [← hY']; exact Nat.one_le_iff_ne_zero.2 (ncard_ne_zero_of_mem hvY' hY'f)
@@ -1025,7 +1025,7 @@ theorem UniqSystem.addFirst [Nonempty β] {Y₁ : Set α} {v v' : α} {g : β}
   obtain ⟨hF₂, hV₂, hE₂⟩ := (hF.1.mono hK₁K).extend hv'Y₁ hvK hvF hg
     (by rw [hge, hc0 v' hv'Y₁])
   have hYc : (insert v (Y₁ \ {v'})).ncard = k := by
-    rw [ncard_insert_of_notMem (fun h ↦ hvY₁ h.1) (hY₁f.subset sdiff_subset),
+    rw [ncard_insert_of_notMem (fun (h : v ∈ Y₁ \ {v'}) ↦ hvY₁ h.1) (hY₁f.subset sdiff_subset),
       ncard_sdiff_singleton_of_mem hv'Y₁, hY₁]
     have : 1 ≤ k := by rw [← hY₁]; exact Nat.one_le_iff_ne_zero.2 (ncard_ne_zero_of_mem hv'Y₁ hY₁f)
     omega

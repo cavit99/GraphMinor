@@ -828,7 +828,9 @@ theorem exists_simple_torsos_of_sep {G : Graph α (β ⊕ ℕ)}
       using hK_complete true
   have hEGS_fin : E(G_S).Finite := by
     rw [GM16.edgeSet_subgraphOfVE hFGS]
-    exact ((hEG.subset fun _ h => h.1).union (hFK_fin false)).union (hFK_fin true)
+    refine ((hEG.subset ?_).union (hFK_fin false)).union (hFK_fin true)
+    intro _ h
+    exact h.1
   have htree_GS : GM16.HasTreeStructureOver (WagnerClass α β) G_S :=
     hasTreeStructureOver_of_ncard_le_four hS_fin hEGS_fin (hS_card.trans (by decide))
   have hTorsoProps : ∀ (W : Set α) (EW : Set (β ⊕ ℕ)) (b : Bool)

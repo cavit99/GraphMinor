@@ -124,7 +124,7 @@ theorem finite_gaps : {L | ∃ c u v, Γ.IsGap c L u v}.Finite := by
       obtain ⟨u', v', hF'⟩ := h F hF
       obtain ⟨-, rfl⟩ := hL.unique hF' hz hzF hzN
       exact hF
-    · convert finite_empty
+    · convert finite_empty using 1
       ext L
       simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
       rintro ⟨u, v, hL⟩
@@ -149,7 +149,7 @@ theorem exists_side (hS : IsSurface S) {c : Set S} {y : S} (hc : c ∈ Γ.C) (h2
       by_contra hn
       exact hx.2 (isInteriorPoint_of_mem_discInt hS.2.2 hdisc ⟨hx.1, hn⟩)
     obtain ⟨B', hB', hun, hin⟩ := oarc_split hdisc.isOArc_discBd hB hBs
-    have hyB' : y ∈ B' := (hun ▸ hy : y ∈ _ ∪ B').resolve_left fun h => hyb h.2
+    have hyB' : y ∈ B' := (hun ▸ hy : y ∈ (closure c ∩ bd S) ∪ B').resolve_left fun h => hyb h.2
     have hB'c : B' ⊆ closure c := (hun ▸ subset_union_right : B' ⊆ _).trans (discBd_subset _)
     refine ⟨B', u, v, ⟨⟨hc, hB', hun ▸ subset_union_right, ?_⟩, ?_⟩, hyB', ?_, ?_⟩
     · rw [← ht, ← Γ.closure_cell_inter_N hc]

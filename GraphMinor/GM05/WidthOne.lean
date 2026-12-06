@@ -65,7 +65,7 @@ private lemma no_width_one_of_two_neighbours {G : (⊤ : SimpleGraph V).Subgraph
       IsTreeDecomposition G T χ → WidthLE χ 1 → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro ι _ hcard T χ htd hw
       have hbag : ∀ t, (χ t).Finite := by
         intro t

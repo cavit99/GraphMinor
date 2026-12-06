@@ -193,11 +193,11 @@ theorem edges_eq_of_weight_eq (D : TangleDatum cap χ) {a b c d : Shat} {Q₁ : 
   have hAf : A.E.Finite := A.finite_edges
   have hBf : B.E.Finite := B.finite_edges
   have hs₁ : ∑ᶠ e ∈ A.E ∩ B.E, D.tb.wtE e + ∑ᶠ e ∈ A.E \ B.E, D.tb.wtE e = D.tb.weightSub A := by
-    rw [← finsum_mem_union (disjoint_left.mpr fun e h₁ h₂ ↦ h₂.2 h₁.2) (hAf.subset inter_subset_left)
+    rw [← finsum_mem_union (disjoint_sdiff_right.mono_left inter_subset_right) (hAf.subset inter_subset_left)
       (hAf.subset sdiff_subset), inter_union_diff]
     rfl
   have hs₂ : ∑ᶠ e ∈ A.E ∩ B.E, D.tb.wtE e + ∑ᶠ e ∈ B.E \ A.E, D.tb.wtE e = D.tb.weightSub B := by
-    rw [Set.inter_comm, ← finsum_mem_union (disjoint_left.mpr fun e h₁ h₂ ↦ h₂.2 h₁.2) (hBf.subset inter_subset_left)
+    rw [Set.inter_comm, ← finsum_mem_union (disjoint_sdiff_right.mono_left inter_subset_right) (hBf.subset inter_subset_left)
       (hBf.subset sdiff_subset), inter_union_diff]
     rfl
   have heq : ∑ᶠ e ∈ A.E \ B.E, D.tb.wtE e = ∑ᶠ e ∈ B.E \ A.E, D.tb.wtE e := by linarith

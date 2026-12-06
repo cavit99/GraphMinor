@@ -390,7 +390,7 @@ theorem isGFeasible_of_arcs (hS : IsSurface S) (hD : IsClosedDisc (univ : Set S)
         · exact .inl ⟨hδ, h2⟩
         · exact .inr ⟨hδ, h2, h⟩
     have hfinΔ : Δ.Finite := hDiv.1
-    have h1 := ncard_le_ncard hcover ((hfinΔ.subset fun _ h => h.1).union (hfinΔ.subset fun _ h => h.1))
+    have h1 := ncard_le_ncard hcover ((hfinΔ.subset fun _ (h : _ ∈ D₁) => h.1).union (hfinΔ.subset fun _ (h : _ ∈ D₂) => h.1))
     have h2 := ncard_union_le D₁ D₂
     have hfinA := finite_inl_mem A
     have hT : T.Finite := hfinA.subset hTA

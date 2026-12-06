@@ -231,7 +231,7 @@ theorem isTangle_skeletonTangle (hι : Function.Injective ι) (hV : H.vertexSet 
     refine hT.axiom3 (A := A') (B := B') ⟨hs', (hord hs hA hB).trans_lt h.2.1, q, hq, by rw [hA, ← h₁, hback (h𝒯 q hq).left_le.vertexSet_subset], by rw [hB, ← h₂, hback (h𝒯 q hq).right_le.vertexSet_subset]⟩ ?_
     change _ = G.vertexSet
     rw [hA, hAV]
-    change _ ∩ _ = _
+    change (_ : Set _) ∩ _ = _
     rw [hV, preimage_image_eq _ hι, Set.inter_self]
 
 end GraphMinor.GM19

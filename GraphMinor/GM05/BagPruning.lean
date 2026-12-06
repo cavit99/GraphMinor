@@ -82,7 +82,7 @@ theorem IsTreeDecomposition.exists_vertex_neighbours_in_bag [Fintype ι]
       ∃ v ∈ G.verts, ∃ t, v ∈ χ t ∧ G.neighborSet v ⊆ χ t := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro κ _ hcard T χ htd
       have hbag : ∀ t, χ t ⊆ G.verts := by
         intro t

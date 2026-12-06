@@ -514,7 +514,7 @@ theorem respect_of_cross [NeZero n] [ConnectedSpace T] (h : IsCappedSplit C P₁
   choose pt hpt using hpt
   set Q := ((fun v => β (yv v, ε₀)) '' W₀) ∪ (pt '' {f | f ∈ Γ.E ∧ f ⊆ P₁}) ∪ (Γ.V \ P₂) with hQ
   have hQf : Q.Finite :=
-    ((hW₀f.image _).union (((show Γ.E.Finite from Γ.toHypergraph.edgeSet_finite).subset fun _ h => h.1).image _)).union
+    ((hW₀f.image _).union (((show Γ.E.Finite from Γ.toHypergraph.edgeSet_finite).sep _).image _)).union
       (Γ.finite_V.subset sdiff_subset)
   have hQP : Disjoint Q P₂ := by
     refine Set.disjoint_left.mpr ?_

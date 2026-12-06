@@ -234,7 +234,7 @@ theorem exists_tame_single_arc {Y : Type u} [MetricSpace Y] (G : List (𝕀 → 
   obtain ⟨L, hL1, hL2, hL3⟩ := hcut
   have hLG : ∀ g ∈ L, range g ⊆ G₀ := fun g hg => by
     rw [← hL2]
-    exact subset_biUnion_of_mem (u := fun g : 𝕀 → Y => range g) hg
+    exact subset_iUnion₂_of_subset g hg Subset.rfl
   let Lb := L.filter fun g => (range g ∩ range b).Nonempty
   have hLb : ∀ g ∈ Lb, g ∈ L ∧ (range g ∩ range b).Nonempty := fun g hg => by
     simpa [Lb] using hg
@@ -1301,7 +1301,7 @@ theorem solidFlat_boundarySurface_planar_core (hS : IsSurface S) [ConnectedSpace
       have hvalid : ∀ d ∈ L_all, IsValidCollarChart Y d := fun d hd => (hL_val d hd).1
       let W_union : Set S := ⋃ d ∈ L_all, d.W
       have hW_open : IsOpen W_union :=
-        isOpen_biUnion fun d hd => (hvalid d hd).isOpen_W
+        isOpen_iUnion fun d => isOpen_iUnion fun hd => (hvalid d hd).isOpen_W
       have hZ_bd_cov : Z ∩ bd S ⊆ W_union := by
         rintro x ⟨hxZ, hxb⟩
         let C := connectedComponentIn (bd S) x

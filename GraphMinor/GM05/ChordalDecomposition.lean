@@ -46,7 +46,7 @@ theorem chordal_clique_decomposition
         IsTreeDecomposition G T χ ∧ ∀ t, (χ t).Pairwise G.Adj := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro G hfin hcard hG
       by_cases hne : G.verts.Nonempty
       swap

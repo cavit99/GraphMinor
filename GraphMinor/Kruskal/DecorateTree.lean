@@ -31,7 +31,7 @@ decreasing_by
 theorem shape_decorate (t : OrderedTree) (f : List ℕ → L) :
     (decorate t f).shape = t := by
   induction hn : sizeOf t using Nat.strong_induction_on generalizing t f with
-  | h n ih =>
+  | ind n ih =>
     cases t with
     | node ts =>
       rw [decorate, shape_node, List.map_ofFn]

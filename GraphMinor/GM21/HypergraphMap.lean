@@ -219,7 +219,7 @@ theorem incidentEdges_isoImage_ncard {G A : Hypergraph α₁ β₁} {fV : α₁ 
     {v : α₁} (hv : v ∈ A.vertexSet) :
     (incidentEdges (isoImage fV fE A) (fV v)).ncard = (incidentEdges A v).ncard := by
   rw [incidentEdges_isoImage hA hinjV hv]
-  exact (hinjE.mono (fun _ h ↦ hA.edgeSet_subset h.1)).ncard_image
+  exact (hinjE.mono (fun _ (h : _ ∈ incidentEdges A v) ↦ hA.edgeSet_subset h.1)).ncard_image
 
 theorem vertexDegree_isoImage {G A : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     (hA : A ≤ G) (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet)
@@ -248,7 +248,7 @@ theorem vertexDegree_isoImage {G A : Hypergraph α₁ β₁} {fV : α₁ → α�
       rw [ends_isoImage hA hinjE he.1]
       exact hsub.image fV
   rw [hloop_eq]
-  exact (hinjE.mono (fun _ h ↦ hA.edgeSet_subset h.1.1)).ncard_image
+  exact (hinjE.mono (by intro _ h; exact hA.edgeSet_subset h.1.1)).ncard_image
 
 theorem skeleton_adj_isoImage {G A : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     (hA : A ≤ G) (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet)
@@ -608,7 +608,7 @@ theorem isVitalPLinkage_isoImage {G L : Hypergraph α₁ β₁} {fV : α₁ → 
   rw [isVitalLinkage_isoImage hL hinjV hinjE,
     isLinkage_isoImage hL hinjV hinjE,
     terminals_isoImage hL hinjV hinjE,
-    (hinjV.mono (fun _ h ↦ hL.vertexSet_subset h.1)).ncard_image]
+    (hinjV.mono (fun _ (h : _ ∈ terminals L) ↦ hL.vertexSet_subset h.1)).ncard_image]
 
 theorem hasVitalPLinkage_isoImage {G : Hypergraph α₁ β₁} {fV : α₁ → α₂} {fE : β₁ → β₂}
     {p : ℕ} (hinjV : InjOn fV G.vertexSet) (hinjE : InjOn fE G.edgeSet) :

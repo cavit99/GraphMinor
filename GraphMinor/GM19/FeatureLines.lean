@@ -34,7 +34,7 @@ theorem exists_add_point_counted [T2Space X] {V : Set X} {E : Set (Set X)} (h : 
   classical
   by_cases hV : x ∈ V
   · refine ⟨E, by rwa [insert_eq_of_mem hV], ?_, subset_rfl, by omega, fun f hf ↦ ⟨f, hf, subset_rfl⟩⟩
-    rw [insert_eq_of_mem hV, insert_eq_of_mem (.inl hV)]
+    rw [insert_eq_of_mem hV, insert_eq_of_mem (Or.inl hV)]
   by_cases hE : ∃ e ∈ E, x ∈ e
   · obtain ⟨e, he, hx⟩ := hE
     obtain ⟨u, v, huv, hl, hi⟩ := h.edge e he

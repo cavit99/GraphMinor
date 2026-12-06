@@ -156,7 +156,7 @@ theorem exists_Z0_7_3 {q t : ℕ}
   have hfin_EH : E(R_H.G.toGraph).Finite := hJ.detail_H.2.1
   have hfin_EK₁ : E_K₁.Finite := hfin_EH.subset (fun _ h => h.1)
   have hc_EK₁ : E_K₁.ncard ≤ δ :=
-    (ncard_le_ncard (fun _ h => h.1) hfin_EH).trans hJ.detail_H.2.2.1
+    (ncard_le_ncard (fun _ (h : _ ∈ E_K₁) => h.1) hfin_EH).trans hJ.detail_H.2.2.1
   have hcY₂h : Y₂h.ncard ≤ δ := (ncard_image_le hfin_EK₁).trans hc_EK₁
   have hcY₂t : Y₂t.ncard ≤ δ := (ncard_image_le hfin_EK₁).trans hc_EK₁
   have hcW : W.ncard ≤ q := by

@@ -98,7 +98,7 @@ theorem rowPlaces_wellBehaved [Infinite α] (hd : χ.IsDisjoint) {𝒮 : Set (Co
     exact disjoint_left.mp (r 0).T_inter hT hxU
   have hR : K.R.Finite := GM07.finite_regions_of_isProper hS hprop
   have hF : (sUnion '' 𝒫 K.R).Finite := hR.finite_subsets.image _
-  obtain ⟨g₁, T₀, hg₁, hT⟩ := exists_subseq_const hF (fun i ↦ (r i).T) fun i ↦ ⟨_, fun c hc ↦ hc.1, (r i).T_eq.symm⟩
+  obtain ⟨g₁, T₀, hg₁, hT⟩ := exists_subseq_const hF (fun i ↦ (r i).T) fun i ↦ ⟨_, sep_subset _ _, (r i).T_eq.symm⟩
   have hfV : ((Subtype.val : ↥T₀ᶜ → S) ⁻¹' K.V).Finite := K.finite_V.preimage Subtype.val_injective.injOn
   have hmN : ∀ i, ((r (g₁ i)).slice (hT i)).markN ⊆ (Subtype.val : ↥T₀ᶜ → S) ⁻¹' K.V ∧ ((r (g₁ i)).slice (hT i)).markZ ⊆ (Subtype.val : ↥T₀ᶜ → S) ⁻¹' K.V := by
     intro i

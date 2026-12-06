@@ -67,7 +67,7 @@ theorem isElemWallPerimEdge_eq_true_iff (h : ℕ) (k : Fin (elemWallEdges h).len
   change (isElemWallPerimCoord h p₁ && isElemWallPerimCoord h p₂) = true ↔
     s(p₁, p₂) ∈ E((GM13.elementaryWall h).induce (GM13.elementaryWallPerimeterVerts h))
   rw [Bool.and_eq_true, isElemWallPerimCoord_eq_true_iff h hp₁,
-    isElemWallPerimCoord_eq_true_iff h hp₂, edgeSet_induce, Set.mem_ofPred_eq]
+    isElemWallPerimCoord_eq_true_iff h hp₂, Graph.edgeSet_induce, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨p₁, p₂, ⟨hadj, rfl⟩, h1, h2⟩

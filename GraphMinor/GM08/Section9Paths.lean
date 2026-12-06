@@ -61,11 +61,11 @@ theorem exists_walk_supported_by_preconnected {S : Type u} [TopologicalSpace S] 
   let T₁ : Set S := Rv ∪ ⋃ e ∈ Et, closure e
   let T₂ : Set S := (D.V \ Rv) ∪ ⋃ e ∈ En, closure e
   have hT₁ : IsClosed T₁ := by
-    apply IsClosed.union (D.finite_V.subset fun v hv => hv.1).isClosed
-    exact (D.finite_edges.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure
+    apply IsClosed.union (D.finite_V.subset fun v (hv : v ∈ Rv) => hv.1).isClosed
+    exact (D.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hT₂ : IsClosed T₂ := by
     apply IsClosed.union (D.finite_V.subset sdiff_subset).isClosed
-    exact (D.finite_edges.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure
+    exact (D.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hcov : A ⊆ T₁ ∪ T₂ := by
     intro x hx
     by_cases h : x ∈ D.V

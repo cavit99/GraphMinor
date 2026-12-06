@@ -141,7 +141,7 @@ theorem forestTree_reachable_centre (ℓ : ℕ) {v : ForestTreeVertex}
     (hv : v ∈ (forestTree ℓ).verts) :
     Relation.ReflTransGen (forestTreeGraph ℓ).Adj none v := by
   induction hd : forestTreeDepth v using Nat.strong_induction_on generalizing v with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : v = none
     · subst v
       exact .refl

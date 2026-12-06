@@ -433,7 +433,7 @@ theorem IsExtSplit.arcSides {S : Type u} [TopologicalSpace S] {Δ Q I₁ I₂ : 
     · exact hnQ h'
     · exact hnQ (eq_of_mem_outerSeg_of_norm_le hq1 h' hn ▸ hq)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · apply Subset.antisymm (union_subset (fun x hx => hx.1) (fun x hx => hx.1))
+  · apply Subset.antisymm (by rintro x (⟨hx, _⟩ | ⟨hx, _⟩) <;> exact hx)
     intro x hx
     have := (hnF x hx).1
     rw [← h.cover] at this

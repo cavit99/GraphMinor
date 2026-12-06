@@ -218,10 +218,10 @@ theorem exists_properLine_of_one_cuff (hP : IsPresentation G Γ Γ_sub ιV ιE r
   -- The two sets are closed, nonempty and disjoint, and they cover `U(Γ⁺)`.
   have hKc : ∀ (P : Set S → Prop), IsClosed (cap.emb '' ⋃ e ∈ {e | e ∈ Γ.E ∧ P e}, closure e) :=
     fun P => (cap.isClosedEmbedding hS).isClosedMap _
-      ((Γ.finite_edges.subset fun e he => he.1).isClosed_biUnion fun _ _ => isClosed_closure)
+      ((Γ.finite_edges.sep _).isClosed_biUnion fun _ _ => isClosed_closure)
   have hA₁c : IsClosed A₁ := isClosed_closure.union (hKc att)
   have hA₂c : IsClosed A₂ :=
-    ((hcf.subset fun C hC => hC.1).isClosed_biUnion fun _ _ => isClosed_closure).union
+    ((hcf.sep _).isClosed_biUnion fun _ _ => isClosed_closure).union
       (hKc fun e => ¬ att e)
   have hcuffpt : ∀ C ∈ cuffs S, ∃ w, w ∈ C := by
     rintro C ⟨z, hz, rfl⟩

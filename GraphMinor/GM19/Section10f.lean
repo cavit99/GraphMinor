@@ -267,7 +267,7 @@ theorem exists_class_cut_on {K : Drawing S} {Y : Type} [TopologicalSpace Y] (hY 
     {X | Good (connectedComponent (y₀ p.1)) ∧ IsCutPlace χ K (fun x : connectedComponent (y₀ p.1) ↦ ψ x.1) p.2.1.toList m X ∧ Q (connectedComponent (y₀ p.1)) X}
   refine ⟨⋃ p, C p, IsWellBehavedPlaces.iUnion fun p ↦ ?_, fun y l X hs hl hX hQ ↦ ?_⟩
   · by_cases h : Good (connectedComponent (y₀ p.1))
-    · exact IsWellBehavedPlaces.mono (hw (y₀ p.1) p.2.1.toList h) fun X hX ↦ hX.2
+    · exact IsWellBehavedPlaces.mono (hw (y₀ p.1) p.2.1.toList h) fun X (hX : X ∈ C p) ↦ hX.2
     · exact fun Ω hΩ seq hseq ↦ absurd (hseq 0).1 h
   · have heq : connectedComponent (y₀ (ConnectedComponents.mk y)) = connectedComponent y :=
       ConnectedComponents.coe_eq_coe.1 (hy₀ _)

@@ -246,7 +246,7 @@ theorem regionFacts_of_painting (hrad : PreRad (PaintingOrDrawing.painting Γ) �
     have hfin := finite_R hS G
     have hcl := closure_mono (hfill s hs e he hes) hvs
     change v ∈ closure (e ∪ ⋃ p ∈ {p ∈ G.R | p ⊆ s ∧ ∃ a ∈ D.E, a ⊆ p ∧ a ⊆ e}, p) at hcl
-    rw [closure_union, ((hfin.subset fun _ h => h.1).closure_biUnion _)] at hcl
+    rw [closure_union, ((hfin.sep fun p => p ⊆ s ∧ ∃ a ∈ D.E, a ⊆ p ∧ a ⊆ e).closure_biUnion _)] at hcl
     rcases hcl with h | h
     · exact h
     · obtain ⟨p, ⟨hp, -, a, ha, hap, hae⟩, hvp⟩ := mem_iUnion₂.mp h

@@ -74,7 +74,7 @@ theorem Frame.ncard_sides (hS : IsSurface S) (Φ : Frame S) : Φ.sides.ncard = �
       rw [hA]
       refine ⟨f₃.union h₁, ?_⟩
       rw [ncard_union_eq hdisj f₃ h₁, n₃, h₂, sUnion_insert, inter_union_distrib_left,
-        ncard_union_eq (disjoint_left.2 fun x hx hx' ↦ disjoint_left.1 hdis hx.2 hx'.2) (Φ.finite_V.subset inter_subset_left)
+        ncard_union_eq (hdis.mono inter_subset_right inter_subset_right) (Φ.finite_V.subset inter_subset_left)
           (Φ.finite_V.subset inter_subset_left)]
   obtain ⟨-, h⟩ := key (cuffs S) hfc Subset.rfl
   rw [sUnion_cuffs, inter_eq_left.2 Φ.V_subset] at h
@@ -202,7 +202,7 @@ theorem fragScheme_isRefinement (D : FrameData χ.Φ Γ K ψ) (hF : IsFeature χ
       have hsub : χ.Φ.longSides ⊆ f '' Φ'.longSides := fun s hs ↦ by
         obtain ⟨R, hR, h, -⟩ := hall s hs
         exact ⟨R, hR, h⟩
-      exact (ncard_le_ncard hsub ((hfΦ'.subset fun _ h ↦ h.1).image _)).trans (ncard_image_le (hfΦ'.subset fun _ h ↦ h.1))
+      exact (ncard_le_ncard hsub ((hfΦ'.subset (t := Φ'.longSides) fun _ h ↦ h.1).image _)).trans (ncard_image_le (hfΦ'.subset (t := Φ'.longSides) fun _ h ↦ h.1))
     have hP := χ.Φ.finite_V
     set P := χ.Φ.V ∩ ((range ψ)ᶜ ∪ K.U) with hPdef
     have hVsub : ψ '' Φ'.V ⊆ (χ.Φ.V \ P) ∪ K.V := by

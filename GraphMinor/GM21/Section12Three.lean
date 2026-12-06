@@ -311,7 +311,7 @@ theorem mem_treeEdgeSet_of_isPathSystem (hP : IsTreeDecomp21 G (pathGraph (m + 2
     by_contra hno
     push Not at hno
     have h0 : (incidentEdges M y).ncard = 0 := by
-      rw [ncard_eq_zero (M.edgeSet_finite.subset fun _ h ↦ h.1)]
+      rw [ncard_eq_zero (M.edgeSet_finite.subset (t := incidentEdges M y) fun _ h ↦ h.1)]
       exact eq_empty_of_forall_notMem fun h hh ↦ hno h hh.1 hh.2
     obtain ⟨y', hy', z', -, hyz⟩ := hM.2.2 _ ((hM.1.ncard_incidentEdges_eq_zero_iff hyM).1 h0)
     have : y' = y := by

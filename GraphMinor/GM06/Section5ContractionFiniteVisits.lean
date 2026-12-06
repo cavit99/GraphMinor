@@ -67,7 +67,7 @@ theorem exists_cover_path_replacement_of_finite_vertex_hits
   classical
   generalize hn : (curveVertexHits G' (p.map continuous_cylinderCoverProjection).toContinuousMap ∩ Ioo 0 1).ncard = n
   induction n using Nat.strong_induction_on generalizing a b p with
-  | h n ih =>
+  | ind n ih =>
     by_cases hne : (curveVertexHits G' (p.map continuous_cylinderCoverProjection).toContinuousMap ∩ Ioo 0 1).Nonempty
     · obtain ⟨τ, hτmem, hmax⟩ := (hfin.inter_of_left (Ioo 0 1)).isCompact.exists_isGreatest hne
       have hτ : τ ∈ Ioo (0 : unitInterval) 1 := hτmem.2

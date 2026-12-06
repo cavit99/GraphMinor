@@ -120,7 +120,7 @@ theorem Tube.subTube_subTube (τ : Tube S) {F₁' F₂' H₁ H₂ : Set S}
 
 /-- The finite 4-tuple invariant recording which vertices and edges of `τ.Γ` lie on the `F₁`-side
 and `F₂`-side of a hoop `H` in `τ`. -/
-def Tube.hoopSignature (τ : Tube S) (H : Set S) :
+noncomputable def Tube.hoopSignature (τ : Tube S) (H : Set S) :
     Set S × Set (Set S) × Set S × Set (Set S) :=
   (τ.Γ.V ∩ cylinderBetween τ.F₁ H,
    {e ∈ τ.Γ.E | e ⊆ cylinderBetween τ.F₁ H},

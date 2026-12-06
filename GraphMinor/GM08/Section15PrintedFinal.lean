@@ -95,7 +95,7 @@ theorem core_big (fr : τ.Framing X) {r k : ℕ} (hk : X.index ≤ k)
       (subset_cylinderBetween_right τ.laminar))
   have hlamL := (areLaminarHoops_of_subset_cylinderBetween τ.laminar hL hLF).2
   have hLcard : (L ∩ τ.Γ.V).ncard = (τ.F₁ ∩ τ.Γ.V).ncard + 1 := by
-    rw [hLV, ncard_insert_of_notMem (fun h => hvL' h.1) (hfin _), hL'V]
+    rw [hLV, ncard_insert_of_notMem (fun (h : v ∈ L' ∩ τ.Γ.V) => hvL' h.1) (hfin _), hL'V]
   have hLr : (L ∩ τ.Γ.V).ncard = r := by
     rcases hexempt L hL hNL hLF with h | h | h
     · exact absurd (h.trans hL'V.symm) (inter_ne_of_insert hvL' hLV)
@@ -197,7 +197,7 @@ theorem core_small (fr : τ.Framing X) {r k : ℕ}
         (cylinderBetween_subset_cylinderBetween hlam1 hlamL' hL'sub
           (subset_cylinderBetween_right hlam1))
       have hLcard : (L ∩ τ.Γ.V).ncard = A.ncard + 1 := by
-        rw [hLV, ncard_insert_of_notMem (fun h => hvL' h.1) (hfin _), hL'V]
+        rw [hLV, ncard_insert_of_notMem (fun (h : v ∈ L' ∩ τ.Γ.V) => hvL' h.1) (hfin _), hL'V]
       rcases hexempt L hL hNL (hLF1H.trans hF1H) with h | h | h
       · exact inter_ne_of_insert hvL' hLV (h.trans hL'V.symm)
       · have hxL : x ∈ cylinderBetween τ.F₁ H := hLF1H ((h ▸ hxB : x ∈ L ∩ τ.Γ.V).1)
@@ -264,7 +264,7 @@ theorem core_small (fr : τ.Framing X) {r k : ℕ}
     (cylinderBetween_subset_cylinderBetween hlamF₁R hlamL₁ hL₁R
       (subset_cylinderBetween_right hlamF₁R)).trans hF₁R
   have hL₁card : (L₁ ∩ τ.Γ.V).ncard = A.ncard + 1 := by
-    rw [hL₁V, ncard_insert_of_notMem (fun h => hv₁L₁' h.1) (hfin _), hL₁'V]
+    rw [hL₁V, ncard_insert_of_notMem (fun (h : v₁ ∈ L₁' ∩ τ.Γ.V) => hv₁L₁' h.1) (hfin _), hL₁'V]
   have hRb : (fr.vertsIn R).ncard = r := by rw [fr.ncard_vertsIn]; exact hRr
   by_cases ha1 : A.ncard + 1 = r
   · -- one pocket on the left
@@ -309,7 +309,7 @@ theorem core_small (fr : τ.Framing X) {r k : ℕ}
       cylinderBetween_subset_cylinderBetween hlamL₁ hlamL₂ hL₂L₁R
         (subset_cylinderBetween_right hlamL₁)
     have hL₂card : (L₂ ∩ τ.Γ.V).ncard = r := by
-      rw [hL₂V, ncard_insert_of_notMem (fun h => hv₂L₂' h.1) (hfin _), hL₂'V, hL₁B]
+      rw [hL₂V, ncard_insert_of_notMem (fun (h : v₂ ∈ L₂' ∩ τ.Γ.V) => hv₂L₂' h.1) (hfin _), hL₂'V, hL₁B]
       omega
     obtain ⟨o1, o2, hleft⟩ := fr.left_part₂ cap hle hR hRsub hL₁' hNL₁' hL₁'sub hL₁'V hL₁ hNL₁
       hL₁sub hL₁V hcov₁ hL₂' hNL₂' hL₂'sub hL₂'V hL₂ hNL₂ hL₂sub hL₂V hcov₂ (k := k) hL₂card

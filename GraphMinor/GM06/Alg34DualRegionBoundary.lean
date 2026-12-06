@@ -30,7 +30,7 @@ theorem dualRegionBoundary_eq (h : GM06DrawingRep x G Δ) (hS : IsClosedDiscSpac
       {p | ∃ r ∈ x.dualRegionVertices v, (h.dualVertexLabel hd r).val = p} ∪
         ⋃ e ∈ x.dualRegionEdges v, (h.dualEdgeEquiv hd e).val := by
   rw [alg34_region_boundary_eq hS hd.2.1 (h.dualRegionLabel hd v).property]
-  apply congrArg₂ (· ∪ ·)
+  congr 1
   · ext p
     constructor
     · rintro ⟨hp, hcl⟩

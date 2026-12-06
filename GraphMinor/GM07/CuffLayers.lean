@@ -301,7 +301,7 @@ theorem disc_subset_of_disc {X : Type*} [TopologicalSpace X] [T2Space X] (hman :
   have hin : discBd (τ '' D) ⊆ interior (τ '' D') := by
     rw [h2]
     rintro _ ⟨y, hy, rfl⟩
-    refine interior_maximal (fun z hz => hz.1) (h3.isOpen_discInt hRman) ⟨mem_image_of_mem τ (hb hy).1, fun h5 => ?_⟩
+    refine interior_maximal sdiff_subset (h3.isOpen_discInt hRman) ⟨mem_image_of_mem τ (hb hy).1, fun h5 => ?_⟩
     rw [h4] at h5
     obtain ⟨w, hw, he⟩ := h5
     exact (hb hy).2 ((hτi (hΩE' (hD'Ω (Surface.discBd_subset _ hw))) (hΩE' (hDΩ (Surface.discBd_subset _ hy))) he) ▸ hw)

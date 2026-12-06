@@ -21,7 +21,7 @@ namespace GraphMinor.GM12
 open Set Surface
 
 /-- The closed radial line from the origin to a complex point. -/
-@[expose] def radialLine (z : ℂ) : Set ℂ :=
+@[expose] noncomputable def radialLine (z : ℂ) : Set ℂ :=
   range (fun t : unitInterval => t.val • z)
 
 private theorem radialLine_norm {z : ℂ} (hz : ‖z‖ = 1) (t : unitInterval) :

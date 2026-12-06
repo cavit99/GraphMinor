@@ -231,7 +231,7 @@ theorem chartPos_iff_of_int {c₁ c₂ : SurfChart S} {x y₀ : S} {W : Set S} (
       · rintro ⟨⟨hzO, hzre⟩, hzk⟩
         exact ⟨c₁.k z, hzk, c₁.hr ⟨hzO, (show 0 < z.re from hzre).le⟩⟩
     rw [h1]
-    exact (c₁.hk.mono (fun z hz => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
+    exact (c₁.hk.mono (fun z (hz : z ∈ c₁.O ∩ {z : ℂ | 0 < z.re}) => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
       (c₁.hO.inter (isOpen_lt continuous_const Complex.continuous_re))
       (hW.inter (isClosed_bd S).isOpen_compl)
   constructor
@@ -304,7 +304,7 @@ theorem chartPos_trans_iff {c₁ c₂ c₃ : SurfChart S} {x : S}
       · rintro ⟨⟨hzO, hzre⟩, hzk⟩
         exact ⟨c₁.k z, hzk, c₁.hr ⟨hzO, (show 0 < z.re from hzre).le⟩⟩
     rw [heq]
-    exact (c₁.hk.mono (fun z hz => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
+    exact (c₁.hk.mono (fun z (hz : z ∈ c₁.O ∩ {z : ℂ | 0 < z.re}) => ⟨hz.1, (show 0 < z.re from hz.2).le⟩)).isOpen_inter_preimage
       (c₁.hO.inter (isOpen_lt continuous_const Complex.continuous_re))
       (hW.inter (isClosed_bd S).isOpen_compl)
   have hmap : (c₂.j ∘ c₁.k) '' U123 ⊆ c₂.j '' (c₂.U ∩ c₃.U ∩ (bd S)ᶜ) := by

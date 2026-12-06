@@ -296,7 +296,7 @@ def IsCutting {S' S : Type u} [TopologicalSpace S'] [TopologicalSpace S]
     (∀ x ∈ F, (ψ ⁻¹' {x}).ncard = 2) ∧ ψ ⁻¹' F ⊆ bd S'
 
 /-- The set of components of a space, as subsets. -/
-def spaceComponents (S : Type u) [TopologicalSpace S] : Set (Set S) :=
+noncomputable def spaceComponents (S : Type u) [TopologicalSpace S] : Set (Set S) :=
   componentsIn univ
 
 /-- Every component of `S'` is simpler than `S`, and `S'` has one or two components. These are the

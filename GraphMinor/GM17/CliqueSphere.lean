@@ -178,7 +178,7 @@ theorem four_discs_cover [ConnectedSpace S] (hS : IsSurface S) (e P : Fin 6 → 
     · rw [hb k] at hxb
       obtain ⟨i, -, hxi⟩ := mem_iUnion₂.1 hxb
       exact hchordint i x ⟨hxi, fun h => hxF (mem_iUnion.2 ⟨i, h⟩)⟩
-    · exact interior_maximal (fun y hy => mem_iUnion.2 ⟨k, hy.1⟩) (hopen k) ⟨hk, hxb⟩
+    · exact interior_maximal (fun y (hy : y ∈ discInt (D k)) => mem_iUnion.2 ⟨k, hy.1⟩) (hopen k) ⟨hk, hxb⟩
   -- So the union contains every interior point other than the ends of the chords.
   have hsub : (bd S)ᶜ \ F ⊆ U := by
     have hpc := GM07.isPreconnected_interior_sdiff_finite hS hFfin

@@ -85,7 +85,7 @@ theorem alg511_exists_region_boundary_labels {k : ℕ} {G : Drawing ClosedCylind
   let es := (Finset.univ.filter (fun j => (rep.edge j).val ⊆ closure r)).toList
   refine ⟨vs, es, Finset.nodup_toList _, Finset.nodup_toList _, ?_⟩
   rw [alg511_region_boundary_eq hG hr]
-  apply congrArg₂ (· ∪ ·)
+  congr 1
   · ext p
     constructor
     · rintro ⟨hpV, hpr⟩

@@ -956,7 +956,7 @@ theorem exists_capAll_aux (n : ℕ) : ∀ (S : Type u) [TopologicalSpace S] (l :
         simp only [List.mem_cons, iUnion_iUnion_eq_or_left, mem_union, mem_iUnion, exists_prop] at h1
         rcases h1 with h1 | ⟨F', hF', h1⟩
         · exact absurd (hFC h1) hyC
-        · exact mem_biUnion (List.mem_map.mpr ⟨F', hF', rfl⟩) ⟨y, ⟨h1, hyC⟩, rfl⟩)
+        · exact mem_iUnion₂.mpr ⟨_, List.mem_map.mpr ⟨F', hF', rfl⟩, ⟨y, ⟨h1, hyC⟩, rfl⟩⟩)
     have hΔK : Disjoint (j '' Δ) K := Set.disjoint_left.mpr fun y hy hyK => by
       obtain ⟨z, hz, rfl⟩ := hy
       have h2 : j z ∈ j '' bd S' := hi ▸ ⟨⟨z, rfl⟩, hyK⟩
@@ -1085,7 +1085,7 @@ theorem exists_capAll_discs (S : Type u) [TopologicalSpace S] (hS : IsSurface S)
   · have hm : connectedComponentIn (bd S) x ∈ hf.toFinset.toList := by
       rw [Finset.mem_toList, Set.Finite.mem_toFinset]
       exact ⟨x, hx, rfl⟩
-    exact mem_biUnion hm (mem_connectedComponentIn hx)
+    exact mem_iUnion₂.mpr ⟨_, hm, mem_connectedComponentIn hx⟩
 
 /-- Capping all the cuffs of a surface gives a surface without boundary. -/
 theorem exists_capAll (S : Type u) [TopologicalSpace S] (hS : IsSurface S) :

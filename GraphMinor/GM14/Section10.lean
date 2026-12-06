@@ -459,12 +459,12 @@ private theorem exists_bridge_decomposition_of_ne {α : Type v} {β : Type w}
     · intro he
       obtain ⟨Q, rfl | rfl, heQ⟩ := mem_iUnion₂.mp he
       · exact Or.inl heQ
-      · rw [edgeSet_subgraphSUnion (fun _ hB => hB.1.2.1)] at heQ
+      · rw [edgeSet_subgraphSUnion (fun _ (hB : _ ∈ B_rem) => hB.1.2.1)] at heQ
         exact Or.inr heQ
     · rintro (heH | heU)
       · exact mem_iUnion₂.mpr ⟨η₀.imageGraph, Or.inl rfl, heH⟩
       · refine mem_iUnion₂.mpr ⟨U_rem, Or.inr rfl, ?_⟩
-        rw [edgeSet_subgraphSUnion (fun _ hB => hB.1.2.1)]
+        rw [edgeSet_subgraphSUnion (fun _ (hB : _ ∈ B_rem) => hB.1.2.1)]
         exact heU
   have hG₀_union : G₀ = subgraphUnion G₀ G' J := by
     refine (Compatible.of_le_le le_rfl (subgraphUnion_le hG'_le hJ.2.1)).ext ?_ ?_
@@ -2942,7 +2942,7 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
         exact (hpt_star_eq v hv_bar_star).symm
       · simp [α'_pt, gluedArrangementPt, hv_S₂]
     have hFin' : S_seg'.Finite :=
-      (hSeg.1.finite.subset fun _ h => h.1).union (h3seg_0.1.finite.subset sdiff_subset)
+      (hSeg.1.finite.sep _).union (h3seg_0.1.finite.subset sdiff_subset)
     have hLe' : ∀ B ∈ S_seg', B.G ≤ G₀ := by
       rintro B (hB_S₂ | hB_star)
       · exact (hSeg.1.le B hB_S₂.1).trans hG'_le

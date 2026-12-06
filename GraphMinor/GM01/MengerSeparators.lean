@@ -964,7 +964,7 @@ theorem theorem_2_9_simple {θ r n : ℕ} (hθ : 6 ≤ θ) (heven : Even θ)
     · intro j hj_not_J
       have hsep_Bj : Separates G X (B j).verts V' := by
         intro P hP hP_avoids
-        have hfirst_A₁ : P.first ∈ A₁ := mem_biUnion hj_not_J hP.2.1
+        have hfirst_A₁ : P.first ∈ A₁ := mem_iUnion₂.mpr ⟨j, hj_not_J, hP.2.1⟩
         exact hX''_sep P ⟨hP.1, hfirst_A₁, hP.2.2⟩ hP_avoids
       exact hsep_Bj.symm
 

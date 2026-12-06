@@ -160,7 +160,7 @@ theorem exists_sub_closure [ConnectedSpace S] (hS : IsClosedSurface S) {r : Set 
   by_contra hno
   push Not at hno
   let Y : Set S := ⋃ p ∈ {p ∈ (radialUnion hrad).R | p ⊆ r}, closure p
-  have hY : IsClosed Y := (hfin.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+  have hY : IsClosed Y := (hfin.sep _).isClosed_biUnion fun _ _ => isClosed_closure
   have hxY : x ∉ Y := by
     intro h
     obtain ⟨p, ⟨hp, hpr⟩, hxp⟩ := mem_iUnion₂.mp h

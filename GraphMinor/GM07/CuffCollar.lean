@@ -75,14 +75,14 @@ theorem exists_gap_between_sets {K : Type*} [Finite K] {τ : ℝ → S} (hτ : C
     ∃ t₁ t₂ c₂, 0 ≤ t₁ ∧ t₁ < t₂ ∧ t₂ ≤ 1 ∧ c₂ ≠ c₀ ∧ τ t₁ ∈ Mo c₀ ∧ τ t₂ ∈ Mo c₂ ∧ ∀ t ∈ Ioo t₁ t₂, ∀ c, τ t ∉ Mo c := by
   classical
   have hmem01 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨⟨le_rfl, zero_le_one⟩, zero_le_one, le_rfl⟩
-  have hc₀ : IsCompact {t | t ∈ Icc (0 : ℝ) 1 ∧ τ t ∈ Mo c₀} := isCompact_Icc.of_isClosed_subset (hτ.preimage_isClosed_of_isClosed isClosed_Icc (hcl c₀)) inter_subset_left
+  have hc₀ : IsCompact {t | t ∈ Icc (0 : ℝ) 1 ∧ τ t ∈ Mo c₀} := isCompact_Icc.of_isClosed_subset (hτ.preimage_isClosed_of_isClosed isClosed_Icc (hcl c₀)) (sep_subset _ _)
   obtain ⟨t₁, ht₁, hmax⟩ := hc₀.exists_isMaxOn ⟨0, hmem01.1, h0⟩ continuous_id.continuousOn
   let Y : Set S := ⋃ c, ⋃ _ : c ≠ c₀, Mo c
   have hYc : IsClosed Y := isClosed_iUnion_of_finite fun c => by
     by_cases h : c ≠ c₀
     · simpa [h] using hcl c
     · simp [h]
-  have hc₁ : IsCompact {t | t ∈ Icc t₁ 1 ∧ τ t ∈ Y} := isCompact_Icc.of_isClosed_subset ((hτ.mono (Icc_subset_Icc_left ht₁.1.1)).preimage_isClosed_of_isClosed isClosed_Icc hYc) inter_subset_left
+  have hc₁ : IsCompact {t | t ∈ Icc t₁ 1 ∧ τ t ∈ Y} := isCompact_Icc.of_isClosed_subset ((hτ.mono (Icc_subset_Icc_left ht₁.1.1)).preimage_isClosed_of_isClosed isClosed_Icc hYc) (sep_subset _ _)
   have h1Y : τ 1 ∈ Y := mem_iUnion₂.mpr ⟨c₁, hne.symm, h1⟩
   obtain ⟨t₂, ht₂, hmin⟩ := hc₁.exists_isMinOn ⟨1, ⟨ht₁.1.2, le_rfl⟩, h1Y⟩ continuous_id.continuousOn
   obtain ⟨c₂, hc₂, ht₂Y⟩ := mem_iUnion₂.mp ht₂.2

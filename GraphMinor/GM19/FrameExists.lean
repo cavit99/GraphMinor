@@ -26,7 +26,7 @@ section Arc
 variable {Θ : Set S} (f : Circle ≃ₜ Θ)
 
 /-- The open arc of angles between `a` and `b`. -/
-def arcOf (a b : ℝ) : Set S := cuffPoint f '' Ioo a b
+noncomputable def arcOf (a b : ℝ) : Set S := cuffPoint f '' Ioo a b
 
 theorem cuffPoint_eq {s t : ℝ} (h : cuffPoint f s = cuffPoint f t) :
     ∃ m : ℤ, s = t + m * (2 * Real.pi) := by
@@ -120,17 +120,17 @@ section Frame
 variable (par : ∀ C : cuffs S, Circle ≃ₜ C.1)
 
 /-- The short side on a cuff. -/
-def upSide (C : cuffs S) : Set S := arcOf (par C) 0 Real.pi
+noncomputable def upSide (C : cuffs S) : Set S := arcOf (par C) 0 Real.pi
 
 /-- The long side on a cuff. -/
-def lowSide (C : cuffs S) : Set S := arcOf (par C) Real.pi (2 * Real.pi)
+noncomputable def lowSide (C : cuffs S) : Set S := arcOf (par C) Real.pi (2 * Real.pi)
 
 /-- The two points of a cuff that are vertices of the frame. -/
 noncomputable def pt₀ (C : cuffs S) : S := cuffPoint (par C) 0
 
 noncomputable def pt₁ (C : cuffs S) : S := cuffPoint (par C) Real.pi
 
-def frameV : Set S := ⋃ C, {pt₀ par C, pt₁ par C}
+noncomputable def frameV : Set S := ⋃ C, {pt₀ par C, pt₁ par C}
 
 theorem cuff_subset_bd (C : cuffs S) : C.1 ⊆ bd S := by
   obtain ⟨C, x, -, rfl⟩ := C
@@ -187,7 +187,7 @@ theorem disjoint_up_low (C : cuffs S) : Disjoint (upSide par C) (lowSide par C) 
   linarith [hs.2, ht.1]
 
 /-- The sides of the frame. -/
-def sidePieces : Set (Set S) := range (upSide par) ∪ range (lowSide par)
+noncomputable def sidePieces : Set (Set S) := range (upSide par) ∪ range (lowSide par)
 
 theorem sidePieces_mem_cases {s : Set S} (hs : s ∈ sidePieces par) :
     ∃ C : cuffs S, s ⊆ C.1 ∧ s.Nonempty ∧ (s = upSide par C ∨ s = lowSide par C) := by

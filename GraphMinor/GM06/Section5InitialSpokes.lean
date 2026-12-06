@@ -32,6 +32,7 @@ theorem exists_nhds_drawing_initial_spokes
   let T : Set S → Set I := fun e =>
     {t | (γ e 0 = c → mid ≤ t) ∧ (γ e 1 = c → t ≤ mid)}
   have hT (e : Set S) : IsClosed (T e) := by
+    rw [show T e = {t | γ e 0 = c → mid ≤ t} ∩ {t | γ e 1 = c → t ≤ mid} from rfl]
     apply IsClosed.inter
     · by_cases h : γ e 0 = c
       · simp only [h, true_implies]

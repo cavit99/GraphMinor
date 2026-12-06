@@ -21,7 +21,7 @@ open Set GraphMinor.Surface
 
 /-- The four pieces bounding the strip between consecutive indexed
 lifts of the linkage paths. -/
-@[expose] def liftedStripBoundary
+@[expose] noncomputable def liftedStripBoundary
     {k : ℕ} {G : Drawing ClosedCylinder} (hk : 0 < k)
     (L : CylinderLinkage k G) (m : ℤ) : Set (ℝ × ℝ) :=
   range (liftedLinkageCurve hk L m) ∪ range (liftedLinkageCurve hk L (m + 1)) ∪

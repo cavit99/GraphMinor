@@ -358,7 +358,7 @@ theorem Net.disc_misses_seam (hS : IsSurface S) (N : Net S) (hcuffs : 2 ≤ (cuf
       unfold Drawing.spanV
       refine Subset.antisymm (union_subset inter_subset_left (iUnion₂_subset fun e he x hx =>
         ⟨hx.2, hcl e he.1 hx.1⟩)) fun z hz => .inl ⟨hz, hz.1⟩
-    · rw [J'.span_E, inter_eq_left.mpr fun e he => he.1]
+    · rw [J'.span_E, inter_eq_left.mpr (sep_subset _ _)]
   have hTZ : T.U ⊆ Z := by
     rw [Drawing.U_eq]
     rintro x (h | h)

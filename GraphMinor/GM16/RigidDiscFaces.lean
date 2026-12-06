@@ -34,7 +34,7 @@ theorem isRigid_of_disc_faces {S : Type*} [TopologicalSpace S] [T2Space S]
       ∃ K, IsLineWithEnds K a b ∧ K ⊆ closure r ∩ closure s) : IsRigid H := by
   letI : LocallyConnectedSpace S := IsClosedSurface.locallyConnectedSpace hS
   intro F hF hNormal hCard
-  obtain ⟨X,hVX,hXF,hXCard⟩ := (infinite_of_isOArc hF).exists_superset_ncard_eq
+  obtain ⟨X,_,hVX,hXF,hXCard⟩ := (infinite_of_isOArc hF).exists_superset_ncard_eq
     (inter_subset_left : F ∩ H.V ⊆ F) (H.finite_V.subset inter_subset_right) hCard
   obtain ⟨a,b,hab,hX⟩ := Set.ncard_eq_two.mp hXCard
   have haF : a ∈ F := hXF (hX.symm ▸ mem_insert a {b})

@@ -25,11 +25,11 @@ namespace TangleDatum
 variable {D : TangleDatum cap χ} {r u : Shat} {B : Bool → GraphWalk D.rad.G.toGraph r u} {Δ : Set Shat} {Sk : Drawing Shat} {G : Drawing Δ}
 
 /-- The member of the division at position `2j + 1`. -/
-def block (B : Bool → GraphWalk D.rad.G.toGraph r u) (Δ : Set Shat) (j : ℕ) : Set Δ :=
+noncomputable def block (B : Bool → GraphWalk D.rad.G.toGraph r u) (Δ : Set Shat) (j : ℕ) : Set Δ :=
   Subtype.val ⁻¹' (range fun i ↦ GraphWalk.vertexAt (B i) (2 * j + 1))
 
 /-- The division of the boundary of the sector: one member for each position of `Γ` on the bigon. -/
-def blocks (B : Bool → GraphWalk D.rad.G.toGraph r u) (Δ : Set Shat) : Set (Set Δ) :=
+noncomputable def blocks (B : Bool → GraphWalk D.rad.G.toGraph r u) (Δ : Set Shat) : Set (Set Δ) :=
   block B Δ '' {j | 2 * j + 1 ≤ (B false).length}
 
 /-- The bigon and the disc it bounds. -/

@@ -50,7 +50,7 @@ theorem theorem_5_3_proof : Statement53 := by
       ∃ f : Curve ClosedCylinder, IsHelix k H f ∧ curvePhi k H f = φ := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro H φ hsize hH hfeasH hnextH
       obtain ⟨M, hMφ⟩ := hfeasH
       have small (X : Drawing ClosedCylinder) (N : CylinderLinkage k X) (ψ : ℝ)

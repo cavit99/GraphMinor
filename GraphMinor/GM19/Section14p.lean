@@ -170,7 +170,7 @@ theorem gjoin (hda : 𝒲a.PairwiseDisjoint id) {x y y' : Shat} (h₁ : GBack fa
       by_contra hne
       have hne' : W.1 ≠ W'.1 := fun e ↦ hne (Subtype.ext e)
       exact disjoint_left.mp (hda W.2 W'.2 hne') ((h.stair W).back_mem h₁).2.1 ((h.stair W').back_mem h₂).2.1
-    exact TangleDatum.SkJoined.mono (fun y hy ↦ .inr ⟨W, hy⟩) ((h.stair W).join_back h₁ h₂)
+    exact TangleDatum.SkJoined.mono (fun y hy ↦ Or.inr ⟨W, hy⟩) ((h.stair W).join_back h₁ h₂)
 
 end StairSystem
 

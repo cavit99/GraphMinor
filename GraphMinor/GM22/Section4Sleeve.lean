@@ -750,7 +750,7 @@ private theorem exists_joined_collar_coordinates_eq
       hc₁.congr (fun z hz => hcinner z (mem_closedBall_zero_iff.mp hz))
     have hcontouter : ContinuousOn c R := by
       apply (hc₂.comp continuous_collarOuterStep.continuousOn ?_).congr
-        (fun z hz => hcouter z hz.2)
+        (fun z (hz : z ∈ R) => hcouter z hz.2)
       intro z hz
       exact hJ z hz.2 (mem_closedBall_zero_iff.mp hz.1)
     have hcover : closedBall (0 : ℂ) 2 ∪ R = closedBall 0 3 := by

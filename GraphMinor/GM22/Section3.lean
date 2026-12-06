@@ -662,7 +662,7 @@ theorem hasSameEffectOn_addEdgeAndEnds_of_notMem_left {G L' : Graph α β} {e₀
         W₀.length = n → x ∈ V(L') → Nonempty (GraphWalk L' x b) := by
       intro n
       induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | ind n ih =>
         intro x W₀ hlen hxL'
         cases W₀ with
         | nil _ => exact ⟨.nil hxL'⟩
@@ -1266,7 +1266,7 @@ private theorem InsulatedSystem.false_of_exists [DecidableEq α] {p w : ℕ}
       V(S.G).ncard + E(S.G).ncard = n → S.Z = S₀.Z → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro S hlen hZ_eq
       by_cases hmin : ∀ S' : InsulatedSystem α β w, S'.Z = S.Z →
           V(S.G).ncard + E(S.G).ncard ≤ V(S'.G).ncard + E(S'.G).ncard

@@ -112,7 +112,7 @@ theorem exists_truncation_decomposition (hS : IsClosedDisc (univ : Set S)) {Γ D
         have hne : kk ≠ j := fun h => by rw [← h] at hj; simp [kk] at hj
         exact SleeveData.not_insideOArc hS (sd kk) (hdisj hne) hx
       obtain ⟨X', hX', hX'w, hXX', t₀, ht₀⟩ := exists_ring_decomposition hS (sd kk) (hcirc kk)
-        (hspoke kk) (fun x hx => hx.1) hsW hX
+        (hspoke kk) (fun x (hx : x ∈ truncStage Dstar F k) => hx.1) hsW hX
       rw [← hstage] at hX' hXX'
       refine ⟨X', hX', hX'w w hXw, fun j hj => ?_⟩
       rcases Nat.lt_succ_iff_lt_or_eq.mp hj with h | h
@@ -158,7 +158,7 @@ theorem theorem_11_1_proof {α : Type u'} {β : Type v'} {k : ℕ} (hS : IsClose
     rw [hDV]
     exact Or.inl hx
   have hZfin : ∀ s, (Z s).Finite := fun s =>
-    (Dstar.finite_V.subset fun x hx => hx.1).subset (hZ.bag_subset s)
+    (Dstar.finite_V.subset fun x (hx : x ∈ W) => hx.1).subset (hZ.bag_subset s)
   -- Two vertices, both in one bag when both stay, lie in one bag as far as they stay.
   have hpair : ∀ a b : S, (a ∈ W → b ∈ W → ∃ s, a ∈ Z s ∧ b ∈ Z s) →
       ∃ s, ∀ x ∈ W, x = a ∨ x = b → x ∈ Z s := by

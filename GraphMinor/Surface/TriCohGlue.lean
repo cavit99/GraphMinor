@@ -99,7 +99,7 @@ theorem rep_rel (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace
   have hnear : ∀ p : X, ∃ W ∈ 𝓝 p, W ×ˢ W ⊆ N₁ ∩ N₂ ∧ ∀ x ∈ W, ψ p x = k p + k x ∧ ψ x p = k x + k p := fun p => by
     obtain ⟨A, hA, B, hB, hAB⟩ := mem_nhds_prod_iff.mp (Filter.inter_mem (hN₁ p) (hN₂ p))
     have hC : IsClosed (⋃₀ {Φ ∈ 𝓕 | p ∉ Φ}) :=
-      (h.dis.fin.subset fun Φ hΦ => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
+      (h.dis.fin.subset fun Φ (hΦ : Φ ∈ {Φ ∈ 𝓕 | p ∉ Φ}) => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
     have hW₁ : (⋃₀ {Φ ∈ 𝓕 | p ∉ Φ})ᶜ ∈ 𝓝 p := hC.isOpen_compl.mem_nhds (by
       rintro ⟨Φ, hΦ, h1⟩
       exact hΦ.2 h1)
@@ -202,7 +202,7 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
   let St : V → Set X := fun v => (⋃₀ {Φ ∈ 𝓕 | v.1 ∉ Φ})ᶜ
   have hStO : ∀ v, IsOpen (St v) := fun v => by
     have hC : IsClosed (⋃₀ {Φ ∈ 𝓕 | v.1 ∉ Φ}) :=
-      (h.dis.fin.subset fun Φ hΦ => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
+      (h.dis.fin.subset fun Φ (hΦ : Φ ∈ {Φ ∈ 𝓕 | v.1 ∉ Φ}) => hΦ.1).isClosed_sUnion fun Φ hΦ => (h.dis.disc Φ hΦ.1).isClosed
     exact hC.isOpen_compl
   have hSt : ∀ v, ∀ x ∈ St v, ∀ Φ ∈ 𝓕, x ∈ Φ → v.1 ∈ Φ := fun v x hx Φ hΦ h1 => by
     by_contra h2
@@ -245,6 +245,8 @@ theorem exists_coc (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
   let N : Set (X × X) := ⋂ v : V, {p | (p.1 ∈ C v → p.2 ∈ St v) ∧ (p.2 ∈ C v → p.1 ∈ St v)}
   have hN : NearDiag N := fun p => by
     refine (Filter.iInter_mem).mpr fun v => ?_
+    rw [show {p : X × X | (p.1 ∈ C v → p.2 ∈ St v) ∧ (p.2 ∈ C v → p.1 ∈ St v)} =
+        {p | p.1 ∈ C v → p.2 ∈ St v} ∩ {p | p.2 ∈ C v → p.1 ∈ St v} by ext; simp]
     refine inter_mem ?_ ?_
     · by_cases hp : p ∈ C v
       · have h1 : (fun q : X × X => q.2) ⁻¹' St v ∈ 𝓝 (p, p) :=

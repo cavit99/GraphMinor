@@ -47,7 +47,7 @@ theorem exists_cylinder_paths (hS : IsClosedSurface T) (hsph : IsSphere T) (Γ :
     let P : T → ℕ → Prop := fun u n => ∃ z ∈ Z₁ \ X, ∃ p : K₀.Walk z u, (∀ w ∈ p.support, w ∈ Γ.V \ X) ∧ p.length = n
     have hne : ∀ u ∈ K, ∃ n, P u n := fun u ⟨_, z, hz, p, hp⟩ => ⟨_, z, hz, p, hp, rfl⟩
     let ρ : T → ℕ := fun u => sInf {n | P u n}
-    have hρ : ∀ u ∈ K, P u (ρ u) := fun u hu => Nat.sInf_mem (hne u hu)
+    have hρ : ∀ u ∈ K, P u (ρ u) := fun u hu => Nat.sInf_mem (s := {n | P u n}) (hne u hu)
     have hKsub : K ⊆ Γ.V \ X := Thomas.sepCompLeft_subset_sdiff _ _ _ _
     have hedge : ∀ e ∈ Γ.E, ∀ u ∈ K, u ∈ closure e → ∀ w ∈ Γ.V, w ∈ closure e → w ∈ K ∪ X := fun e he u hu hue w hw hwe => by
       by_cases huw : u = w

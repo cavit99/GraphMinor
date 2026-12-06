@@ -283,7 +283,7 @@ theorem IsSplitSource.iso_of_singletons {H : Graph α' β'} {J : Graph α β}
       obtain ⟨u, hu, hall⟩ := hs.internal e he hnot
       have hmem : e ∈ branchEdges H J ν ηe u := ⟨he, hnot, hall⟩
       have hpos : 0 < (branchEdges H J ν ηe u).ncard :=
-        Set.ncard_pos (hEJ.subset fun e he => he.1) |>.2 ⟨e, hmem⟩
+        Set.ncard_pos (hEJ.subset fun e (he : e ∈ branchEdges H J ν ηe u) => he.1) |>.2 ⟨e, hmem⟩
       have := hs.count u hu
       have := hone u hu
       omega
@@ -334,7 +334,7 @@ theorem IsSplitSource.isSplitOf {H : Graph α' β'} {J : Graph α β}
     IsSplitOf H J := by
   generalize hn : V(J).ncard = n
   induction n using Nat.strong_induction_on generalizing J ν with
-  | h n ih =>
+  | ind n ih =>
     by_cases hbig : ∃ u ∈ V(H), 2 ≤ (ν u).ncard
     · obtain ⟨u, hu, h2⟩ := hbig
       have hνfin : (ν u).Finite := hVJ.subset (hs.model.vertex_subset u hu)

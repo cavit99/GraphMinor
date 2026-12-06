@@ -1477,7 +1477,7 @@ theorem exists_disjoint_paths_of_circuitRho_sphere
           (hw₁ u huA).2.2.1.symm, by rw [hcl_ℓ]; exact (hw₁ u huA).2.1.left_mem,
           by rw [hcl_ℓ]; exact (hw₁ u huA).2.1.right_mem,
           fun hnot => absurd (hw₁ u huA).1 hnot⟩
-      · have hρu := Nat.sInf_mem (hne_rk u huL)
+      · have hρu : P_rk u (sInf {n | P_rk u n}) := Nat.sInf_mem (s := {n | P_rk u n}) (hne_rk u huL)
         obtain ⟨z, hz, p_w, hp_w, hlen⟩ := hρu
         by_cases huz : u = z
         · subst huz

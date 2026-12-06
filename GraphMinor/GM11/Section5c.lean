@@ -590,7 +590,7 @@ theorem leaf_main (hmin : IsMinTriple Γ ins k Ω ω Z₁ Z₂ Z₃)
         exact ⟨g, hg, mem_boundaryDrawing_E.mpr ⟨⟨b, hbY, hgΓ, hb, x, hx, hgb hx⟩, a,
           ⟨ha, disjoint_left.mp hd haZ⟩, hgΓ, ha, x, hx, hga hx⟩⟩
       · have hD : (Ω ∩ ({v₁} \ (boundaryDrawing Γ Y₂).V)).ncard ≤ 1 := by
-          calc _ ≤ ({v₁} : Set S).ncard := ncard_le_ncard (fun x hx => hx.2.1) (finite_singleton _)
+          calc _ ≤ ({v₁} : Set S).ncard := ncard_le_ncard (inter_subset_right.trans sdiff_subset) (finite_singleton _)
             _ = 1 := ncard_singleton _
         omega
     · refine ⟨⟨f, hf, hfY⟩, ?_⟩

@@ -854,9 +854,9 @@ theorem twoCell_toGraph_connected {S : Type w} [TopologicalSpace S] [T2Space S] 
   let W₁ : Set S := ⋃ p ∈ P₁, closure p
   let W₂ : Set S := ⋃ p ∈ P₂, closure p
   have hW₁_cl : IsClosed W₁ :=
-    (hfinR.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+    (hfinR.subset fun _ (h : _ ∈ P₁) => h.1).isClosed_biUnion fun _ _ => isClosed_closure
   have hW₂_cl : IsClosed W₂ :=
-    (hfinR.subset fun _ h => h.1).isClosed_biUnion fun _ _ => isClosed_closure
+    (hfinR.subset fun _ (h : _ ∈ P₂) => h.1).isClosed_biUnion fun _ _ => isClosed_closure
   let Hubs : Set S := K.V \ Γ.V
   have hHubs_fin : Hubs.Finite := K.finite_V.subset sdiff_subset
   have hConn_compl : IsPreconnected Hubsᶜ := GM11.isPreconnected_compl_finite hS hHubs_fin
@@ -2857,6 +2857,7 @@ theorem exists_rearranged_H'''_η'''
       · exact Or.inr ⟨hvH'', Or.inr ⟨hvH'', hvZ₂⟩⟩
     · have hEq := unionDrawing_E A₁ M₂ h1_union h2_union h3_union
       rw [hEq, hA₁_E, hM₂_E, mem_union, mem_ofPred_eq, mem_ofPred_eq]
+      exact Iff.rfl
   -- Define `vMap'''` and `eMap'''` as opaque witnesses
   obtain ⟨vMap''', hvMap'''_Z₂, hvMap'''_notZ₂⟩ :
       ∃ vMap''' : S → α,

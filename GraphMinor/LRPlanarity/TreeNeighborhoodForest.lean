@@ -45,7 +45,7 @@ theorem exists_root_ancestor {N : ℕ} {G : SimpleGraph (Fin N)} {T : Forest N}
     exact this _ v rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro v hv
     cases hparent : T.parent v with
     | none => exact ⟨v, hparent, Relation.ReflTransGen.refl⟩

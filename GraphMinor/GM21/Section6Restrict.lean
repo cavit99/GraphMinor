@@ -232,7 +232,7 @@ theorem vertexSet_sideGraph (hP : IsPresentation G Γ Γ_sub ιV ιE r F_star H 
     (sideGraph G Γ Γ_sub ιV ιE F_star μ S₁).vertexSet =
       (sideSub Γ Γ_sub ιV ιE S₁).vertexSet ∪
         ⋃ j, (supportGraph G Γ μ (F_star j ∩ S₁)).vertexSet := by
-  apply Subset.antisymm (fun x hx => hx.1)
+  apply Subset.antisymm (by intro x hx; exact hx.1)
   intro x hx
   refine ⟨hx, ?_⟩
   rcases hx with hx | hx
@@ -245,7 +245,7 @@ theorem edgeSet_sideGraph (hP : IsPresentation G Γ Γ_sub ιV ιE r F_star H μ
     (sideGraph G Γ Γ_sub ιV ιE F_star μ S₁).edgeSet =
       (sideSub Γ Γ_sub ιV ιE S₁).edgeSet ∪
         ⋃ j, (supportGraph G Γ μ (F_star j ∩ S₁)).edgeSet := by
-  apply Subset.antisymm (fun x hx => hx.1)
+  apply Subset.antisymm (by intro x hx; exact hx.1)
   intro x hx
   refine ⟨hx, ?_⟩
   rcases hx with hx | hx

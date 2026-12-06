@@ -174,13 +174,15 @@ theorem isUnseparable_apex_newGraph {r : ReplRecord V} {D : List V} {v : V} {k :
   have hd_new : d ∈ r.newVerts :=
     ⟨hreach_vd.mem_right.1, fun hd_del => hval.2.1 d hd_del hdD⟩
   have hreach_old : ReachIn r.graph (r.verts \ T) v d := by
-    refine hreach_vd.mono fun y hy => ⟨hy.1, fun hyT => hy.2 hyT.2⟩
+    refine hreach_vd.mono ?_
+    intro y hy
+    exact ⟨hy.1, fun hyT => hy.2 hyT.2⟩
   have hreach_new : ReachIn r.newGraph (r.newVerts \ T) v d :=
     lemma2_proved r D T v d hsupp hval hT_sub hv hd_new hreach_old
   have hreach_apex_vd :
       ReachIn (apex r.newGraph D) (apexVerts r.newVerts \ X) (some v) (some d) :=
     reachIn_apex_of_reachIn (T := apexVerts r.newVerts \ X)
-      (fun y hy => ⟨Or.inr ⟨y, hy.1, rfl⟩, fun hyX => hy.2 ⟨hy.1, hyX⟩⟩) hreach_new
+      (fun y (hy : y ∈ r.newVerts \ T) => ⟨Or.inr ⟨y, hy.1, rfl⟩, fun hyX => hy.2 ⟨hy.1, hyX⟩⟩) hreach_new
   have hd_apex : some d ∈ apexVerts r.newVerts \ X := ⟨Or.inr ⟨d, hd_new, rfl⟩, hdX⟩
   have hnone_not_X : none ∉ X := by
     intro hnone
